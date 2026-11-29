@@ -9,8 +9,9 @@ test('website types are independent of officiality, with browser-only fixture', 
     ['未確定候補','website','web','unknown','false','submission:website-type:web_service'],
     ['SNS','social_profile','x','unknown','false','web_service'],
     ['他の種類','website','web','unknown','false','personal_site'],
-  ].map(([title,kind,platform,provenance,verified,type]) =>
-    `<li data-catalog-item data-kind="${kind}" data-platform="${platform}" data-category="${kind}" data-provenance="${provenance}" data-classification-verified="${verified}" data-website-type-id="${type}" data-title="${title}" data-search="${title}"><article>${title}</article></li>`).join('');
+    ['仮想ID誤設定','website','web','unknown','false','', 'browse:web-type:web_service'],
+  ].map(([title,kind,platform,provenance,verified,type,category=kind]) =>
+    `<li data-catalog-item data-kind="${kind}" data-platform="${platform}" data-category="${category}" data-provenance="${provenance}" data-classification-verified="${verified}" data-website-type-id="${type}" data-title="${title}" data-search="${title}"><article>${title}</article></li>`).join('');
   await page.route('**/catalog-data/', route=>route.fulfill({contentType:'text/html',body:`<ul id="catalog">${fixture}</ul>`}));
   await gotoAndWaitForCatalog(page,'/catalog/?category=browse%3Aweb-type%3Aweb_service');
   const nav=page.locator('#category-buttons [data-nav-group="website-types"]');

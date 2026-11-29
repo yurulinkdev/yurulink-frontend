@@ -434,6 +434,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       if (record.kind === 'playlist' && record.playlistChannelId) ids.push(record.playlistChannelId);
       return ids.some(id => (categoryMetadata.get(id)?.officiality || 'unknown') === status);
     }
+    if (selectedCategory.startsWith('browse:web-type:')) {
+      const id = selectedCategory.slice('browse:web-type:'.length);
+      return virtualLabels.has(selectedCategory) && webKinds.has(record.kind) && record.platform === 'web' && record.websiteTypeId === id;
+    }
     if (record.ids.has(selectedCategory)) return true;
     if (selectedCategory === 'browse:single') return formatOf(record) === 'video'
       && ![...record.ids].some(id => id.startsWith('youtube-channel:') || id.startsWith('youtube-playlist:'));
@@ -442,10 +446,6 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (selectedCategory === 'browse:social-posts') return record.kind === 'social_post' && ['x','instagram'].includes(record.platform);
     if (selectedCategory === 'browse:note-articles') return record.kind === 'article' && record.platform === 'note' && record.categoryId !== 'note_series';
     if (selectedCategory === 'browse:note-series') return record.kind === 'article' && record.platform === 'note' && record.categoryId === 'note_series';
-    if (selectedCategory.startsWith('browse:web-type:')) {
-      const id = selectedCategory.slice('browse:web-type:'.length);
-      return virtualLabels.has(selectedCategory) && webKinds.has(record.kind) && record.platform === 'web' && record.websiteTypeId === id;
-    }
     if (selectedCategory === 'browse:web-official') return webKinds.has(record.kind) &&
       (record.categoryId === 'official_site' || provenanceOf(record) === 'official');
     if (selectedCategory === 'browse:web-community') return webKinds.has(record.kind) &&
