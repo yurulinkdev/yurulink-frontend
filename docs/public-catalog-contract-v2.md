@@ -92,3 +92,6 @@ flowchart LR
 - [UI・ナビゲーション回帰](frontend-ui-regression-contract-20261122.md)
 - [Backend Book4のデータ契約](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/book4-public-catalog-plan.md)
 - [Backendコンテンツ分類](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/content-classification-policy.md)
+
+## Webサイト種別（2026-11-29）
+`items[].website_type_id` はWebサイトまたはツール（platform=web）の任意の確定分類ID。Backend taxonomyのwebsite_typesの8択を同期する。公式性・category_id・kindとは独立し、未確定の旧サイトには付与しない。ナビ「その他サイト・SNS → Webサイト → 種類別」は `browse:web-type:<id>` で絞り込む。ラベルはtaxonomyから生成し、カード文言と検索に使用。Formの申告値、審査根拠、管理情報は公開しない。

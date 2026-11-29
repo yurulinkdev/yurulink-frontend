@@ -543,3 +543,6 @@ other = "ゲスト出演動画"
 
 [virtual_browse_video_related]
 other = "その他の関連動画（未確認）"
+
+[navWebsiteTypes]
+other = "種類別"

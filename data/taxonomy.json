@@ -308,5 +308,39 @@
       ]
     },
     "review_rule": "suggestion_only_not_verified_officiality"
-  }
+  },
+  "website_types": [
+    {
+      "id": "program_site",
+      "label": "番組・団体サイト"
+    },
+    {
+      "id": "personal_site",
+      "label": "個人サイト・ブログ"
+    },
+    {
+      "id": "web_service",
+      "label": "検索・便利ツール"
+    },
+    {
+      "id": "web_resources",
+      "label": "記事・資料・アーカイブ"
+    },
+    {
+      "id": "facility_site",
+      "label": "店舗・施設"
+    },
+    {
+      "id": "shop_site",
+      "label": "グッズ・ショップ"
+    },
+    {
+      "id": "membership_service",
+      "label": "コミュニティ・会員サービス"
+    },
+    {
+      "id": "web_other",
+      "label": "その他"
+    }
+  ]
 }

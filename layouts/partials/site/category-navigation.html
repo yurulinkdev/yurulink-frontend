@@ -110,6 +110,16 @@
             {{ range $section.children }}
               {{ partial "site/nav-item.html" (dict "context" $root "label" (i18n (printf "navBrowse_%s" (replace (strings.TrimPrefix "browse:" .id) "-" "_"))) "category" .id) }}
             {{ end }}
+            {{ if and (eq $section.id "web") $root.Site.Data.taxonomy.website_types }}
+              <details class="mt-1" data-nav-group="website-types">
+                <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n "navWebsiteTypes" }}</summary>
+                <div class="ml-3 border-l border-line pl-2">
+                  {{ range $root.Site.Data.taxonomy.website_types }}
+                    {{ partial "site/nav-item.html" (dict "context" $root "label" .label "category" (printf "browse:web-type:%s" .id)) }}
+                  {{ end }}
+                </div>
+              </details>
+            {{ end }}
           </div>
         </details>
       {{ end }}

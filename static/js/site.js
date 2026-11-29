@@ -199,6 +199,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     duration: parseDuration(item.dataset.durationSeconds),
     kind: item.dataset.kind || '',
     platform: item.dataset.platform || '',
+    websiteTypeId: item.dataset.websiteTypeId || '',
     provenance: item.dataset.provenance || '',
     categoryId: item.dataset.category || '',
     verified: item.dataset.classificationVerified === 'true',
@@ -441,6 +442,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (selectedCategory === 'browse:social-posts') return record.kind === 'social_post' && ['x','instagram'].includes(record.platform);
     if (selectedCategory === 'browse:note-articles') return record.kind === 'article' && record.platform === 'note' && record.categoryId !== 'note_series';
     if (selectedCategory === 'browse:note-series') return record.kind === 'article' && record.platform === 'note' && record.categoryId === 'note_series';
+    if (selectedCategory.startsWith('browse:web-type:')) {
+      const id = selectedCategory.slice('browse:web-type:'.length);
+      return virtualLabels.has(selectedCategory) && webKinds.has(record.kind) && record.platform === 'web' && record.websiteTypeId === id;
+    }
     if (selectedCategory === 'browse:web-official') return webKinds.has(record.kind) &&
       (record.categoryId === 'official_site' || provenanceOf(record) === 'official');
     if (selectedCategory === 'browse:web-community') return webKinds.has(record.kind) &&

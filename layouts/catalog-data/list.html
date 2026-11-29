@@ -117,6 +117,8 @@
               {{ end }}
             {{ end }}
           </div>
+          {{ $websiteTypes := dict }}
+          {{ range ($tax.website_types | default (slice)) }}{{ $websiteTypes = merge $websiteTypes (dict .id .label) }}{{ end }}
           {{ $categories := dict }}
           {{ with $tax }}{{ range .categories }}{{ $categories = merge $categories (dict .id .label) }}{{ range .children }}{{ $categories = merge $categories (dict .id .label) }}{{ end }}{{ end }}{{ end }}
           {{/* 公開カタログが信頼できる出演者マスターを持つ場合だけ選択肢を表示。 */}}
@@ -190,8 +192,14 @@
                   {{ $visibleLabel = delimit (first 2 $itemLabels) "・" }}
                 {{ end }}
                 {{ $catOrder := index $categoryOrder $cat | default 999999 }}
-                {{ $search := printf "%s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") }}
-                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit (.person_ids | default (slice)) " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
+                {{ $websiteTypeId := "" }}
+                {{ $websiteTypeLabel := "" }}
+                {{ if and (eq .platform "web") (in (slice "website" "tool") .kind) }}
+                  {{ with index $websiteTypes (.website_type_id | default "") }}{{ $websiteTypeLabel = . }}{{ end }}
+                  {{ if $websiteTypeLabel }}{{ $websiteTypeId = .website_type_id }}{{ end }}
+                {{ end }}
+                {{ $search := printf "%s %s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") $websiteTypeLabel }}
+                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-website-type-id="{{ $websiteTypeId }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit (.person_ids | default (slice)) " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
                   <article class="catalog-card h-full overflow-hidden rounded-xl border border-line bg-panel transition-shadow hover:shadow-md">
                     {{ if eq .kind "social_profile" }}
                       {{ $avatar := .avatar_url | default "" }}
@@ -242,7 +250,7 @@
                       {{ else if or (eq $cat "community_site") (eq $cat "community_social_profile") (eq $cat "community_video") (eq .provenance "community") }}{{ $statusLabel = i18n "statusUnofficial" }}{{ end }}
                     {{ end }}
                     <div class="catalog-meta-line">
-                      <p class="catalog-item-meta text-xs text-muted-ink"><span class="font-semibold">{{ $visibleLabel }}</span>{{ with .platform }} · {{ . }}{{ end }}{{ if eq .kind "video" }} · <span class="catalog-video-format font-medium" data-format-label>{{ if eq $format "short" }}ショート{{ else if eq $format "live" }}ライブ配信{{ else }}動画{{ end }}</span>{{ end }}{{ with $statusLabel }} · <span class="catalog-officiality" data-status="{{ $status }}">{{ . }}</span>{{ end }}</p>
+                      <p class="catalog-item-meta text-xs text-muted-ink"><span class="font-semibold">{{ $visibleLabel }}</span>{{ with .platform }} · {{ . }}{{ end }}{{ if eq .kind "video" }} · <span class="catalog-video-format font-medium" data-format-label>{{ if eq $format "short" }}ショート{{ else if eq $format "live" }}ライブ配信{{ else }}動画{{ end }}</span>{{ end }}{{ with $websiteTypeLabel }} · <span class="catalog-website-type">{{ . }}</span>{{ end }}{{ with $statusLabel }} · <span class="catalog-officiality" data-status="{{ $status }}">{{ . }}</span>{{ end }}</p>
                       {{ with .published_at }}<time class="catalog-item-date text-xs text-muted-ink" datetime="{{ . }}">{{ i18n "publishedPrefix" }} {{ . }}</time>{{ end }}
                     </div>
                     <h2 class="text-base font-semibold leading-relaxed"><a class="hover:underline" href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h2>
