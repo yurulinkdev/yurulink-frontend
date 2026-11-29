@@ -1,42 +1,49 @@
 {
   "schema_version": 1,
-  "webhook_secret": "DISCORD_WEBHOOK_URL",
+  "forums": {
+    "development": {
+      "name": "開発・運用",
+      "forum_id": "1575048572213137438",
+      "webhook_secret": "DISCORD_WEBHOOK_DEVELOPMENT_URL"
+    },
+    "analytics": {
+      "name": "利用統計",
+      "forum_id": "1575048573177823254",
+      "webhook_secret": "DISCORD_WEBHOOK_ANALYTICS_URL"
+    }
+  },
   "events": {
-    "forms.submission.received": {
-      "order": 10,
-      "enabled": false,
-      "thread_id": null,
-      "description": "Google Form回答送信の検知（即時通知、未接続）"
-    },
-    "forms.submission.imported": {
-      "order": 20,
-      "enabled": false,
-      "thread_id": null,
-      "description": "Backendによるフォーム回答取込結果の確定（未接続）"
-    },
     "catalog.content.published": {
       "order": 30,
-      "enabled": false,
-      "thread_id": null,
-      "description": "新規ページ・コンテンツの公開完了（未接続）"
+      "forum": "development",
+      "classification": "既存",
+      "description": "コンテンツ公開",
+      "enabled": true,
+      "thread_id": "1575048606866608218"
     },
     "deploy.staging.completed": {
       "order": 40,
-      "enabled": false,
-      "thread_id": null,
-      "description": "Stagingデプロイ終了（未接続）"
+      "forum": "development",
+      "classification": "既存",
+      "description": "Staging検証",
+      "enabled": true,
+      "thread_id": "1575048609433653340"
     },
     "deploy.production.completed": {
       "order": 50,
-      "enabled": false,
-      "thread_id": null,
-      "description": "本番デプロイ終了（未接続）"
+      "forum": "development",
+      "classification": "既存",
+      "description": "Production検証",
+      "enabled": true,
+      "thread_id": "1575048610691944530"
     },
     "ops.cloudflare.inventory.completed": {
       "order": 90,
+      "forum": "analytics",
+      "classification": "既存",
+      "description": "Cloudflare棚卸し",
       "enabled": true,
-      "thread_id": null,
-      "description": "Cloudflare Pages棚卸し終了（Actions接続済み）"
+      "thread_id": "1575048618216267786"
     }
   }
 }

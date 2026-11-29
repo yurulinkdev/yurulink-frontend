@@ -1,0 +1,14 @@
+'use strict';
+const test=require('node:test'), assert=require('node:assert/strict');
+const {resolve,webhookURL,payload,deliver,main}=require('./notify-discord.js');
+const route=resolve('deploy.staging.completed');
+const secret='https://discord.com/api/webhooks/123456789012345678/test-token';
+const env={GITHUB_REF_NAME:'staging',GITHUB_REPOSITORY:'yurulinkdev/yurulink-frontend',GITHUB_RUN_ID:'123',GITHUB_SHA:'a'.repeat(40)};
+const body=payload(route,'deploy.staging.completed','success',env);
+const response=(status,obj)=>({status,json:async()=>obj});
+test('固定ルート・安全な通知本文',()=>{assert.deepEqual(body.allowed_mentions,{parse:[]}); assert.match(body.content,/Staging/);assert.throws(()=>resolve('unknown'));assert.throws(()=>payload(route,'x','@everyone',env));assert.throws(()=>payload(route,'x','success',{...env,GITHUB_REPOSITORY:'evil/repo'}));});
+test('不正なURLは拒否',()=>{for(const u of ['https://evil.test/api/webhooks/123/token',secret+'?thread_id=1',secret+'#frag','https://user@discord.com/api/webhooks/123/token']) assert.throws(()=>webhookURL(u));});
+test('所属のGETとthread指定POST・配送応答の照合',async()=>{const calls=[];const result=await deliver(route,secret,body,async(u,opts)=>{calls.push([new URL(u),opts]);return opts.method==='GET'?response(200,{channel_id:route.forum_id}):response(200,{channel_id:route.thread_id,id:'123456789012345678'});});assert.equal(result,'123456789012345678');assert.equal(calls.length,2);assert.equal(calls[1][0].searchParams.get('thread_id'),route.thread_id);assert.equal(calls[1][0].searchParams.get('wait'),'true');assert.equal(calls[1][1].redirect,'error');});
+test('誤所属ならPOSTしない',async()=>{let n=0;await assert.rejects(deliver(route,secret,body,async()=>{n++;return response(200,{channel_id:'other'});}));assert.equal(n,1);});
+test('失敗や誤った配送先は成功にしない',async()=>{for(const r of [response(429,{}),response(200,{channel_id:'wrong',id:'123456789012345678'}),response(204,{})]){let n=0;await assert.rejects(deliver(route,secret,body,async()=>++n===1?response(200,{channel_id:route.forum_id}):r));assert.equal(n,2);}});
+test('未設定と停止は通信しない',async()=>{const base={...env,YURULINK_EVENT_CODE:'deploy.staging.completed',YURULINK_EVENT_STATUS:'success'};const fail=()=>{throw Error('unexpected network');};assert.equal(await main(base,fail),'unconfigured');assert.equal(await main({...base,DISCORD_DIRECT_ENABLED:'false',DISCORD_WEBHOOK_DEVELOPMENT_URL:secret},fail),'disabled');});
