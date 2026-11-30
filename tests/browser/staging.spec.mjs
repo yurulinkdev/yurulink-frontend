@@ -362,7 +362,7 @@ test('search help article and combined publication-date range', async ({page}) =
   await openCatalog(page);
   await expect(page.getByRole('link',{name:'検索の使い方を開く'}))
     .toHaveAttribute('href',/\/help\/search-guide\/$/);
-  await page.locator('#search-advanced summary').click();
+  await page.locator('#search-advanced > summary').click();
   await page.locator('#date-from').fill('2021-03-23');
   await page.locator('#date-to').fill('2021-03-23');
   await page.locator('#query').fill('象は鼻が長い');
@@ -445,7 +445,7 @@ test('person tags require explicit item relations and combine with dates', async
 test('mobile people dropdown uses plain names, keeps selections and fits the panel', async ({page}) => {
   await page.setViewportSize({width:390,height:844});
   await openCatalog(page, '/catalog/');
-  await page.locator('#search-advanced summary').first().click();
+  await page.locator('#search-advanced > summary').first().click();
   const dropdown = page.locator('#person-filter-dropdown');
   await expect(dropdown.locator('summary')).toBeVisible();
   await dropdown.locator('summary').click();
