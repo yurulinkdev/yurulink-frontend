@@ -84,13 +84,25 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   if (dateFieldControl) dateFieldControl.value = dateField;
   if (dateFromControl) dateFromControl.value = dateFrom;
   if (dateToControl) dateToControl.value = dateTo;
-  const peopleDefinitions = [...document.querySelectorAll('[data-person-id]')].map(node => ({
-    id: node.dataset.personId || '', name: node.dataset.label || ''
+  const affiliationMarkers = {official:'🔵', related:'🟢', unofficial:'⚪'};
+  const peopleDefinitions = [...document.querySelectorAll('#people-definitions [data-person-id]')].map(node => ({
+    id: node.dataset.personId || '', name: node.dataset.label || '',
+    affiliation: node.dataset.personAffiliation || ''
   })).filter(person => person.id && person.name);
   const peopleById = new Map(peopleDefinitions.map(person => [person.id, person.name]));
   const parsePeople = query => new Set((query || '').split(',').filter(id => peopleById.has(id)));
   let selectedPeople = parsePeople(params.get('people'));
-  let personCheckboxes = [];
+  const personCheckboxes = [];
+  let personDisclosure, personSummary, personSearch, personClear;
+  const renderPersonSelection = () => {
+    if (!personSummary) return;
+    const names = peopleDefinitions.filter(p => selectedPeople.has(p.id)).map(p => p.name);
+    const count = ylText('catalogPeopleSelected','{count}名選択中').replace('{count}', String(names.length));
+    personSummary.textContent = names.length
+      ? count + '：' + names.slice(0,2).join('・') + (names.length > 2 ? '…' : '')
+      : ylText('catalogPeopleChoose','出演者を選択（指定なし）');
+    personSummary.title = names.join('・');
+  };
   if (personFilterOptions) {
     if (!peopleDefinitions.length) {
       const p = document.createElement('p');
@@ -98,24 +110,88 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       p.className = 'text-muted-ink';
       personFilterOptions.append(p);
     } else {
-      if (document.querySelector('[data-person-directory="true"]')) {
+      personDisclosure = document.createElement('details');
+      personDisclosure.id = 'person-filter-dropdown';
+      personDisclosure.className = 'rounded-lg border border-line bg-page';
+      const summary = document.createElement('summary');
+      summary.className = 'cursor-pointer px-3 py-3 text-sm font-medium text-ink focus-visible:outline';
+      personSummary = document.createElement('span');
+      personSummary.id = 'person-filter-status';
+      personSummary.className = 'break-words';
+      personSummary.setAttribute('aria-live','polite');
+      summary.append(personSummary);
+      const panel = document.createElement('div');
+      panel.className = 'space-y-2 border-t border-line p-2';
+      personSearch = document.createElement('input');
+      personSearch.id = 'person-filter-query';
+      personSearch.type = 'search';
+      personSearch.placeholder = ylText('catalogPeopleSearch','名前で絞り込む');
+      personSearch.setAttribute('aria-label', personSearch.placeholder);
+      personSearch.className = 'w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm';
+      panel.append(personSearch);
+      if (peopleDefinitions.some(p => p.affiliation)) {
         const note = document.createElement('p');
-        note.className = 'w-full text-xs text-muted-ink';
-        note.textContent = '🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）。未確認・未登録の人物との紐付けは検索結果に含まれません。';
-        personFilterOptions.append(note);
+        note.className = 'text-xs text-muted-ink';
+        note.textContent = ylText('catalogPeopleLegend','🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）');
+        panel.append(note);
       }
+      const list = document.createElement('fieldset');
+      list.className = 'max-h-48 space-y-1 overflow-y-auto';
+      list.setAttribute('aria-label',ylText('catalogPeopleOptions','出演者の候補'));
+      const labels = new Map();
       for (const person of peopleDefinitions) {
         const label = document.createElement('label');
-        label.className = 'flex items-center gap-2';
+        label.className = 'flex min-h-11 cursor-pointer items-center gap-2 rounded-md px-2 py-1 hover:bg-panel-muted';
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.value = person.id;
         input.name = 'person';
+        input.className = 'accent-accent';
         input.checked = selectedPeople.has(person.id);
-        label.append(input, document.createTextNode(person.name));
-        personFilterOptions.append(label);
+        label.append(input);
+        if (affiliationMarkers[person.affiliation]) {
+          const marker = document.createElement('span');
+          marker.textContent = affiliationMarkers[person.affiliation];
+          marker.setAttribute('aria-hidden','true');
+          label.append(marker);
+        }
+        label.append(document.createTextNode(person.name));
+        list.append(label);
+        labels.set(person.id,label);
         personCheckboxes.push(input);
       }
+      const noMatch = document.createElement('p');
+      noMatch.className = 'px-2 py-1 text-xs text-muted-ink';
+      noMatch.hidden = true;
+      noMatch.textContent = ylText('catalogPeopleNoMatch','該当する名前がありません。');
+      panel.append(list,noMatch);
+      personSearch.addEventListener('input', () => {
+        const q = personSearch.value.trim().normalize('NFKC').toLocaleLowerCase('ja');
+        let matches = 0;
+        for (const p of peopleDefinitions) {
+          const visible = p.name.normalize('NFKC').toLocaleLowerCase('ja').includes(q);
+          labels.get(p.id).hidden = !visible;
+          if (visible) matches++;
+        }
+        noMatch.hidden = matches > 0;
+      });
+      personClear = document.createElement('button');
+      personClear.type = 'button';
+      personClear.id = 'reset-person-filter';
+      personClear.className = 'rounded-md border border-line px-3 py-2 text-xs hover:bg-panel-muted';
+      personClear.textContent = ylText('catalogClear','選択解除');
+      panel.append(personClear);
+      personDisclosure.append(summary,panel);
+      personFilterOptions.append(personDisclosure);
+      personDisclosure.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && personDisclosure.open) {
+          event.stopPropagation();
+          event.preventDefault();
+          personDisclosure.open = false;
+          summary.focus();
+        }
+      });
+      renderPersonSelection();
     }
   }
   if ((dateFrom || dateTo || selectedPeople.size) && advancedDetails) advancedDetails.open = true;
@@ -748,6 +824,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     return true;
   };
   const update = () => {
+    renderPersonSelection();
     if (typeFilterStatus) {
       const labels = validTypes.filter(type => selectedTypes.has(type)).map(type => typeLabels[type]);
       typeFilterStatus.textContent = labels.length ? ylText('catalogSelectionPrefix','選択中：') + labels.join('・') : ylText('catalogAllShown','すべて表示');
@@ -825,6 +902,11 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     selectedPeople = new Set(personCheckboxes.filter(el=>el.checked).map(el=>el.value));
     page=1;update();
   }));
+  personClear?.addEventListener('click',()=>{
+    selectedPeople.clear();
+    personCheckboxes.forEach(input=>{input.checked=false;});
+    page=1;update();
+  });
   document.getElementById('reset-advanced-search')?.addEventListener('click',()=>{
     dateField='published';dateFrom='';dateTo='';selectedPeople.clear();
     if(dateFieldControl)dateFieldControl.value=dateField;

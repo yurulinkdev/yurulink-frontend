@@ -126,7 +126,7 @@
             {{ $directoryIDs := dict }}
             {{ range ($catalog.people_directory | default (slice)) }}
               {{ $directoryIDs = merge $directoryIDs (dict .id true) }}
-              <span data-person-id="{{ .id }}" data-label="{{ .label | default .name }}" data-person-directory="true"></span>
+              <span data-person-id="{{ .id }}" data-label="{{ .name }}" data-person-affiliation="{{ .affiliation }}" data-person-directory="true"></span>
             {{ end }}
             {{ range ($catalog.people | default (slice)) }}
               {{ if not (isset $directoryIDs .id) }}
@@ -176,6 +176,8 @@
               </article>
             </li>
           {{ end }}
+          {{ $verifiedPeople := dict }}
+          {{ range ($catalog.people | default (slice)) }}{{ $verifiedPeople = merge $verifiedPeople (dict .id .name) }}{{ end }}
           {{ range $catalog.items }}
             {{ if and (eq .status "published") .title .url }}
               {{ $url := urls.Parse .url }}
@@ -198,8 +200,18 @@
                   {{ with index $websiteTypes (.website_type_id | default "") }}{{ $websiteTypeLabel = . }}{{ end }}
                   {{ if $websiteTypeLabel }}{{ $websiteTypeId = .website_type_id }}{{ end }}
                 {{ end }}
-                {{ $search := printf "%s %s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") $websiteTypeLabel }}
-                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-website-type-id="{{ $websiteTypeId }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit (.person_ids | default (slice)) " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
+                {{ $personIDs := slice }}
+                {{ $personNames := slice }}
+                {{ range (.person_ids | default (slice)) }}
+                  {{ $id := . }}
+                  {{ with index $verifiedPeople $id }}
+                    {{ $personIDs = append $id $personIDs }}
+                    {{ $personNames = append . $personNames }}
+                  {{ end }}
+                {{ end }}
+                {{ $personIDs = uniq $personIDs }}
+                {{ $search := printf "%s %s %s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") $websiteTypeLabel (delimit $personNames " ") }}
+                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-website-type-id="{{ $websiteTypeId }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit $personIDs " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
                   <article class="catalog-card h-full overflow-hidden rounded-xl border border-line bg-panel transition-shadow hover:shadow-md">
                     {{ if eq .kind "social_profile" }}
                       {{ $avatar := .avatar_url | default "" }}
@@ -255,6 +267,13 @@
                     </div>
                     <h2 class="text-base font-semibold leading-relaxed"><a class="hover:underline" href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h2>
                     {{ if eq .kind "social_profile" }}{{ with (.profile_bio | default .description) }}<p class="catalog-item-description social-bio mt-2 line-clamp-4 whitespace-pre-line text-sm text-muted-ink">{{ . | plainify | truncate 280 }}</p>{{ end }}{{ else }}{{ with .description }}<p class="catalog-item-description mt-2 line-clamp-3 text-sm text-muted-ink">{{ . | plainify | truncate 160 }}</p>{{ end }}{{ end }}
+                    {{ if and (eq .kind "video") $personIDs }}
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5" aria-label="{{ i18n "participantTag" }}">
+                      {{ range $personIDs }}
+                        <a data-catalog-person="{{ . }}" class="rounded-full border border-line bg-panel-muted px-2 py-1 text-xs text-ink hover:text-accent focus-visible:outline" href="{{ "catalog/" | relURL }}?people={{ . | urlquery }}">{{ index $verifiedPeople . }}</a>
+                      {{ end }}
+                    </div>
+                    {{ end }}
                     {{ if eq .kind "video" }}
                     <p class="catalog-item-stats mt-2 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-muted-ink">
                       <span class="catalog-item-views">{{ if isset . "view_count" }}{{ i18n "viewsPrefix" }} {{ printf "%.0f" (float .view_count) }}{{ else }}{{ i18n "viewsPrefix" }} 未取得{{ end }}</span>
