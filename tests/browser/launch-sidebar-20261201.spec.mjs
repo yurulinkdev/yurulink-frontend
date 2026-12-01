@@ -74,3 +74,19 @@ test('本公開記録は保持し、公開前の11月月別記事は非公開', 
   await record.click();
   await expect(page.locator('main h1')).toHaveText('本公開しました');
 });
+
+
+test('サポートDiscordの招待リンクは共通設定と一致する', async ({page}) => {
+  for (const path of ['/about/', '/change-log/']) {
+    await page.goto(path);
+    for (const region of ['aside', 'footer']) {
+      const links=page.locator(region+' a').filter({hasText:'サポートDiscord'});
+      expect(await links.count()).toBeGreaterThan(0);
+      for (const link of await links.all()) {
+        await expect(link).toHaveAttribute('href','https://discord.gg/hzpFRRcYcx');
+        await expect(link).toHaveAttribute('target','_blank');
+      }
+    }
+    await expect(page.locator('a[href="https://discord.gg/nBbd2XPW9"]')).toHaveCount(0);
+  }
+});
