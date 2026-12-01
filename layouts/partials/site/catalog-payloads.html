@@ -50,7 +50,8 @@
   仮想分類・人物・日付・文字列・ソートの複合条件はJSで正確に計算する。 */}}
 {{ $firsts := newScratch }}
 {{ $firsts.Set "pages" (dict) }}
-{{ $firstBase := printf "catalog-payload/first/%s/" (sha256 $markup) }}
+{{/* 先行パケットのスキーマ変更時も旧キャッシュとURLを共有しない。 */}}
+{{ $firstBase := printf "catalog-payload/first/v2/%s/" (sha256 $markup) }}
 {{ if $earlySafe }}
   {{ range sort $ranked "rank" "desc" }}
     {{ $ordinal := .i }}
