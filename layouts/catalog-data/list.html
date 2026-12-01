@@ -254,8 +254,8 @@
                         {{ $thumbnail := urls.Parse . }}
                         {{ if and (eq $thumbnail.Scheme "https") (eq $thumbnail.Host "i.ytimg.com") (not $thumbnail.User) }}
                           {{/* mqdefault=320×180、hqdefault=480×360(黒帯あり)。表示枠16:9へcoverし、元の画素比を変えず黒帯だけトリミングする。 */}}
-                          {{ $mq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)$" "mqdefault.$2" . }}
-                          {{ $hq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)$" "hqdefault.$2" . }}
+                          {{ $mq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)([?#].*)?$" "mqdefault.$2$3" . }}
+                          {{ $hq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)([?#].*)?$" "hqdefault.$2$3" . }}
                           <a href="{{ $url.String | safeURL }}" target="_blank" rel="noopener noreferrer" class="catalog-media relative block aspect-video overflow-hidden bg-panel-muted">
                             <img src="{{ $mq | safeURL }}" srcset="{{ $mq | safeURL }} 320w, {{ $hq | safeURL }} 480w" data-thumbnail-image sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) 50vw, 33vw" alt="" loading="lazy" decoding="async" width="320" height="180" class="h-full w-full object-cover" referrerpolicy="no-referrer">
                             {{ if and (eq $itemKind "video") $hasDuration }}
