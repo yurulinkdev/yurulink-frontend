@@ -6,12 +6,14 @@ test('JSON索引と全件HTMLは件数・属性・説明全文が一致する', 
   await expect(page.locator('#catalog.catalog-ready')).toBeAttached({timeout:30000});
   const report = await page.evaluate(async () => {
     const catalog = document.getElementById('catalog');
-    const [html,index,display,search] = await Promise.all([
+    const [html,manifest,search] = await Promise.all([
       fetch('/catalog-data/').then(r=>r.text()),
       fetch(catalog.dataset.indexUrl).then(r=>r.json()),
-      fetch(catalog.dataset.displayUrl).then(r=>r.json()),
       fetch(catalog.dataset.searchUrl).then(r=>r.json())
     ]);
+    const {rows:index,chunks,locations} = manifest;
+    const bodies = await Promise.all(chunks.map(url=>fetch(url).then(r=>r.json())));
+    const display = locations.map(([chunk,offset])=>bodies[chunk][offset]);
     const fallback = new DOMParser().parseFromString(html,'text/html');
     const cards = [...fallback.querySelectorAll('#catalog [data-catalog-item]')];
     let attrMismatch=0,searchMismatch=0,missingBodies=0;
@@ -20,7 +22,12 @@ test('JSON索引と全件HTMLは件数・属性・説明全文が一致する', 
       if (!attrs || [...card.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-search')
         .some(a=>String(attrs[a.name.slice(5)])!==a.value)) attrMismatch++;
       if ((card.dataset.search||'')!==search[i]) searchMismatch++;
-      if (typeof display[i]!=='string'||!display[i].includes('<article')) missingBodies++;
+      const clone = document.createElement('li');
+      clone.innerHTML = display[i] || '';
+      const links = node=>[...node.querySelectorAll('a[href]')].map(link=>link.getAttribute('href'));
+      if (typeof display[i]!=='string' || !clone.querySelector('article') ||
+          clone.querySelector('h2')?.textContent.trim()!==card.querySelector('h2')?.textContent.trim() ||
+          JSON.stringify(links(clone))!==JSON.stringify(links(card))) missingBodies++;
     }
     return {cards:cards.length,index:index.length,display:display.length,search:search.length,
       attrMismatch,searchMismatch,missingBodies,liveDom:document.querySelectorAll('#catalog [data-catalog-item]').length};
@@ -56,4 +63,71 @@ test('JSON取得失敗時は旧HTML経路を利用できる', async ({page}) => 
   await expect(page.locator('#catalog.catalog-ready')).toBeAttached({timeout:30000});
   await expect(page.locator('#catalog [data-catalog-item]')).toHaveCount(20);
   expect(fallback).toBe(true);
+});
+
+test('通常の初回パケットはDOMを保持し、全件本文を取得せず、必要な本文だけを取得・再利用する', async ({page}) => {
+  let release;
+  const gate = new Promise(resolve=>release=resolve);
+  const requested = [];
+  page.on('request',req=>requested.push(new URL(req.url()).pathname));
+  await page.route('**/catalog-payload/index.*.json',async route=>{await gate; await route.continue();});
+  try {
+    await page.goto('/catalog/?category=',{waitUntil:'domcontentloaded'});
+    await expect(page.locator('#catalog.catalog-first-page [data-catalog-item]')).toHaveCount(20);
+    await page.evaluate(()=>{window.__firstCatalogCard = document.querySelector('#catalog [data-catalog-item]');});
+    await expect(page.locator('#catalog-skeleton')).toBeHidden();
+  } finally {release();}
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  expect(await page.evaluate(()=>window.__firstCatalogCard===document.querySelector('#catalog [data-catalog-item]'))).toBe(true);
+  expect(requested.filter(url=>/\/catalog-payload\/(?:chunks\/|display\.|search\.)/.test(url))).toEqual([]);
+  await page.locator('#pagination-top button').filter({hasText:/^2$/}).click();
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  await expect(page.locator('#pagination-top [aria-current="page"]')).toHaveText('2');
+  const firstChunkRequests = requested.filter(url=>url.includes('/catalog-payload/chunks/')).length;
+  expect(firstChunkRequests).toBeGreaterThan(0);
+  expect(firstChunkRequests).toBeLessThanOrEqual(2);
+  await page.locator('#pagination-top button').filter({hasText:/^1$/}).click();
+  await expect(page.locator('#pagination-top [aria-current="page"]')).toHaveText('1');
+  await page.locator('#pagination-top button').filter({hasText:/^2$/}).click();
+  await expect(page.locator('#pagination-top [aria-current="page"]')).toHaveText('2');
+  expect(requested.filter(url=>url.includes('/catalog-payload/chunks/')).length).toBe(firstChunkRequests);
+});
+
+test('複合検索の取得待ちでもフッターは画面外、失敗時にHTML代替へのリンクを出す', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  let release;
+  const gate = new Promise(resolve=>release=resolve);
+  await page.route('**/catalog-payload/chunks/*.json',async route=>{await gate; await route.fulfill({status:503,body:'unavailable'});});
+  try {
+    await page.goto('/catalog/?category=&sort=oldest',{waitUntil:'domcontentloaded'});
+    await expect(page.locator('#catalog-skeleton')).toBeVisible();
+    await expect(page.locator('#catalog')).toHaveAttribute('aria-busy','true');
+    expect(await page.locator('footer').first().evaluate(node=>node.getBoundingClientRect().top)).toBeGreaterThanOrEqual(844);
+    await expect(page.locator('#catalog [data-catalog-item]')).toHaveCount(0);
+  } finally {release();}
+  await expect(page.locator('#catalog-loading a')).toBeVisible();
+  await expect(page.locator('#catalog-loading')).toContainText('読み込めませんでした');
+  await expect(page.locator('#catalog-skeleton')).toBeHidden();
+  await expect(page.locator('#catalog')).toHaveAttribute('aria-busy','false');
+});
+
+test('遅い本文取得中に条件を変えても古い結果を描画しない', async ({page}) => {
+  await page.goto('/catalog/?category=',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  let release;
+  const gate = new Promise(resolve=>release=resolve);
+  let requested = 0;
+  await page.route('**/catalog-payload/chunks/*.json',async route=>{
+    requested++; await gate; await route.continue().catch(()=>{});
+  });
+  try {
+    await page.locator('#sort-order').selectOption('oldest');
+    await expect.poll(()=>requested).toBeGreaterThan(0);
+    await expect(page.locator('#catalog-skeleton')).toBeVisible();
+    await page.locator('#sort-order').selectOption('newest');
+    await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+    await expect(page.locator('#catalog [data-catalog-item]')).toHaveCount(20);
+  } finally {release();}
+  await expect(page.locator('#sort-order')).toHaveValue('newest');
+  await expect(page).not.toHaveURL(/sort=oldest/);
 });
