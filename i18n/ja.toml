@@ -567,3 +567,14 @@ other = "該当する名前がありません。"
 
 [catalogPeopleRoleLegend]
 other = "🟢 主要人物 ／ 🟨 監修者・言語学者・専門家 ／ 🟤 その他関連人物"
+
+[siteCatalogStats]
+other = "掲載コンテンツ数"
+[siteVideoCount]
+other = "総動画数"
+[siteVideoUnit]
+other = "本"
+[siteLinkCount]
+other = "リンク数"
+[siteLinkUnit]
+other = "個"

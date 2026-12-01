@@ -183,6 +183,7 @@ test -s public/about/smoke-ci/index.html
 ! grep -q 'id="category-buttons"' public/about/index.html
 ! grep -q 'js/site.js' public/catalog/index.html
 ! grep -q 'welcome-catalog-link' public/index.html
+! grep -q 'sidebar-catalog-stats' public/index.html
 grep -q 'YuruLinkへようこそ' public/index.html
 ! grep -q 'id="catalog"' public/index.html
 echo "::endgroup::"
