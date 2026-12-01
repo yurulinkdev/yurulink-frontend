@@ -5,9 +5,9 @@ noindex = false
 preview = false
 og_image = "ogp/yurulink-light.png"
 [params.submission]
-# 投稿審査のE2Eと承認までは本番受付を有効化しない。
-enabled = false
-embed_enabled = false
+# 2026-12-02: 運営者承認により投稿受付のみ有効。審査・自動公開の設定は別管理。
+enabled = true
+embed_enabled = true
 [params.analytics]
 ga4_measurement_id = "G-8Y659Y3Y8Y"
 ga4_hostnames = ["www.yurulink.com"]

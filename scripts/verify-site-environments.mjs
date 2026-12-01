@@ -23,8 +23,12 @@ function build(target, native=false){
   const noindex=/<meta\b[^>]*\bname=(?:"robots"|robots)[^>]*noindex/i.test(root);
   assert(noindex===(target!=='production'),target+' noindex mismatch');
   const form=/<iframe\b[^>]*\bid=(?:"submission-form-frame"|submission-form-frame)/i.test(submit);
-  assert(form===(target!=='production'),target+' submission iframe state mismatch');
-  if(target==='production')assert(!/<a\b[^>]*\bid=(?:"submission-external-link"|submission-external-link)/i.test(submit),'Production exposes unvalidated form');
+  // 2026-12-02: 投稿受付は両環境で開放。審査・公開フローは別管理。
+  assert(form,target+' submission iframe missing');
+  assert(/<a\b[^>]*\bid=(?:"submission-external-link"|submission-external-link)/i.test(submit),target+' external form link missing');
+  assert(/<a\b[^>]*\bid=(?:"contribution-link"|contribution-link)/i.test(catalog),target+' sidebar submission CTA missing');
+  assert(submit.includes('https://forms.gle/hgYcATGs2oHEbf9v9'),target+' external form URL mismatch');
+  assert(submit.includes('https://docs.google.com/forms/d/e/1FAIpQLSdEPu603sKgCEiwwlvTFrvIjuV10dvtaRE6WlRHJPCfWQps-g/viewform?embedded=true'),target+' iframe URL mismatch');
   assert(root.includes('welcome-catalog-link'),'Welcome entry missing');
   assert(!/<[^>]+\bid=(?:"catalog"|catalog)(?:\s|>)/i.test(root),'Welcome includes catalog unexpectedly');
   console.log('SITE_RELEASE_BUILD_OK '+JSON.stringify({target,canonical:url,noindex,form}));
