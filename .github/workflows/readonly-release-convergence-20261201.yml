@@ -1,0 +1,59 @@
+name: Read-only release convergence check 20261201
+on:
+  push:
+    branches: [ops/main-convergence-check-20261201]
+    paths: ['.github/workflows/readonly-release-convergence-20261201.yml']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare pinned published and validated candidate catalogs without writes
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          main = '950fda124d79fe1127160307a062ed2e84b61e06'
+          stage = '91006459385250cf28a6ff3afdab1e2881760a38'
+          def data(sha):
+              return json.loads(subprocess.check_output(['git','show',sha+':data/public/catalog.json']))
+          a,b = data(main),data(stage)
+          print('main items:',len(a['items']),'staging items:',len(b['items']))
+          print('keys:',sorted(set(a)|set(b)))
+          equal,changed=[],[]
+          for k in sorted(set(a)|set(b)):
+              if a.get(k)==b.get(k):
+                  equal.append(k)
+              else:
+                  changed.append(k)
+              if isinstance(a.get(k),list) and isinstance(b.get(k),list):
+                  print(k,'main:',len(a[k]),'staging:',len(b[k]),'exact:',a[k]==b[k])
+          print('exact keys:',equal,'changed keys:',changed)
+          for k in ['items','programs','collections']:
+              x={r['id']:r for r in a[k]}
+              y={r['id']:r for r in b[k]}
+              print(k,'removed:',len(x.keys()-y.keys()),'added:',len(y.keys()-x.keys()),'changed:',sum(x[id]!=y[id] for id in x.keys()&y.keys()))
+              assert x.keys()==y.keys(),k+' ID set drift'
+              if k=='items':
+                  fields=sorted({f for id in x for f in set(x[id])|set(y[id]) if x[id].get(f)!=y[id].get(f)})
+                  print('item fields changed:',fields)
+                  assert not fields,'item content changed'
+              else:
+                  metadata={'order','person_ids','name','title','channel_group'}
+                  print(k,'changed field names:',sorted({f for id in x for f in set(x[id])|set(y[id]) if x[id].get(f)!=y[id].get(f)}))
+                  for id in x:
+                      assert {k:v for k,v in x[id].items() if k not in metadata}=={k:v for k,v in y[id].items() if k not in metadata},id
+          assert a['memberships']==b['memberships']
+          assert a['item_programs']==b['item_programs']
+          assert a['schema_version']==b['schema_version']==2
+          for path in ['content/change-log/2026-11.md','content/change-log/2026-12.md']:
+              assert subprocess.check_output(['git','show',main+':'+path])==subprocess.check_output(['git','show',stage+':'+path]),path
+          allowed={'programs','collections','people','people_directory','generated_at','generation_id','updated_at'}
+          assert set(changed)<=allowed,changed
+          print('PASS: content, IDs, membership and changelog preserved; changed keys restricted to metadata')
+          PY
