@@ -657,7 +657,7 @@ test('video cards show the actual related program and preserve channel/playlist 
     const videos = window.YuruLinkCatalogItems.filter(x => x.dataset.kind === 'video');
     return {
       total: videos.length,
-      labeled: videos.filter(x => /ゆる/.test(x.querySelector('.catalog-item-meta')?.textContent || '')).length,
+      labeled: videos.filter(x => /ゆる/.test(x.dataset.programLabels || '')).length,
       matched: videos.filter(x => x.dataset.programLabels).length
     };
   });

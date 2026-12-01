@@ -187,7 +187,7 @@ grep -q 'YuruLinkへようこそ' public/index.html
 ! grep -q 'id="catalog"' public/index.html
 echo "::endgroup::"
 grep -q "catalog-list-view" assets/css/input.css
-grep -q "catalog-item-date" layouts/catalog-data/list.html
+grep -q "catalog-item-date" layouts/partials/site/catalog-cards.html
 # main固有のDiscord通知資産をstagingへ保持した場合の静的安全検証。
 echo "::group::Discord notification route validation"
 node --check ops/notifications/notify-discord.js

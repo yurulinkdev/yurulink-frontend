@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('ルートは独立したWelcomeのみ。検索一覧・重いデータを取得せず、唯一の案内CTAで一覧へ', async ({page}) => {
   let catalogRequests = 0;
-  page.on('request', req => { if (req.url().includes('/catalog-data/')) catalogRequests += 1; });
+  page.on('request', req => { if (/\/catalog-(?:data|payload)\//.test(req.url())) catalogRequests += 1; });
   const response = await page.goto('/', { waitUntil: 'load' });
   expect(response?.status()).toBe(200);
   await expect(page.getByRole('heading', {name: 'YuruLinkへようこそ'})).toBeVisible();
@@ -46,7 +46,7 @@ test('左メニュー分類はWelcomeから/catalog/へ遷移し、ロゴでWelc
 test('クエリ付きルートもWelcomeのまま。遅延転送・検索HTMLの取得を禁止', async ({page}) => {
   const requests = [];
   page.on('request', request => {
-    if (/\/catalog-data\//.test(request.url())) requests.push(request.url());
+    if (/\/catalog-(?:data|payload)\//.test(request.url())) requests.push(request.url());
   });
   const url = '/?category=browse%3Aweb-community&sort=likes-asc';
   const response = await page.goto(url, {waitUntil:'load'});
@@ -63,10 +63,12 @@ test('クエリ付きルートもWelcomeのまま。遅延転送・検索HTMLの
   expect(await page.evaluate(() => typeof window.YuruLinkCatalogItems)).toBe('undefined');
 });
 
-test('検索画面は独立ページ。遅延カタログ取得まで案内・検索UIを先に表示しDOMは20件のみ', async ({page}) => {
+test('通常アクセスは索引を待たず最初の20件を表示し、全件HTMLや全文索引を取得しない', async ({page}) => {
   let allowResponse;
   const release = new Promise(resolve => { allowResponse = resolve; });
-  await page.route('**/catalog-data/', async route => {
+  const requests = [];
+  page.on('request', req=>requests.push(req.url()));
+  await page.route('**/catalog-payload/index.*.json', async route => {
     await release;
     await route.continue();
   });
@@ -74,9 +76,8 @@ test('検索画面は独立ページ。遅延カタログ取得まで案内・�
     const response = await page.goto('/catalog/', {waitUntil:'domcontentloaded'});
     expect(response?.status()).toBe(200);
     await expect(page.locator('#query')).toBeVisible();
-    await expect(page.locator('#catalog-loading')).toBeVisible();
-    await expect(page.locator('#catalog [data-catalog-item]')).toHaveCount(0);
-    await expect(page.getByRole('heading',{name:'YuruLinkへようこそ'})).toHaveCount(0);
+    await expect(page.locator('#catalog.catalog-first-page [data-catalog-item]')).toHaveCount(20);
+    await expect(page.locator('#catalog.catalog-ready')).toHaveCount(0);
   } finally {
     allowResponse();
   }
@@ -85,12 +86,48 @@ test('検索画面は独立ページ。遅延カタログ取得まで案内・�
   await expect(page.locator('#catalog-loading')).toBeHidden();
   const stats = await page.evaluate(() => ({
     indexCount: window.YuruLinkCatalogItems.length,
-    liveDomCount: document.querySelectorAll('#catalog [data-catalog-item]').length,
-    fcp: performance.getEntriesByType('paint').find(x => x.name === 'first-contentful-paint')?.startTime ?? null
+    indexDomCount: window.YuruLinkCatalogItems.filter(item=>item instanceof Element).length,
+    liveDomCount: document.querySelectorAll('#catalog [data-catalog-item]').length
   }));
-  console.log('YURULINK_DEFERRED_CATALOG=' + JSON.stringify(stats));
+  console.log('YURULINK_JSON_CATALOG=' + JSON.stringify(stats));
   expect(stats.indexCount).toBeGreaterThan(3000);
+  expect(stats.indexDomCount).toBe(0);
   expect(stats.liveDomCount).toBe(20);
+  expect(requests.filter(url=>/\/catalog-data\/|\/catalog-payload\/search\./.test(url))).toEqual([]);
+});
+
+test('明示カテゴリの先行20件は全件を一瞬も表示せず、索引確定後と同じ', async ({page}) => {
+  let release;
+  const blocked = new Promise(resolve=>release=resolve);
+  await page.route('**/catalog-payload/index.*.json', async route=>{await blocked; await route.continue();});
+  const category = 'browse:video:youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg';
+  let early;
+  try {
+    await page.goto('/catalog/?category=' + encodeURIComponent(category), {waitUntil:'domcontentloaded'});
+    const cards = page.locator('#catalog.catalog-first-page [data-catalog-item]');
+    await expect(cards).toHaveCount(20);
+    early = await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.title));
+    expect(await cards.evaluateAll(nodes=>nodes.every(node=>node.dataset.categoryIds.includes('youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg')))).toBe(true);
+  } finally { release(); }
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  expect(await page.locator('#catalog [data-catalog-item]').evaluateAll(nodes=>nodes.map(node=>node.dataset.title))).toEqual(early);
+});
+
+test('複合条件の場合に先行20件を表示せず、全文検索を取得して結果を確定する', async ({page}) => {
+  let release;
+  const blocked = new Promise(resolve=>release=resolve);
+  const requests=[];
+  page.on('request', req=>requests.push(req.url()));
+  await page.route('**/catalog-payload/search.*.json', async route=>{await blocked; await route.continue();});
+  try {
+    await page.goto('/catalog/?q=' + encodeURIComponent('ゆる言語学ラジオ'), {waitUntil:'domcontentloaded'});
+    await expect.poll(()=>requests.some(url=>/\/catalog-payload\/search\./.test(url))).toBe(true);
+    await expect(page.locator('#catalog [data-catalog-item]')).toHaveCount(0);
+    await expect(page.locator('#catalog-loading')).toBeVisible();
+    expect(requests.some(url=>/\/catalog-payload\/first\//.test(url))).toBe(false);
+  } finally { release(); }
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  await expect(page.locator('#catalog [data-catalog-item]')).not.toHaveCount(0);
 });
 
 // 初回訪問ガイドはiPhoneの画面最下部に固定せず、メニューボタンの直下へ。
