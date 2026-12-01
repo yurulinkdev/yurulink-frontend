@@ -132,12 +132,17 @@
             {{ end }}
           </div>
           {{ $payload := partial "site/catalog-payloads.html" . }}
-          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog" data-index-url="{{ $payload.index }}" data-display-url="{{ $payload.display }}" data-search-url="{{ $payload.search }}" data-first-base="{{ $payload.firstBase }}">
+          <div class="catalog-results-region">
+          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog" aria-busy="true" data-index-url="{{ $payload.index }}" data-search-url="{{ $payload.search }}" data-first-base="{{ $payload.firstBase }}">
           </ul>
+          <div id="catalog-skeleton" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+            {{ range seq 3 }}<div class="catalog-skeleton-card"><div></div><span></span><span></span></div>{{ end }}
+          </div>
           <p id="catalog-loading" role="status" aria-live="polite" class="mt-4 rounded-xl border border-line bg-panel p-4 text-sm text-muted-ink">{{ i18n "catalogLoading" }} <a class="text-accent underline" href="{{ "catalog-data/" | relURL }}">{{ i18n "catalogOpenHTML" }}</a></p>
 
           <nav id="pagination" class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPage" }}"></nav>
           <p id="no-results" class="rounded-xl border border-dashed border-line p-6 text-muted-ink" hidden>{{ i18n "catalogNoResults" }}</p>
+          </div>
         {{ end }}
       </section>
 {{ end }}

@@ -12,8 +12,11 @@ test('website types are independent of officiality, with browser-only fixture', 
     ['仮想ID誤設定','website','web','unknown','false','', 'browse:web-type:web_service'],
   ].map(([title,kind,platform,provenance,verified,type,category=kind]) =>
     ({'catalog-item':'',kind,platform,category,provenance,'classification-verified':verified,'website-type-id':type,title}));
-  await page.route('**/catalog-payload/index.*.json', route=>route.fulfill({json:fixture}));
-  await page.route('**/catalog-payload/display.*.json', route=>route.fulfill({json:fixture.map(row=>`<article>${row.title}</article>`)}));
+  const chunk = '/catalog-payload/chunks/0000.' + 'a'.repeat(64) + '.json';
+  await page.route('**/catalog-payload/index.*.json', route=>route.fulfill({json:{
+    rows:fixture,chunks:[chunk],locations:fixture.map((_,i)=>({chunk:0,offset:i})),chunkSize:100
+  }}));
+  await page.route('**/catalog-payload/chunks/*.json', route=>route.fulfill({json:fixture.map(row=>`<article>${row.title}</article>`)}));
   await gotoAndWaitForCatalog(page,'/catalog/?category=browse%3Aweb-type%3Aweb_service');
   const nav=page.locator('#category-buttons [data-nav-group="website-types"]');
   await expect(nav.locator('[data-category^="browse:web-type:"]')).toHaveCount(8);

@@ -139,17 +139,40 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       const image = item.querySelector('img[data-thumbnail-image]');
       if (image && image.sizes !== sizes) image.sizes = sizes;
     });
+    // 最初の画像はLCP候補。先行パケットをDOMへ挿入する前に優先度を上げる。
+    const firstImage = visibleItems[0]?.querySelector('img[data-thumbnail-image]');
+    if (firstImage) {
+      firstImage.loading = 'eager';
+      firstImage.setAttribute('fetchpriority','high');
+    }
   };
   let initialView = 'grid';
   try { initialView = localStorage.getItem(viewKey) || 'grid'; } catch { /* storage disabled */ }
   // 静的カードを含むテストfixtureと、JSON配信を同じ絞り込み処理で扱う。
   const cardTemplate = document.createElement('template');
-  const readJSON = async url => {
-    const response = await fetch(url, {credentials:'same-origin'});
+  const readJSON = async (url, options = {}) => {
+    const response = await fetch(url, {credentials:'same-origin', ...options});
     if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
-    const value = await response.json();
-    if (!Array.isArray(value)) throw new Error('Catalog JSON is not an array');
-    return value;
+    return response.json();
+  };
+  const skeleton = document.getElementById('catalog-skeleton');
+  const loadingText = loading?.firstChild?.textContent;
+  const pending = (withSkeleton = true) => {
+    catalog.setAttribute('aria-busy','true');
+    if (skeleton) skeleton.hidden = !withSkeleton;
+    if (loading) {
+      loading.hidden = !withSkeleton;
+      if (loadingText) loading.firstChild.textContent = loadingText;
+    }
+  };
+  const showFailure = (error) => {
+    console.error('YuruLink: catalog payload failed',error);
+    catalog.setAttribute('aria-busy','false');
+    if (skeleton) skeleton.hidden = true;
+    if (loading) {
+      loading.hidden = false;
+      loading.firstChild.textContent = ylText('catalogLoadingFailed', 'リンク一覧を読み込めませんでした。通信状態を確認して再読み込みするか、');
+    }
   };
   const asDataset = attrs => Object.fromEntries(Object.entries(attrs).map(([key,value]) =>
     [key.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), String(value)]));
@@ -162,7 +185,43 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   };
   let items = [...catalog.querySelectorAll('[data-catalog-item]')];
   let remote = false;
-  let displayRows = null;
+  let manifest = null;
+  const firstBodies = new Map();
+  const chunkCache = new Map();
+  let renderedNodes = new Map();
+  const bodyAt = ordinal => {
+    if (firstBodies.has(ordinal)) return firstBodies.get(ordinal);
+    const {chunk,offset} = manifest.locations[ordinal];
+    return chunkCache.get(chunk)?.[offset];
+  };
+  const requiredChunks = records => [...new Set(records.filter(record =>
+    bodyAt(record.item.index) === undefined).map(record=>manifest.locations[record.item.index].chunk))];
+  const fetchChunk = async (chunk, signal, priority = 'high') => {
+    if (chunkCache.has(chunk)) {
+      const rows = chunkCache.get(chunk);
+      chunkCache.delete(chunk);
+      chunkCache.set(chunk,rows);
+      return;
+    }
+    const rows = await readJSON(manifest.chunks[chunk],{signal,priority});
+    const expected = Math.min(manifest.chunkSize, manifest.rows.length - chunk * manifest.chunkSize);
+    if (!Array.isArray(rows) || rows.length !== expected || !rows.every(body=>typeof body === 'string'))
+      throw new Error('Catalog chunk/index mismatch');
+    if (!signal.aborted) chunkCache.set(chunk,rows);
+  };
+  const fetchChunks = async (chunks, signal) => {
+    let next = 0;
+    await Promise.all(Array.from({length:Math.min(4,chunks.length)},async()=>{
+      while (!signal.aborted && next < chunks.length) await fetchChunk(chunks[next++],signal);
+    }));
+  };
+  const trimCache = records => {
+    const kept = new Set(records.map(record=>manifest.locations[record.item.index].chunk));
+    for (const key of chunkCache.keys()) {
+      if (chunkCache.size <= Math.max(24,kept.size)) break;
+      if (!kept.has(key)) chunkCache.delete(key);
+    }
+  };
   let searchRows = null;
   let searchPromise = null;
   let initializing = true;
@@ -173,7 +232,12 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   let interacted = false;
   const invalidatePreview = () => {
     interacted = true;
-    if (initializing) catalog.replaceChildren();
+    if (initializing) {
+      catalog.replaceChildren();
+      catalog.classList.remove('catalog-first-page');
+      renderedNodes.clear();
+      pending();
+    }
   };
   if (!items.length && catalog.dataset.indexUrl) {
     // 最初の20件は指定条件が単純な場合のみ先行表示。全件索引取得後に照合する。
@@ -187,11 +251,17 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     // 検索欄はヘッダーにある。準備中の条件変更で古いプレビューを残さない。
     document.addEventListener('input', invalidatePreview, {capture:true});
     document.addEventListener('change', invalidatePreview, {capture:true});
-    if (simple && firstUrl) {
-      readJSON(firstUrl).then(rows => {
-        if (!initializing || interacted || !rows.length) return;
-        const visible = rows.map(({attrs,html}) => {
+    currentView = initialView === 'list' ? 'list' : 'grid';
+    catalog.classList.toggle('catalog-list-view',currentView === 'list');
+    skeleton?.classList.toggle('catalog-list-view',currentView === 'list');
+    const firstPromise = simple && firstUrl ? readJSON(firstUrl,{priority:'high'}).then(rows => {
+        if (!Array.isArray(rows) || rows.length > 20 || !rows.every(row =>
+          Number.isSafeInteger(row.i) && row.i >= 0 && row.attrs && typeof row.html === 'string'))
+          throw new Error('Catalog first packet invalid');
+        if (!initializing || interacted || !rows.length) return [];
+        const visible = rows.map(({attrs,html,i}) => {
           const node = materialize(attrs,html);
+          renderedNodes.set(i,node);
           formatVisibleRecord(toRecord(node));
           return node;
         });
@@ -206,21 +276,40 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         }
         catalog.replaceChildren(...visible);
         catalog.classList.add('catalog-first-page');
-      }).catch(error => console.warn('YuruLink: first page unavailable',error));
-    }
+        pending(false);
+        return rows;
+      }).catch(error => { console.warn('YuruLink: first page unavailable',error); return []; }) : Promise.resolve([]);
     try {
-      const [indexRows, bodies] = await Promise.all([
-        readJSON(catalog.dataset.indexUrl),
-        readJSON(catalog.dataset.displayUrl)
-      ]);
-      if (!indexRows.length || indexRows.length !== bodies.length ||
-          !indexRows.every(row => row && typeof row === 'object' && !Array.isArray(row)) ||
-          !bodies.every(body => typeof body === 'string')) throw new Error('Catalog index/display mismatch');
-      displayRows = bodies;
+      const [data, firstRows] = await Promise.all([readJSON(catalog.dataset.indexUrl,{priority:simple && firstUrl ? 'low' : 'high'}), firstPromise]);
+      const {rows:indexRows,chunks,locations,chunkSize} = data || {};
+      if (!Array.isArray(indexRows) || !indexRows.length ||
+          !indexRows.every(row=>row && typeof row === 'object' && !Array.isArray(row)) ||
+          !Number.isSafeInteger(chunkSize) || chunkSize < 1 ||
+          !Array.isArray(chunks) || chunks.length !== Math.ceil(indexRows.length/chunkSize) ||
+          !chunks.every(url=>typeof url === 'string' && /^\/catalog-payload\/chunks\/\d+\.[a-f0-9]{64}\.json$/.test(url)) ||
+          !Array.isArray(locations) || locations.length !== indexRows.length ||
+          !locations.every(loc=>loc && Number.isSafeInteger(loc.chunk) && Number.isSafeInteger(loc.offset) &&
+            loc.chunk>=0 && loc.chunk<chunks.length && loc.offset>=0 && loc.offset<chunkSize &&
+            loc.chunk*chunkSize+loc.offset<indexRows.length) ||
+          new Set(locations.map(loc=>loc.chunk*chunkSize+loc.offset)).size !== indexRows.length)
+        throw new Error('Catalog manifest invalid');
+      manifest = data;
+      if (!interacted && firstRows.every(({i,attrs})=>indexRows[i] &&
+          Object.keys(attrs).length===Object.keys(indexRows[i]).length &&
+          Object.entries(attrs).every(([key,value])=>indexRows[i][key]===value))) {
+        firstRows.forEach(({i,html})=>firstBodies.set(i,html));
+      } else {
+        renderedNodes.clear();
+        catalog.replaceChildren();
+        pending();
+      }
       items = indexRows.map((attrs,index)=>({attrs,index,dataset:asDataset(attrs)}));
       remote = true;
     } catch (error) {
       console.warn('YuruLink: JSON payload unavailable; use HTML fallback',error);
+      renderedNodes.clear();
+      catalog.replaceChildren();
+      pending();
       // 取得エラー時のみ従来HTMLへフォールバックする。通常時は全件DOMを生成しない。
     } finally {
       initializing = false;
@@ -243,7 +332,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (!items.length) throw new Error('Catalog is empty');
   } catch (error) {
     console.error('YuruLink: deferred catalog load failed', error);
-    if (loading) loading.firstChild.textContent = ylText('catalogLoadingFailed', 'リンク一覧を読み込めませんでした。通信状態を確認して再読み込みするか、');
+    showFailure(error);
     return;
   }
   initializing = false;
@@ -251,7 +340,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   window.YuruLinkCatalogItems = items;
   const ensureSearch = () => {
     if (!searchPromise) searchPromise = readJSON(catalog.dataset.searchUrl).then(rows => {
-      if (rows.length !== items.length || !rows.every(value => typeof value === 'string'))
+      if (!Array.isArray(rows) || rows.length !== items.length || !rows.every(value => typeof value === 'string'))
         throw new Error('Catalog search/index mismatch');
       searchRows = rows.map(value=>value.toLocaleLowerCase('ja'));
     }).catch(error => { searchPromise = null; throw error; });
@@ -421,6 +510,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const applyView = value => {
     currentView = value === 'list' ? 'list' : 'grid';
     catalog.classList.toggle('catalog-list-view', currentView === 'list');
+    skeleton?.classList.toggle('catalog-list-view',currentView === 'list');
     applyImageSizes([...catalog.querySelectorAll('[data-catalog-item]:not([hidden])')]);
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogView === currentView)));
   };
@@ -833,7 +923,24 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       document.getElementById('close-categories')?.click();
     });
   }
-  const renderPagination = pages => {
+  let prefetchFlight = null;
+  const cancelPrefetch = () => {
+    prefetchFlight?.controller.abort();
+    prefetchFlight = null;
+  };
+  const prefetch = (matching,target) => {
+    if (!remote || navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '')) return;
+    const chunks = requiredChunks(matching.slice((target-1)*pageSize,target*pageSize));
+    if (chunks.length !== 1 || prefetchFlight?.chunk === chunks[0]) return;
+    cancelPrefetch();
+    const controller = new AbortController();
+    const flight = {chunk:chunks[0],controller,promise:null};
+    prefetchFlight = flight;
+    flight.promise = fetchChunk(flight.chunk,controller.signal,'low').catch(()=>{}).finally(()=>{
+      if (prefetchFlight === flight) prefetchFlight = null;
+    });
+  };
+  const renderPagination = (pages,matching) => {
     for (const pagination of paginations) {
       pagination.replaceChildren();
       if (pages <= 1) continue;
@@ -844,6 +951,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         button.disabled = disabled;
         button.className = 'rounded-lg border border-line px-3 py-1.5 text-sm disabled:opacity-40';
         if (current) button.setAttribute('aria-current', 'page');
+        if (!disabled && target === page + 1) {
+          button.addEventListener('pointerenter',()=>prefetch(matching,target),{once:true});
+          button.addEventListener('focus',()=>prefetch(matching,target),{once:true});
+        }
         button.addEventListener('click', () => {
           page = target;
           update();
@@ -922,8 +1033,21 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     return true;
   };
   let updateRevision = 0;
-  const update = () => {
+  let updateController = null;
+  const showPendingResults = () => {
+    catalog.classList.remove('catalog-ready');
+    catalog.replaceChildren();
+    renderedNodes.clear();
+    if (count) count.textContent = '';
+    if (empty) empty.hidden = true;
+    paginations.forEach(node=>node.replaceChildren());
+    pending();
+  };
+  const update = async () => {
     const revision = ++updateRevision;
+    updateController?.abort();
+    const controller = new AbortController();
+    updateController = controller;
     renderPersonSelection();
     if (typeFilterStatus) {
       const labels = validTypes.filter(type => selectedTypes.has(type)).map(type => typeLabels[type]);
@@ -932,16 +1056,11 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     const q = (search?.value || '').trim().toLocaleLowerCase('ja');
     if (q && remote && !searchRows) {
       // 全文索引が届くまでは結果件数を確定しない。入力変更時は最新条件で再評価。
-      catalog.classList.remove('catalog-ready');
-      catalog.replaceChildren();
-      if (count) count.textContent = '';
-      if (empty) empty.hidden = true;
-      paginations.forEach(node=>node.replaceChildren());
-      if (loading) loading.hidden = false;
+      cancelPrefetch();
+      showPendingResults();
       ensureSearch().then(()=>{ if (revision === updateRevision) update(); }).catch(error=>{
         if (revision !== updateRevision) return;
-        console.error('YuruLink: catalog search failed',error);
-        if (loading) loading.firstChild.textContent = ylText('catalogLoadingFailed', 'リンク一覧を読み込めませんでした。通信状態を確認して再読み込みするか、');
+        showFailure(error);
       });
       return;
     }
@@ -950,16 +1069,43 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     const pages = Math.max(1, Math.ceil(matching.length/pageSize));
     page = Math.min(Math.max(1,page),pages);
     const visibleRecords = matching.slice((page-1)*pageSize,page*pageSize);
+    if (remote) {
+      const chunks = requiredChunks(visibleRecords);
+      const flight = prefetchFlight;
+      if (flight && !chunks.includes(flight.chunk)) cancelPrefetch();
+      if (chunks.length) {
+        showPendingResults();
+        try {
+          if (flight && chunks.includes(flight.chunk)) await flight.promise;
+          if (revision !== updateRevision || controller.signal.aborted) return;
+          await fetchChunks(requiredChunks(visibleRecords),controller.signal);
+        } catch (error) {
+          if (revision !== updateRevision) return;
+          controller.abort();
+          showFailure(error);
+          return;
+        }
+        if (revision !== updateRevision || controller.signal.aborted) return;
+      }
+    }
+    const nextNodes = new Map();
     const visible = visibleRecords.map(record => {
-      const item = remote ? materialize(record.item.attrs, displayRows[record.item.index]) : record.item;
+      const ordinal = record.item.index;
+      const item = remote ? (renderedNodes.get(ordinal) || materialize(record.item.attrs,bodyAt(ordinal))) : record.item;
+      if (remote) nextNodes.set(ordinal,item);
       formatVisibleRecord(record,item);
       return item;
     });
     applyImageSizes(visible);
     if (!remote) while (catalog.firstChild) cardTemplate.content.append(catalog.firstChild);
-    // JSON経路は表示分だけ構築し、前ページのDOMは解放する。
-    catalog.replaceChildren(...visible);
+    // 同じ先行カードはDOMを保持。再挿入による画像・フォーカス・描画位置のリセットを防ぐ。
+    if (catalog.children.length !== visible.length || visible.some((node,i)=>catalog.children[i]!==node))
+      catalog.replaceChildren(...visible);
+    renderedNodes = nextNodes;
+    if (remote) trimCache(visibleRecords);
     if (loading) loading.hidden = true;
+    if (skeleton) skeleton.hidden = true;
+    catalog.setAttribute('aria-busy','false');
     catalog.classList.add('catalog-ready');
     const label = categoryLabels.get(category) || virtualLabels.get(category)
       || (category.startsWith('browse:playlists:') ? ylText('navPlaylistList','プレイリスト一覧') : '')
@@ -986,7 +1132,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       button.classList.toggle('bg-panel-muted', button.dataset.category === category);
     });
     window.YuruLinkCategoryState?.sync(category);
-    renderPagination(pages);
+    renderPagination(pages,matching);
     const url = new URL(location.href);
     for (const [key,value] of [['category',category],['q',q],['page',page===1?'':String(page)],['size',pageSize===20?'':String(pageSize)],['sort',sort==='newest'?'':sort],['types',validTypes.filter(value=>selectedTypes.has(value)).join(',')],['date_field',dateField==='updated'?'updated':''],['from',dateFrom],['to',dateTo],['people',peopleDefinitions.filter(person=>selectedPeople.has(person.id)).map(person=>person.id).join(',')]]) {
       if (value) url.searchParams.set(key,value);
@@ -1054,7 +1200,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (pageSizeSelect) pageSizeSelect.value=String(pageSize);
     update();
   });
-  update();
+  await update();
   // 初期URLでリスト表示の記憶を復元。既に非表示になった全件画像を走査しない。
   applyView(initialView);
 })().catch(error => {

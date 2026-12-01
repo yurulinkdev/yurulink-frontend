@@ -50,9 +50,11 @@
   仮想分類・人物・日付・文字列・ソートの複合条件はJSで正確に計算する。 */}}
 {{ $firsts := newScratch }}
 {{ $firsts.Set "pages" (dict) }}
-{{ $firstBase := printf "catalog-payload/first/%s/" (sha256 $markup) }}
+{{/* 先行パケットのスキーマ変更時も旧キャッシュとURLを共有しない。 */}}
+{{ $firstBase := printf "catalog-payload/first/v2/%s/" (sha256 $markup) }}
 {{ if $earlySafe }}
   {{ range sort $ranked "rank" "desc" }}
+    {{ $ordinal := .i }}
     {{ $attrs := index $index .i }}
     {{ $body := index $display .i }}
     {{ $keys := slice "all" }}
@@ -90,7 +92,7 @@
     {{ range uniq $keys }}
       {{ $prior := index ($firsts.Get "pages") . | default (slice) }}
       {{ if lt (len $prior) 20 }}
-        {{ $firsts.SetInMap "pages" . (append (dict "attrs" $attrs "html" $body) $prior) }}
+        {{ $firsts.SetInMap "pages" . (append (dict "attrs" $attrs "html" $body "i" $ordinal) $prior) }}
       {{ end }}
     {{ end }}
   {{ end }}
@@ -100,8 +102,28 @@
     {{ $published := $resource.RelPermalink }}
   {{ end }}
 {{ end }}
-{{/* ハッシュ付きURLにより、異なるビルド世代のindex/display/searchが混ざらない。 */}}
-{{ $indexResource := resources.FromString "catalog-payload/index.json" (jsonify $index) | fingerprint "sha256" }}
-{{ $displayResource := resources.FromString "catalog-payload/display.json" (jsonify (dict "noHTMLEscape" true) $display) | fingerprint "sha256" }}
+{{/* 本文は公開日順100件単位。索引の元の順序を維持し、位置表で対応する本文へ到達する。 */}}
+{{ $chunkSize := 100 }}
+{{ $chunkURLs := slice }}
+{{ $positions := slice }}
+{{ $chunk := slice }}
+{{ $ordered := sort $ranked "rank" "desc" }}
+{{ range $pos, $row := $ordered }}
+  {{ $chunkNo := div $pos $chunkSize }}
+  {{ $offset := mod $pos $chunkSize }}
+  {{ $positions = append (dict "i" $row.i "chunk" $chunkNo "offset" $offset) $positions }}
+  {{ $chunk = append (index $display $row.i) $chunk }}
+  {{ if or (eq (len $chunk) $chunkSize) (eq (add $pos 1) (len $ordered)) }}
+    {{ $resource := resources.FromString (printf "catalog-payload/chunks/%04d.json" $chunkNo) (jsonify (dict "noHTMLEscape" true) $chunk) | fingerprint "sha256" }}
+    {{ $chunkURLs = append $resource.RelPermalink $chunkURLs }}
+    {{ $chunk = slice }}
+  {{ end }}
+{{ end }}
+{{ $locations := slice }}
+{{ range sort $positions "i" "asc" }}
+  {{ $locations = append (dict "chunk" .chunk "offset" .offset) $locations }}
+{{ end }}
+{{/* ハッシュ付きURLにより異なる世代の索引・本文・全文索引が混ざらない。 */}}
+{{ $indexResource := resources.FromString "catalog-payload/index.json" (jsonify (dict "rows" $index "chunks" $chunkURLs "locations" $locations "chunkSize" $chunkSize)) | fingerprint "sha256" }}
 {{ $searchResource := resources.FromString "catalog-payload/search.json" (jsonify $search) | fingerprint "sha256" }}
-{{ return (dict "index" $indexResource.RelPermalink "display" $displayResource.RelPermalink "search" $searchResource.RelPermalink "firstBase" (cond $earlySafe ($firstBase | relURL) "")) }}
+{{ return (dict "index" $indexResource.RelPermalink "search" $searchResource.RelPermalink "firstBase" (cond $earlySafe ($firstBase | relURL) "")) }}
