@@ -543,3 +543,27 @@ other = "ゲスト出演動画"
 
 [virtual_browse_video_related]
 other = "その他の関連動画（未確認）"
+
+[navWebsiteTypes]
+other = "種類別"
+
+[catalogPeopleChoose]
+other = "出演者を選択（指定なし）"
+
+[catalogPeopleSelected]
+other = "{count}名選択中"
+
+[catalogPeopleSearch]
+other = "名前で絞り込む"
+
+[catalogPeopleLegend]
+other = "🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）"
+
+[catalogPeopleOptions]
+other = "出演者の候補"
+
+[catalogPeopleNoMatch]
+other = "該当する名前がありません。"
+
+[catalogPeopleRoleLegend]
+other = "🟢 主要人物 ／ 🟨 監修者・言語学者・専門家 ／ 🟤 その他関連人物"

@@ -362,7 +362,7 @@ test('search help article and combined publication-date range', async ({page}) =
   await openCatalog(page);
   await expect(page.getByRole('link',{name:'検索の使い方を開く'}))
     .toHaveAttribute('href',/\/help\/search-guide\/$/);
-  await page.locator('#search-advanced summary').click();
+  await page.locator('#search-advanced > summary').click();
   await page.locator('#date-from').fill('2021-03-23');
   await page.locator('#date-to').fill('2021-03-23');
   await page.locator('#query').fill('象は鼻が長い');
@@ -405,7 +405,7 @@ test('person tags require explicit item relations and combine with dates', async
     '<input id="date-from" type="date"><input id="date-to" type="date">' +
     '<select id="date-field"><option value="published">公開日</option><option value="updated">更新日</option></select>' +
     '<div id="person-filter-options"></div><button id="reset-advanced-search"></button>' +
-    '<div id="people-definitions" hidden><span data-person-id="person-a" data-label="出演者A"></span><span data-person-id="person-b" data-label="出演者B"></span></div>' +
+    '<div id="people-definitions" hidden><span data-person-id="person-a" data-label="出演者A" data-person-affiliation="official" data-person-marker="🟢" data-person-directory="true"></span><span data-person-id="person-b" data-label="出演者B" data-person-affiliation="related" data-person-marker="🟨" data-person-directory="true"></span></div>' +
     '<div id="category-buttons"></div><div id="catalog">' +
     '<div data-catalog-item data-title="動画A" data-search="動画A" data-kind="video" data-platform="youtube" data-person-ids="person-a" data-published-at="2020-01-01T00:00:00Z" data-view-count="1.84323e+06">動画A</div>' +
     '<div data-catalog-item data-title="動画B" data-search="動画B" data-kind="video" data-platform="youtube" data-person-ids="person-b" data-published-at="2020-01-02T00:00:00Z" data-view-count="10">動画B</div>' +
@@ -414,17 +414,60 @@ test('person tags require explicit item relations and combine with dates', async
   );
   await page.addScriptTag({url:'/js/site.js'});
   const order=()=>page.locator('[data-catalog-item]:visible').evaluateAll(nodes=>nodes.map(n=>n.dataset.title));
+  const dropdown = page.locator('#person-filter-dropdown');
+  await expect(dropdown.locator('summary')).toContainText('指定なし');
+  await expect(page.locator('input[name="person"][value="person-a"]')).toBeHidden();
+  await dropdown.locator('summary').click();
+  await expect(dropdown.locator('label').first()).toHaveText('🟢出演者A');
+  await expect(dropdown.locator('label').nth(1)).toHaveText('🟨出演者B');
+  await expect(dropdown).toContainText('監修者・言語学者・専門家');
+  await page.locator('#person-filter-query').fill('出演者A');
+  await expect(page.locator('input[name="person"][value="person-b"]')).toBeHidden();
   await page.locator('input[name="person"][value="person-a"]').check();
+  await page.locator('#person-filter-query').clear();
   expect(await order()).toEqual(['動画A']);
   await expect(page).toHaveURL(/people=person-a/);
   await page.locator('input[name="person"][value="person-b"]').check();
   expect((await order()).sort()).toEqual(['動画A','動画B']);
+  await dropdown.locator('summary').click();
+  await expect(page.locator('#person-filter-status')).toContainText('2名選択中');
+  await expect(page.locator('input[name="person"][value="person-a"]')).toBeHidden();
+  await dropdown.locator('summary').click();
+  await expect(page.locator('input[name="person"][value="person-a"]')).toBeChecked();
   await page.locator('#date-from').fill('2020-01-02');
   expect(await order()).toEqual(['動画B']);
   await page.locator('#date-to').fill('2020-01-01');
   expect(await order()).toEqual([]);
   await page.locator('#reset-advanced-search').click();
   expect((await order()).sort()).toEqual(['動画A','動画B','動画C']);
+  await expect(page.locator('#person-filter-status')).toContainText('指定なし');
+  await expect(page).not.toHaveURL(/people=/);
+});
+
+test('mobile people dropdown uses plain names, keeps selections and fits the panel', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await openCatalog(page, '/catalog/');
+  await page.locator('#search-advanced > summary').first().click();
+  const dropdown = page.locator('#person-filter-dropdown');
+  await expect(dropdown.locator('summary')).toBeVisible();
+  await dropdown.locator('summary').click();
+  const inputs = dropdown.locator('input[name="person"]');
+  expect(await inputs.count()).toBeGreaterThanOrEqual(2);
+  const labels = await dropdown.locator('label').allTextContents();
+  expect(labels.every(l=>!/公式[｜|]|関連[｜|]/.test(l))).toBe(true);
+  await inputs.nth(0).check();
+  await inputs.nth(1).check();
+  await expect(page.locator('#person-filter-status')).toContainText('2名選択中');
+  await expect(page.locator('#person-filter-dropdown')).toHaveAttribute('open','');
+  expect(await page.locator('#search-advanced > div').evaluate(el=>el.getBoundingClientRect().width)).toBeLessThanOrEqual(390);
+  const selected = await page.evaluate(()=>new URL(location.href).searchParams.get('people'));
+  expect(selected.split(',')).toHaveLength(2);
+  await page.reload();
+  await expect(page.locator('#person-filter-status')).toContainText('2名選択中');
+  await page.locator('#person-filter-dropdown summary').click();
+  await expect(page.locator('#person-filter-dropdown input:checked')).toHaveCount(2);
+  await page.locator('#reset-person-filter').click();
+  await expect(page).not.toHaveURL(/people=/);
 });
 
 test('playlist directory: links, hierarchy and source channel suppression', async ({ page }) => {

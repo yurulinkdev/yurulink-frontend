@@ -23,6 +23,9 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -47,6 +50,9 @@ jobs:
             --project yurulink-frontend --branch main --environment production \
             --sha "$GITHUB_SHA" --timeout 600 --interval 15)
           printf '%s\n' "$result"
+          url=$(printf '%s\n' "$result" | sed -n 's/^DEPLOYMENT_URL=//p' | tail -1)
+          test -n "$url"
+          echo "PRODUCTION_DEPLOYMENT_URL=$url" >> "$GITHUB_ENV"
           echo "STAGING_URL=https://yurulink-frontend.pages.dev/" >> "$GITHUB_ENV"
       - name: Install Playwright
         run: |
@@ -64,3 +70,20 @@ jobs:
             playwright-report/
           if-no-files-found: warn
           retention-days: 14
+      - name: 検証結果の通知イベントを選択
+        id: event
+        continue-on-error: true
+        if: ${{ always() && !cancelled() && (github.ref_name == 'staging' || github.ref_name == 'main') }}
+        env:
+          VERIFY_STATUS: ${{ job.status }}
+          BEFORE_SHA: ${{ github.event.before }}
+        run: node ops/notifications/select-frontend-event.js
+      - name: Discord直接通知（主処理と分離）
+        if: ${{ always() && !cancelled() && steps.event.outputs.code != '' }}
+        continue-on-error: true
+        env:
+          DISCORD_DIRECT_ENABLED: ${{ vars.DISCORD_DIRECT_ENABLED }}
+          DISCORD_WEBHOOK_DEVELOPMENT_URL: ${{ secrets.DISCORD_WEBHOOK_DEVELOPMENT_URL }}
+          YURULINK_EVENT_CODE: ${{ steps.event.outputs.code }}
+          YURULINK_EVENT_STATUS: ${{ steps.event.outputs.status }}
+        run: node ops/notifications/notify-discord.js
