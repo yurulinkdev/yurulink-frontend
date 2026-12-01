@@ -13,7 +13,7 @@ test('JSON索引と全件HTMLは件数・属性・説明全文が一致する', 
     ]);
     const {rows:index,chunks,locations} = manifest;
     const bodies = await Promise.all(chunks.map(url=>fetch(url).then(r=>r.json())));
-    const display = locations.map(([chunk,offset])=>bodies[chunk][offset]);
+    const display = locations.map(({chunk,offset})=>bodies[chunk][offset]);
     const fallback = new DOMParser().parseFromString(html,'text/html');
     const cards = [...fallback.querySelectorAll('#catalog [data-catalog-item]')];
     let attrMismatch=0,searchMismatch=0,missingBodies=0;

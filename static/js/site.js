@@ -185,11 +185,11 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   let renderedNodes = new Map();
   const bodyAt = ordinal => {
     if (firstBodies.has(ordinal)) return firstBodies.get(ordinal);
-    const [chunk,offset] = manifest.locations[ordinal];
+    const {chunk,offset} = manifest.locations[ordinal];
     return chunkCache.get(chunk)?.[offset];
   };
   const requiredChunks = records => [...new Set(records.filter(record =>
-    bodyAt(record.item.index) === undefined).map(record=>manifest.locations[record.item.index][0]))];
+    bodyAt(record.item.index) === undefined).map(record=>manifest.locations[record.item.index].chunk))];
   const fetchChunk = async (chunk, signal, priority = 'high') => {
     if (chunkCache.has(chunk)) {
       const rows = chunkCache.get(chunk);
@@ -210,7 +210,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     }));
   };
   const trimCache = records => {
-    const kept = new Set(records.map(record=>manifest.locations[record.item.index][0]));
+    const kept = new Set(records.map(record=>manifest.locations[record.item.index].chunk));
     for (const key of chunkCache.keys()) {
       if (chunkCache.size <= Math.max(24,kept.size)) break;
       if (!kept.has(key)) chunkCache.delete(key);
@@ -282,10 +282,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
           !Array.isArray(chunks) || chunks.length !== Math.ceil(indexRows.length/chunkSize) ||
           !chunks.every(url=>typeof url === 'string' && /^\/catalog-payload\/chunks\/\d+\.[a-f0-9]{64}\.json$/.test(url)) ||
           !Array.isArray(locations) || locations.length !== indexRows.length ||
-          !locations.every(loc=>Array.isArray(loc) && loc.length===2 && loc.every(Number.isSafeInteger) &&
-            loc[0]>=0 && loc[0]<chunks.length && loc[1]>=0 && loc[1]<chunkSize &&
-            loc[0]*chunkSize+loc[1]<indexRows.length) ||
-          new Set(locations.map(loc=>loc[0]*chunkSize+loc[1])).size !== indexRows.length)
+          !locations.every(loc=>loc && Number.isSafeInteger(loc.chunk) && Number.isSafeInteger(loc.offset) &&
+            loc.chunk>=0 && loc.chunk<chunks.length && loc.offset>=0 && loc.offset<chunkSize &&
+            loc.chunk*chunkSize+loc.offset<indexRows.length) ||
+          new Set(locations.map(loc=>loc.chunk*chunkSize+loc.offset)).size !== indexRows.length)
         throw new Error('Catalog manifest invalid');
       manifest = data;
       if (!interacted && firstRows.every(({i,attrs})=>indexRows[i] &&
@@ -917,14 +917,22 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       document.getElementById('close-categories')?.click();
     });
   }
-  let prefetchController = null;
+  let prefetchFlight = null;
+  const cancelPrefetch = () => {
+    prefetchFlight?.controller.abort();
+    prefetchFlight = null;
+  };
   const prefetch = (matching,target) => {
     if (!remote || navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '')) return;
     const chunks = requiredChunks(matching.slice((target-1)*pageSize,target*pageSize));
-    if (chunks.length !== 1) return;
-    prefetchController?.abort();
-    prefetchController = new AbortController();
-    fetchChunk(chunks[0],prefetchController.signal,'low').catch(()=>{});
+    if (chunks.length !== 1 || prefetchFlight?.chunk === chunks[0]) return;
+    cancelPrefetch();
+    const controller = new AbortController();
+    const flight = {chunk:chunks[0],controller,promise:null};
+    prefetchFlight = flight;
+    flight.promise = fetchChunk(flight.chunk,controller.signal,'low').catch(()=>{}).finally(()=>{
+      if (prefetchFlight === flight) prefetchFlight = null;
+    });
   };
   const renderPagination = (pages,matching) => {
     for (const pagination of paginations) {
@@ -1032,7 +1040,6 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const update = async () => {
     const revision = ++updateRevision;
     updateController?.abort();
-    prefetchController?.abort();
     const controller = new AbortController();
     updateController = controller;
     renderPersonSelection();
@@ -1043,6 +1050,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     const q = (search?.value || '').trim().toLocaleLowerCase('ja');
     if (q && remote && !searchRows) {
       // 全文索引が届くまでは結果件数を確定しない。入力変更時は最新条件で再評価。
+      cancelPrefetch();
       showPendingResults();
       ensureSearch().then(()=>{ if (revision === updateRevision) update(); }).catch(error=>{
         if (revision !== updateRevision) return;
@@ -1057,10 +1065,14 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     const visibleRecords = matching.slice((page-1)*pageSize,page*pageSize);
     if (remote) {
       const chunks = requiredChunks(visibleRecords);
+      const flight = prefetchFlight;
+      if (flight && !chunks.includes(flight.chunk)) cancelPrefetch();
       if (chunks.length) {
         showPendingResults();
         try {
-          await fetchChunks(chunks,controller.signal);
+          if (flight && chunks.includes(flight.chunk)) await flight.promise;
+          if (revision !== updateRevision || controller.signal.aborted) return;
+          await fetchChunks(requiredChunks(visibleRecords),controller.signal);
         } catch (error) {
           if (revision !== updateRevision) return;
           controller.abort();

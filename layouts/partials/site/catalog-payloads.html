@@ -120,7 +120,7 @@
 {{ end }}
 {{ $locations := slice }}
 {{ range sort $positions "i" "asc" }}
-  {{ $locations = append (slice (slice .chunk .offset)) $locations }}
+  {{ $locations = append (dict "chunk" .chunk "offset" .offset) $locations }}
 {{ end }}
 {{/* ハッシュ付きURLにより異なる世代の索引・本文・全文索引が混ざらない。 */}}
 {{ $indexResource := resources.FromString "catalog-payload/index.json" (jsonify (dict "rows" $index "chunks" $chunkURLs "locations" $locations "chunkSize" $chunkSize)) | fingerprint "sha256" }}

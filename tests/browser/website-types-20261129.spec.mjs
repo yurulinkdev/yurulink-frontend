@@ -14,7 +14,7 @@ test('website types are independent of officiality, with browser-only fixture', 
     ({'catalog-item':'',kind,platform,category,provenance,'classification-verified':verified,'website-type-id':type,title}));
   const chunk = '/catalog-payload/chunks/0000.' + 'a'.repeat(64) + '.json';
   await page.route('**/catalog-payload/index.*.json', route=>route.fulfill({json:{
-    rows:fixture,chunks:[chunk],locations:fixture.map((_,i)=>[0,i]),chunkSize:100
+    rows:fixture,chunks:[chunk],locations:fixture.map((_,i)=>({chunk:0,offset:i})),chunkSize:100
   }}));
   await page.route('**/catalog-payload/chunks/*.json', route=>route.fulfill({json:fixture.map(row=>`<article>${row.title}</article>`)}));
   await gotoAndWaitForCatalog(page,'/catalog/?category=browse%3Aweb-type%3Aweb_service');
