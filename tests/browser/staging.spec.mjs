@@ -163,6 +163,7 @@ test('catalog interactions: sorting, search, and bottom pagination', async ({ pa
   const titlesAscending = await visible.evaluateAll(elements => elements.map(x => x.dataset.title || ''));
   expect(titlesAscending).toEqual([...titlesAscending].sort((a,b) => a.localeCompare(b,'ja')));
   await page.locator('#sort-order').selectOption('title-desc');
+  await expect(page).toHaveURL(/sort=title-desc/);
   const titlesDescending = await visible.evaluateAll(elements => elements.map(x => x.dataset.title || ''));
   expect(titlesDescending).toEqual([...titlesDescending].sort((a,b) => b.localeCompare(a,'ja')));
 

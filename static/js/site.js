@@ -139,6 +139,12 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       const image = item.querySelector('img[data-thumbnail-image]');
       if (image && image.sizes !== sizes) image.sizes = sizes;
     });
+    // 最初の画像はLCP候補。先行パケットをDOMへ挿入する前に優先度を上げる。
+    const firstImage = visibleItems[0]?.querySelector('img[data-thumbnail-image]');
+    if (firstImage) {
+      firstImage.loading = 'eager';
+      firstImage.setAttribute('fetchpriority','high');
+    }
   };
   let initialView = 'grid';
   try { initialView = localStorage.getItem(viewKey) || 'grid'; } catch { /* storage disabled */ }
@@ -248,7 +254,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     currentView = initialView === 'list' ? 'list' : 'grid';
     catalog.classList.toggle('catalog-list-view',currentView === 'list');
     skeleton?.classList.toggle('catalog-list-view',currentView === 'list');
-    const firstPromise = simple && firstUrl ? readJSON(firstUrl).then(rows => {
+    const firstPromise = simple && firstUrl ? readJSON(firstUrl,{priority:'high'}).then(rows => {
         if (!Array.isArray(rows) || rows.length > 20 || !rows.every(row =>
           Number.isSafeInteger(row.i) && row.i >= 0 && row.attrs && typeof row.html === 'string'))
           throw new Error('Catalog first packet invalid');
@@ -274,7 +280,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         return rows;
       }).catch(error => { console.warn('YuruLink: first page unavailable',error); return []; }) : Promise.resolve([]);
     try {
-      const [data, firstRows] = await Promise.all([readJSON(catalog.dataset.indexUrl), firstPromise]);
+      const [data, firstRows] = await Promise.all([readJSON(catalog.dataset.indexUrl,{priority:simple && firstUrl ? 'low' : 'high'}), firstPromise]);
       const {rows:indexRows,chunks,locations,chunkSize} = data || {};
       if (!Array.isArray(indexRows) || !indexRows.length ||
           !indexRows.every(row=>row && typeof row === 'object' && !Array.isArray(row)) ||

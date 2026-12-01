@@ -17,6 +17,7 @@ test('JSON索引と全件HTMLは件数・属性・説明全文が一致する', 
     const fallback = new DOMParser().parseFromString(html,'text/html');
     const cards = [...fallback.querySelectorAll('#catalog [data-catalog-item]')];
     let attrMismatch=0,searchMismatch=0,missingBodies=0;
+    const bodyMismatchExamples=[];
     for (let i=0;i<cards.length;i++) {
       const card=cards[i], attrs=index[i];
       if (!attrs || [...card.attributes].filter(a=>a.name.startsWith('data-')&&a.name!=='data-search')
@@ -24,13 +25,19 @@ test('JSON索引と全件HTMLは件数・属性・説明全文が一致する', 
       if ((card.dataset.search||'')!==search[i]) searchMismatch++;
       const clone = document.createElement('li');
       clone.innerHTML = display[i] || '';
-      const links = node=>[...node.querySelectorAll('a[href]')].map(link=>link.getAttribute('href'));
-      if (typeof display[i]!=='string' || !clone.querySelector('article') ||
-          clone.querySelector('h2')?.textContent.trim()!==card.querySelector('h2')?.textContent.trim() ||
-          JSON.stringify(links(clone))!==JSON.stringify(links(card))) missingBodies++;
+      // HugoのHTML minifyは空白とURLの表記を正規化する。見出しとリンク先を意味単位で照合。
+      const title = node=>node.querySelector('h2')?.textContent.replace(/\s+/g,' ').trim();
+      const links = node=>[...node.querySelectorAll('a[href]')].map(link=>new URL(link.getAttribute('href'),location.href).href);
+      const sameTitle=title(clone)===title(card), sameLinks=JSON.stringify(links(clone))===JSON.stringify(links(card));
+      if (typeof display[i]!=='string' || !clone.querySelector('article') || !sameTitle || !sameLinks) {
+        missingBodies++;
+        if (bodyMismatchExamples.length<12) bodyMismatchExamples.push({i,sameTitle,sameLinks,
+          title:card.dataset.title,chunkTitle:title(clone),fallbackTitle:title(card),
+          ...(sameLinks?{}:{chunkLinks:links(clone),fallbackLinks:links(card)})});
+      }
     }
     return {cards:cards.length,index:index.length,display:display.length,search:search.length,
-      attrMismatch,searchMismatch,missingBodies,liveDom:document.querySelectorAll('#catalog [data-catalog-item]').length};
+      attrMismatch,searchMismatch,missingBodies,bodyMismatchExamples,liveDom:document.querySelectorAll('#catalog [data-catalog-item]').length};
   });
   console.log('YURULINK_CATALOG_PARITY=' + JSON.stringify(report));
   expect(report.cards).toBeGreaterThan(3000);
@@ -76,6 +83,11 @@ test('通常の初回パケットはDOMを保持し、全件本文を取得せ�
     await expect(page.locator('#catalog.catalog-first-page [data-catalog-item]')).toHaveCount(20);
     await page.evaluate(()=>{window.__firstCatalogCard = document.querySelector('#catalog [data-catalog-item]');});
     await expect(page.locator('#catalog-skeleton')).toBeHidden();
+    const firstImage = page.locator('#catalog [data-catalog-item]').first().locator('img[data-thumbnail-image]');
+    if (await firstImage.count()) {
+      await expect(firstImage).toHaveAttribute('loading','eager');
+      await expect(firstImage).toHaveAttribute('fetchpriority','high');
+    }
   } finally {release();}
   await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
   expect(await page.evaluate(()=>window.__firstCatalogCard===document.querySelector('#catalog [data-catalog-item]'))).toBe(true);
