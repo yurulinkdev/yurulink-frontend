@@ -63,7 +63,7 @@ test('本公開記録は保持し、公開前の11月月別記事は非公開', 
   const record=page.locator('main').getByRole('link',{name:'本公開しました',exact:true});
   await expect(record).toHaveCount(1);
   await expect(record).toHaveAttribute('href',/\/change-log\/2026-12-01-launch\//);
-  const months=page.locator('main a[href*="/change-log/"][href$="/"]');
+  const months=page.locator('main section > ul > li h2 a');
   // 以降の自動更新で新しい月別記事が加わった場合は、最新5件表示へ自然に移行する。
   if (await months.count()===1) {
     const recent=page.locator('aside section[aria-label="最近の更新履歴"] li');
