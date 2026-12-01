@@ -70,6 +70,7 @@ test('deployed catalog data sorts available YouTube likes in both directions', a
     nodes.map(node => node.dataset.likeCount).map(raw =>
       /^[0-9]+$/.test(raw || '') ? Number(raw) : null));
   await page.locator('#sort-order').selectOption('likes-desc');
+  await expect(page).toHaveURL(/sort=likes-desc/);
   let visible = await displayedLikes();
   expect(visible.length).toBeGreaterThan(1);
   expect(visible.every(Number.isSafeInteger)).toBe(true);
@@ -77,6 +78,7 @@ test('deployed catalog data sorts available YouTube likes in both directions', a
   expect(visible).toEqual([...visible].sort((a, b) => b - a));
 
   await page.locator('#sort-order').selectOption('likes-asc');
+  await expect(page).toHaveURL(/sort=likes-asc/);
   visible = await displayedLikes();
   expect(visible.every(Number.isSafeInteger)).toBe(true);
   expect(visible[0]).toBe(summary.min);

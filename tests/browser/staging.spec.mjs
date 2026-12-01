@@ -163,6 +163,7 @@ test('catalog interactions: sorting, search, and bottom pagination', async ({ pa
   const titlesAscending = await visible.evaluateAll(elements => elements.map(x => x.dataset.title || ''));
   expect(titlesAscending).toEqual([...titlesAscending].sort((a,b) => a.localeCompare(b,'ja')));
   await page.locator('#sort-order').selectOption('title-desc');
+  await expect(page).toHaveURL(/sort=title-desc/);
   const titlesDescending = await visible.evaluateAll(elements => elements.map(x => x.dataset.title || ''));
   expect(titlesDescending).toEqual([...titlesDescending].sort((a,b) => b.localeCompare(a,'ja')));
 
@@ -657,7 +658,7 @@ test('video cards show the actual related program and preserve channel/playlist 
     const videos = window.YuruLinkCatalogItems.filter(x => x.dataset.kind === 'video');
     return {
       total: videos.length,
-      labeled: videos.filter(x => /ゆる/.test(x.querySelector('.catalog-item-meta')?.textContent || '')).length,
+      labeled: videos.filter(x => /ゆる/.test(x.dataset.programLabels || '')).length,
       matched: videos.filter(x => x.dataset.programLabels).length
     };
   });
