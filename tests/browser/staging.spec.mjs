@@ -405,7 +405,7 @@ test('person tags require explicit item relations and combine with dates', async
     '<input id="date-from" type="date"><input id="date-to" type="date">' +
     '<select id="date-field"><option value="published">公開日</option><option value="updated">更新日</option></select>' +
     '<div id="person-filter-options"></div><button id="reset-advanced-search"></button>' +
-    '<div id="people-definitions" hidden><span data-person-id="person-a" data-label="出演者A" data-person-affiliation="official" data-person-directory="true"></span><span data-person-id="person-b" data-label="出演者B" data-person-affiliation="related" data-person-directory="true"></span></div>' +
+    '<div id="people-definitions" hidden><span data-person-id="person-a" data-label="出演者A" data-person-affiliation="official" data-person-marker="🟢" data-person-directory="true"></span><span data-person-id="person-b" data-label="出演者B" data-person-affiliation="related" data-person-marker="🟨" data-person-directory="true"></span></div>' +
     '<div id="category-buttons"></div><div id="catalog">' +
     '<div data-catalog-item data-title="動画A" data-search="動画A" data-kind="video" data-platform="youtube" data-person-ids="person-a" data-published-at="2020-01-01T00:00:00Z" data-view-count="1.84323e+06">動画A</div>' +
     '<div data-catalog-item data-title="動画B" data-search="動画B" data-kind="video" data-platform="youtube" data-person-ids="person-b" data-published-at="2020-01-02T00:00:00Z" data-view-count="10">動画B</div>' +
@@ -418,7 +418,9 @@ test('person tags require explicit item relations and combine with dates', async
   await expect(dropdown.locator('summary')).toContainText('指定なし');
   await expect(page.locator('input[name="person"][value="person-a"]')).toBeHidden();
   await dropdown.locator('summary').click();
-  await expect(dropdown.locator('label').first()).toHaveText('🔵出演者A');
+  await expect(dropdown.locator('label').first()).toHaveText('🟢出演者A');
+  await expect(dropdown.locator('label').nth(1)).toHaveText('🟨出演者B');
+  await expect(dropdown).toContainText('監修者・言語学者');
   await page.locator('#person-filter-query').fill('出演者A');
   await expect(page.locator('input[name="person"][value="person-b"]')).toBeHidden();
   await page.locator('input[name="person"][value="person-a"]').check();

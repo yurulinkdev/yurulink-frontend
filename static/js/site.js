@@ -87,7 +87,8 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const affiliationMarkers = {official:'🔵', related:'🟢', unofficial:'⚪'};
   const peopleDefinitions = [...document.querySelectorAll('#people-definitions [data-person-id]')].map(node => ({
     id: node.dataset.personId || '', name: node.dataset.label || '',
-    affiliation: node.dataset.personAffiliation || ''
+    affiliation: node.dataset.personAffiliation || '',
+    marker: ['🟢','🟨','🟤'].includes(node.dataset.personMarker) ? node.dataset.personMarker : ''
   })).filter(person => person.id && person.name);
   const peopleById = new Map(peopleDefinitions.map(person => [person.id, person.name]));
   const parsePeople = query => new Set((query || '').split(',').filter(id => peopleById.has(id)));
@@ -129,10 +130,12 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       personSearch.setAttribute('aria-label', personSearch.placeholder);
       personSearch.className = 'w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm';
       panel.append(personSearch);
-      if (peopleDefinitions.some(p => p.affiliation)) {
+      if (peopleDefinitions.some(p => p.marker || p.affiliation)) {
         const note = document.createElement('p');
         note.className = 'text-xs text-muted-ink';
-        note.textContent = ylText('catalogPeopleLegend','🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）');
+        note.textContent = peopleDefinitions.some(p => p.marker)
+          ? ylText('catalogPeopleRoleLegend','🟢 主要人物 ／ 🟨 監修者・言語学者 ／ 🟤 その他関連人物')
+          : ylText('catalogPeopleLegend','🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）');
         panel.append(note);
       }
       const list = document.createElement('fieldset');
@@ -149,9 +152,9 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         input.className = 'accent-accent';
         input.checked = selectedPeople.has(person.id);
         label.append(input);
-        if (affiliationMarkers[person.affiliation]) {
+        if (person.marker || affiliationMarkers[person.affiliation]) {
           const marker = document.createElement('span');
-          marker.textContent = affiliationMarkers[person.affiliation];
+          marker.textContent = person.marker || affiliationMarkers[person.affiliation];
           marker.setAttribute('aria-hidden','true');
           label.append(marker);
         }

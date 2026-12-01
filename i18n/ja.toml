@@ -564,3 +564,6 @@ other = "出演者の候補"
 
 [catalogPeopleNoMatch]
 other = "該当する名前がありません。"
+
+[catalogPeopleRoleLegend]
+other = "🟢 主要人物 ／ 🟨 監修者・言語学者 ／ 🟤 その他関連人物"
