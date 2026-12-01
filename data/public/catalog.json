@@ -80417,13 +80417,13 @@
       "channel_group": "related",
       "id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw",
       "name": "ゲームするメイド男子 越山嘉祈",
-      "order": 180
+      "order": 200
     },
     {
       "channel_group": "official",
       "id": "youtube-channel:UC0x1CAsn1IXZWPnSX-mrjTg",
       "name": "株式会社pedantic",
-      "order": 160
+      "order": 100
     },
     {
       "id": "youtube-channel:UC2Z-fDplbC4jR1FYmIBt84A",
@@ -80434,7 +80434,7 @@
     {
       "id": "youtube-channel:UC6pDJs3tlf2iw-t4JaG7Qsg",
       "name": "ゆる民俗学ラジオ",
-      "order": 20,
+      "order": 30,
       "channel_group": "official"
     },
     {
@@ -80446,60 +80446,60 @@
       "channel_group": "related",
       "id": "youtube-channel:UCMxjRDCIsW6do15AnMPRf1Q",
       "name": "ひるまの黒川",
-      "order": 170
+      "order": 190
     },
     {
       "id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA",
       "name": "ゆる学徒カフェ・オープンマイク",
-      "order": 90,
+      "order": 170,
       "channel_group": "related"
     },
     {
       "id": "youtube-channel:UCTlKWBfsrHX8CXQfZb8VvAQ",
       "name": "ゆる天文学ラジオ",
-      "order": 70,
+      "order": 50,
       "channel_group": "official"
     },
     {
       "id": "youtube-channel:UCYJ335HO_qLZDr7TywpI0Gg",
       "name": "衒学チャンネル",
-      "order": 120,
+      "order": 90,
       "channel_group": "official"
     },
     {
       "channel_group": "official",
       "id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ",
       "name": "歌舞伎町にかぶりつけ!【かぶかぶ】",
-      "order": 210
+      "order": 140
     },
     {
       "id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw",
       "name": "ゆる学徒カフェ",
-      "order": 30,
+      "order": 70,
       "channel_group": "official"
     },
     {
       "id": "youtube-channel:UCbjiCps4XpZNTvZDM3tWV0g",
       "name": "書く書くしかじか",
-      "order": "90",
+      "order": 160,
       "channel_group": "related"
     },
     {
       "id": "youtube-channel:UCf7Wv6Htk1YIia51S_yTFcQ",
       "name": "ゆる音楽学ラジオ",
-      "order": 50,
+      "order": 40,
       "channel_group": "official"
     },
     {
       "id": "youtube-channel:UCfFZ0vblNlcurVT5_WVspqw",
       "name": "ゆる生態学ラジオ",
-      "order": 80,
+      "order": 150,
       "channel_group": "official"
     },
     {
       "id": "youtube-channel:UCkXDybF0l2XpeBZlNJjFTvw",
       "name": "UpdataTV by WingArc1st",
-      "order": 140,
+      "order": 210,
       "channel_group": "related"
     },
     {
@@ -80512,37 +80512,37 @@
       "channel_group": "official",
       "id": "youtube-channel:UCoGZ0QIzG00rHCPlJprF0Bg",
       "name": "煩悩どこまでも",
-      "order": 200
+      "order": 130
     },
     {
       "id": "youtube-channel:UCpIKXghW7Z1vwyBmWXgrcBQ",
       "name": "ゆる学徒ハウス別館",
-      "order": 100,
+      "order": 180,
       "channel_group": "related"
     },
     {
       "id": "youtube-channel:UCpLu0KjNy616-E95gPx7LZg",
       "name": "ゆるコンピュータ科学ラジオ",
-      "order": 40,
+      "order": 20,
       "channel_group": "official"
     },
     {
       "channel_group": "official",
       "id": "youtube-channel:UCsRRbic6X85-f5ZBUJKgeIw",
       "name": "白黒つけない会議",
-      "order": 190
+      "order": 120
     },
     {
       "id": "youtube-channel:UCuG0Ay4D67uecldB_G9Ymeg",
       "name": "積読チャンネル",
-      "order": 110,
+      "order": 80,
       "channel_group": "official"
     },
     {
       "channel_group": "official",
       "id": "youtube-channel:UCzanjpS0bGjd6Ccu2imcKqw",
       "name": "博士と道化師",
-      "order": 220
+      "order": 110
     }
   ],
   "collections": [
@@ -82343,7 +82343,7 @@
       "title": "「た」の探求",
       "kind": "playlist",
       "channel_name": "ゆる言語学ラジオ",
-      "order": 130,
+      "order": 200,
       "channel_id": "UCmpkIzF3xFzhPez7gXOyhVg"
     },
     {
@@ -83267,7 +83267,7 @@
       "title": "ゆる書道学ラジオ全部（順番通り）",
       "kind": "playlist",
       "channel_name": "書く書くしかじか",
-      "order": 150,
+      "order": 20,
       "channel_id": "UCbjiCps4XpZNTvZDM3tWV0g",
       "playlist_group": "official",
       "officiality": "official",
@@ -83488,7 +83488,7 @@
       "title": "ゆるっとアップデータ 〜 by ゆる学徒カフェ + UpdataTV",
       "kind": "playlist",
       "channel_name": "UpdataTV by WingArc1st",
-      "order": 140,
+      "order": 10,
       "channel_id": "UCkXDybF0l2XpeBZlNJjFTvw",
       "playlist_group": "official",
       "officiality": "official",
@@ -141061,10 +141061,50 @@
       "marker": "🟢"
     },
     {
+      "id": "person-015",
+      "name": "飯田光平",
+      "affiliation": "official",
+      "label": "🔵 公式｜飯田光平",
+      "category": "内部関係者・主要出演者",
+      "marker": "🟢"
+    },
+    {
       "id": "person-003",
       "name": "黒川晝車",
       "affiliation": "official",
       "label": "🔵 公式｜黒川晝車",
+      "category": "内部関係者・主要出演者",
+      "marker": "🟢"
+    },
+    {
+      "id": "person-008",
+      "name": "浦下拓巳",
+      "affiliation": "official",
+      "label": "🔵 公式｜浦下拓巳",
+      "category": "内部関係者・主要出演者",
+      "marker": "🟢"
+    },
+    {
+      "id": "person-009",
+      "name": "越山嘉祈",
+      "affiliation": "official",
+      "label": "🔵 公式｜越山嘉祈",
+      "category": "内部関係者・主要出演者",
+      "marker": "🟢"
+    },
+    {
+      "id": "person-007",
+      "name": "藤井亮輔",
+      "affiliation": "official",
+      "label": "🔵 公式｜藤井亮輔",
+      "category": "内部関係者・主要出演者",
+      "marker": "🟢"
+    },
+    {
+      "id": "person-010",
+      "name": "平田トキヒロ",
+      "affiliation": "official",
+      "label": "🔵 公式｜平田トキヒロ",
       "category": "内部関係者・主要出演者",
       "marker": "🟢"
     },
@@ -141093,42 +141133,10 @@
       "marker": "🟢"
     },
     {
-      "id": "person-007",
-      "name": "藤井亮輔",
-      "affiliation": "official",
-      "label": "🔵 公式｜藤井亮輔",
-      "category": "内部関係者・主要出演者",
-      "marker": "🟢"
-    },
-    {
-      "id": "person-008",
-      "name": "浦下拓巳",
-      "affiliation": "official",
-      "label": "🔵 公式｜浦下拓巳",
-      "category": "内部関係者・主要出演者",
-      "marker": "🟢"
-    },
-    {
-      "id": "person-009",
-      "name": "越山嘉祈",
-      "affiliation": "official",
-      "label": "🔵 公式｜越山嘉祈",
-      "category": "内部関係者・主要出演者",
-      "marker": "🟢"
-    },
-    {
-      "id": "person-010",
-      "name": "平田トキヒロ",
-      "affiliation": "official",
-      "label": "🔵 公式｜平田トキヒロ",
-      "category": "内部関係者・主要出演者",
-      "marker": "🟢"
-    },
-    {
       "id": "person-011",
-      "name": "谷口",
+      "name": "谷口健太",
       "affiliation": "official",
-      "label": "🔵 公式｜谷口",
+      "label": "🔵 公式｜谷口健太",
       "category": "内部関係者・主要出演者",
       "marker": "🟢"
     },
@@ -141153,14 +141161,6 @@
       "name": "よくいる佐藤",
       "affiliation": "official",
       "label": "🔵 公式｜よくいる佐藤",
-      "category": "内部関係者・主要出演者",
-      "marker": "🟢"
-    },
-    {
-      "id": "person-015",
-      "name": "飯田光平",
-      "affiliation": "official",
-      "label": "🔵 公式｜飯田光平",
       "category": "内部関係者・主要出演者",
       "marker": "🟢"
     },
@@ -141213,27 +141213,43 @@
       "marker": "🟤"
     },
     {
-      "id": "person-022",
-      "name": "今井むつみ",
-      "affiliation": "related",
-      "label": "🟢 関連｜今井むつみ",
-      "category": "研究者・専門家",
-      "marker": "🟨"
-    },
-    {
-      "id": "person-023",
-      "name": "鈴木俊貴",
-      "affiliation": "related",
-      "label": "🟢 関連｜鈴木俊貴",
-      "category": "研究者・専門家",
-      "marker": "🟨"
-    },
-    {
       "id": "person-024",
       "name": "福田純也",
       "affiliation": "related",
       "label": "🟢 関連｜福田純也",
-      "category": "研究者・専門家",
+      "category": "監修者",
+      "marker": "🟨"
+    },
+    {
+      "id": "person-032",
+      "name": "嶋村貢志",
+      "affiliation": "related",
+      "label": "🟢 関連｜嶋村貢志",
+      "category": "監修者",
+      "marker": "🟨"
+    },
+    {
+      "id": "person-031",
+      "name": "黒島 規史",
+      "affiliation": "related",
+      "label": "🟢 関連｜黒島 規史",
+      "category": "監修者",
+      "marker": "🟨"
+    },
+    {
+      "id": "person-028",
+      "name": "高田祥司",
+      "affiliation": "related",
+      "label": "🟢 関連｜高田祥司",
+      "category": "監修者",
+      "marker": "🟨"
+    },
+    {
+      "id": "person-033",
+      "name": "蔦 清行",
+      "affiliation": "related",
+      "label": "🟢 関連｜蔦 清行",
+      "category": "監修者",
       "marker": "🟨"
     },
     {
@@ -141261,10 +141277,18 @@
       "marker": "🟨"
     },
     {
-      "id": "person-028",
-      "name": "高田祥司",
+      "id": "person-022",
+      "name": "今井むつみ",
       "affiliation": "related",
-      "label": "🟢 関連｜高田祥司",
+      "label": "🟢 関連｜今井むつみ",
+      "category": "研究者・専門家",
+      "marker": "🟨"
+    },
+    {
+      "id": "person-023",
+      "name": "鈴木俊貴",
+      "affiliation": "related",
+      "label": "🟢 関連｜鈴木俊貴",
       "category": "研究者・専門家",
       "marker": "🟨"
     },
@@ -141277,43 +141301,11 @@
       "marker": "🟨"
     },
     {
-      "id": "person-030",
-      "name": "福岡太朗",
-      "affiliation": "related",
-      "label": "🟢 関連｜福岡太朗",
-      "category": "外部協力者",
-      "marker": "🟤"
-    },
-    {
-      "id": "person-031",
-      "name": "黒島 規史",
-      "affiliation": "related",
-      "label": "🟢 関連｜黒島 規史",
-      "category": "監修者",
-      "marker": "🟨"
-    },
-    {
-      "id": "person-032",
-      "name": "嶋村貢志",
-      "affiliation": "related",
-      "label": "🟢 関連｜嶋村貢志",
-      "category": "監修者",
-      "marker": "🟨"
-    },
-    {
-      "id": "person-033",
-      "name": "蔦 清行",
-      "affiliation": "related",
-      "label": "🟢 関連｜蔦 清行",
-      "category": "監修者",
-      "marker": "🟨"
-    },
-    {
       "id": "person-034",
       "name": "丸山岳彦",
       "affiliation": "related",
       "label": "🟢 関連｜丸山岳彦",
-      "category": "言語学者",
+      "category": "研究者・専門家",
       "marker": "🟨"
     },
     {
@@ -141321,7 +141313,7 @@
       "name": "伊藤雄馬",
       "affiliation": "related",
       "label": "🟢 関連｜伊藤雄馬",
-      "category": "言語学者",
+      "category": "研究者・専門家",
       "marker": "🟨"
     },
     {
@@ -141329,7 +141321,7 @@
       "name": "和泉悠",
       "affiliation": "related",
       "label": "🟢 関連｜和泉悠",
-      "category": "言語学者",
+      "category": "研究者・専門家",
       "marker": "🟨"
     },
     {
@@ -141339,6 +141331,15 @@
       "label": "🟢 関連｜江崎貴裕",
       "category": "研究者・専門家",
       "marker": "🟨"
+    },
+    {
+      "id": "person-030",
+      "name": "福岡太朗",
+      "affiliation": "related",
+      "label": "🟢 関連｜福岡太朗",
+      "category": "外部協力者",
+      "marker": "🟤"
     }
-  ]
+  ],
+  "people": []
 }
