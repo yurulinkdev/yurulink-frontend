@@ -117,6 +117,8 @@
               {{ end }}
             {{ end }}
           </div>
+          {{ $websiteTypes := dict }}
+          {{ range ($tax.website_types | default (slice)) }}{{ $websiteTypes = merge $websiteTypes (dict .id .label) }}{{ end }}
           {{ $categories := dict }}
           {{ with $tax }}{{ range .categories }}{{ $categories = merge $categories (dict .id .label) }}{{ range .children }}{{ $categories = merge $categories (dict .id .label) }}{{ end }}{{ end }}{{ end }}
           {{/* 公開カタログが信頼できる出演者マスターを持つ場合だけ選択肢を表示。 */}}
@@ -124,7 +126,7 @@
             {{ $directoryIDs := dict }}
             {{ range ($catalog.people_directory | default (slice)) }}
               {{ $directoryIDs = merge $directoryIDs (dict .id true) }}
-              <span data-person-id="{{ .id }}" data-label="{{ .label | default .name }}" data-person-directory="true"></span>
+              <span data-person-id="{{ .id }}" data-label="{{ .name }}" data-person-affiliation="{{ .affiliation }}" data-person-marker="{{ .marker | default "" }}" data-person-directory="true"></span>
             {{ end }}
             {{ range ($catalog.people | default (slice)) }}
               {{ if not (isset $directoryIDs .id) }}
@@ -151,11 +153,26 @@
               {{ end }}
             {{ end }}
           {{ end }}
+          {{ $verifiedPeople := dict }}
+          {{ range ($catalog.people | default (slice)) }}{{ $verifiedPeople = merge $verifiedPeople (dict .id .name) }}{{ end }}
+          {{ $peopleMarkers := dict }}
+          {{ range ($catalog.people_directory | default (slice)) }}
+            {{ $peopleMarkers = merge $peopleMarkers (dict .id (.marker | default "")) }}
+          {{ end }}
           {{ range $playlistCards }}
             {{ $pid := strings.TrimPrefix "youtube-playlist:" .id }}
             {{ $playlistURL := printf "https://www.youtube.com/playlist?list=%s" $pid }}
             {{ $label := index $programs .id }}
-            <li data-catalog-item data-playlist-card data-kind="playlist" data-platform="youtube" data-category="browse:playlists" data-category-label="プレイリスト" data-category-order="999999" data-category-ids="{{ .id }}" data-playlist-id="{{ $pid }}" data-playlist-channel-name="{{ .channel_name | default "" }}" data-playlist-channel-id="{{ .channel_id | default "" }}" data-title="{{ .title }}" data-search="{{ printf "%s %s プレイリスト" .title (.channel_name | default "") }}">
+            {{ $playlistPersonIDs := slice }}
+            {{ $playlistPersonNames := slice }}
+            {{ range (.person_ids | default (slice)) }}
+              {{ $id := . }}
+              {{ with index $verifiedPeople $id }}
+                {{ $playlistPersonIDs = append $id $playlistPersonIDs }}
+                {{ $playlistPersonNames = append . $playlistPersonNames }}
+              {{ end }}
+            {{ end }}
+            <li data-catalog-item data-playlist-card data-kind="playlist" data-platform="youtube" data-category="browse:playlists" data-category-label="プレイリスト" data-category-order="999999" data-category-ids="{{ .id }}" data-playlist-id="{{ $pid }}" data-playlist-channel-name="{{ .channel_name | default "" }}" data-playlist-channel-id="{{ .channel_id | default "" }}" data-title="{{ .title }}" data-search="{{ printf "%s %s プレイリスト %s" .title (.channel_name | default "") (delimit $playlistPersonNames " ") }}" data-person-ids="{{ delimit $playlistPersonIDs " " }}">
               <article class="catalog-card h-full overflow-hidden rounded-xl border border-line bg-panel transition-shadow hover:shadow-md">
                 {{ $thumb := .thumbnail_url | default (index $playlistFirstThumb .id | default "") }}
                 {{ $thumbnailURL := urls.Parse $thumb }}
@@ -169,6 +186,11 @@
                 <div class="catalog-card-body min-w-0 p-4">
                   <div class="catalog-meta-line"><p class="catalog-item-meta text-xs text-muted-ink">{{ i18n "catalogPlaylistFull" }}{{ with .channel_name }} · {{ . }}{{ end }}</p>{{ with .published_at }}<time class="catalog-item-date text-xs text-muted-ink" datetime="{{ . }}">{{ i18n "publishedPrefix" }} {{ . }}</time>{{ end }}</div>
                   <h2 class="text-base font-semibold leading-relaxed"><a class="hover:underline" href="{{ $playlistURL | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h2>
+                  {{ with $playlistPersonIDs }}
+                  <div class="mt-2 flex flex-wrap gap-1" aria-label="確認済み関連人物">
+                    {{ range . }}<a data-catalog-person="{{ . }}" class="rounded-full border border-line bg-panel-muted px-2 py-1 text-xs text-ink hover:text-accent" href="{{ "catalog/" | relURL }}?people={{ . | urlquery }}">{{ with index $peopleMarkers . }}{{ . }} {{ end }}{{ index $verifiedPeople . }}</a>{{ end }}
+                  </div>
+                  {{ end }}
                   <p class="mt-2 text-xs text-muted-ink"><a href="{{ $playlistURL | safeURL }}" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">{{ i18n "catalogPlaylistOnYouTube" }} ↗</a></p>
                 </div>
               </article>
@@ -190,8 +212,24 @@
                   {{ $visibleLabel = delimit (first 2 $itemLabels) "・" }}
                 {{ end }}
                 {{ $catOrder := index $categoryOrder $cat | default 999999 }}
-                {{ $search := printf "%s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") }}
-                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit (.person_ids | default (slice)) " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
+                {{ $websiteTypeId := "" }}
+                {{ $websiteTypeLabel := "" }}
+                {{ if and (eq .platform "web") (in (slice "website" "tool") .kind) }}
+                  {{ with index $websiteTypes (.website_type_id | default "") }}{{ $websiteTypeLabel = . }}{{ end }}
+                  {{ if $websiteTypeLabel }}{{ $websiteTypeId = .website_type_id }}{{ end }}
+                {{ end }}
+                {{ $personIDs := slice }}
+                {{ $personNames := slice }}
+                {{ range (.person_ids | default (slice)) }}
+                  {{ $id := . }}
+                  {{ with index $verifiedPeople $id }}
+                    {{ $personIDs = append $id $personIDs }}
+                    {{ $personNames = append . $personNames }}
+                  {{ end }}
+                {{ end }}
+                {{ $personIDs = uniq $personIDs }}
+                {{ $search := printf "%s %s %s %s %s %s %s" .title (.description | default "") (.platform | default "") $catLabel (delimit $itemLabels " ") $websiteTypeLabel (delimit $personNames " ") }}
+                <li data-catalog-item data-category="{{ $cat }}" data-category-ids="{{ delimit $allCategories " " }}" data-category-label="{{ $catLabel }}" data-category-order="{{ $catOrder }}" data-kind="{{ .kind }}" data-platform="{{ .platform }}" data-website-type-id="{{ $websiteTypeId }}" data-provenance="{{ .provenance }}" data-search="{{ $search }}" data-title="{{ .title }}" data-published-at="{{ .published_at | default "" }}" data-updated-at="{{ .updated_at | default "" }}" data-person-ids="{{ delimit $personIDs " " }}" data-view-count="{{ if isset . "view_count" }}{{ printf "%.0f" (float .view_count) }}{{ end }}" data-like-count="{{ if isset . "like_count" }}{{ printf "%.0f" (float .like_count) }}{{ end }}" data-duration-seconds="{{ if isset . "duration_seconds" }}{{ printf "%.0f" (float .duration_seconds) }}{{ end }}" data-video-format="{{ .video_format | default "video" }}" data-video-relation="{{ .video_relation | default "" }}" data-program-labels="{{ delimit $itemLabels "・" }}" data-classification-verified="{{ if $verified }}true{{ else }}false{{ end }}">
                   <article class="catalog-card h-full overflow-hidden rounded-xl border border-line bg-panel transition-shadow hover:shadow-md">
                     {{ if eq .kind "social_profile" }}
                       {{ $avatar := .avatar_url | default "" }}
@@ -216,8 +254,8 @@
                         {{ $thumbnail := urls.Parse . }}
                         {{ if and (eq $thumbnail.Scheme "https") (eq $thumbnail.Host "i.ytimg.com") (not $thumbnail.User) }}
                           {{/* mqdefault=320×180、hqdefault=480×360(黒帯あり)。表示枠16:9へcoverし、元の画素比を変えず黒帯だけトリミングする。 */}}
-                          {{ $mq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)$" "mqdefault.$2" . }}
-                          {{ $hq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)$" "hqdefault.$2" . }}
+                          {{ $mq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)([?#].*)?$" "mqdefault.$2$3" . }}
+                          {{ $hq := replaceRE "(default|mqdefault|hqdefault|sddefault|maxresdefault)\\.(jpg|webp)([?#].*)?$" "hqdefault.$2$3" . }}
                           <a href="{{ $url.String | safeURL }}" target="_blank" rel="noopener noreferrer" class="catalog-media relative block aspect-video overflow-hidden bg-panel-muted">
                             <img src="{{ $mq | safeURL }}" srcset="{{ $mq | safeURL }} 320w, {{ $hq | safeURL }} 480w" data-thumbnail-image sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) 50vw, 33vw" alt="" loading="lazy" decoding="async" width="320" height="180" class="h-full w-full object-cover" referrerpolicy="no-referrer">
                             {{ if and (eq $itemKind "video") $hasDuration }}
@@ -242,11 +280,18 @@
                       {{ else if or (eq $cat "community_site") (eq $cat "community_social_profile") (eq $cat "community_video") (eq .provenance "community") }}{{ $statusLabel = i18n "statusUnofficial" }}{{ end }}
                     {{ end }}
                     <div class="catalog-meta-line">
-                      <p class="catalog-item-meta text-xs text-muted-ink"><span class="font-semibold">{{ $visibleLabel }}</span>{{ with .platform }} · {{ . }}{{ end }}{{ if eq .kind "video" }} · <span class="catalog-video-format font-medium" data-format-label>{{ if eq $format "short" }}ショート{{ else if eq $format "live" }}ライブ配信{{ else }}動画{{ end }}</span>{{ end }}{{ with $statusLabel }} · <span class="catalog-officiality" data-status="{{ $status }}">{{ . }}</span>{{ end }}</p>
+                      <p class="catalog-item-meta text-xs text-muted-ink"><span class="font-semibold">{{ $visibleLabel }}</span>{{ with .platform }} · {{ . }}{{ end }}{{ if eq .kind "video" }} · <span class="catalog-video-format font-medium" data-format-label>{{ if eq $format "short" }}ショート{{ else if eq $format "live" }}ライブ配信{{ else }}動画{{ end }}</span>{{ end }}{{ with $websiteTypeLabel }} · <span class="catalog-website-type">{{ . }}</span>{{ end }}{{ with $statusLabel }} · <span class="catalog-officiality" data-status="{{ $status }}">{{ . }}</span>{{ end }}</p>
                       {{ with .published_at }}<time class="catalog-item-date text-xs text-muted-ink" datetime="{{ . }}">{{ i18n "publishedPrefix" }} {{ . }}</time>{{ end }}
                     </div>
                     <h2 class="text-base font-semibold leading-relaxed"><a class="hover:underline" href="{{ .url | safeURL }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a></h2>
                     {{ if eq .kind "social_profile" }}{{ with (.profile_bio | default .description) }}<p class="catalog-item-description social-bio mt-2 line-clamp-4 whitespace-pre-line text-sm text-muted-ink">{{ . | plainify | truncate 280 }}</p>{{ end }}{{ else }}{{ with .description }}<p class="catalog-item-description mt-2 line-clamp-3 text-sm text-muted-ink">{{ . | plainify | truncate 160 }}</p>{{ end }}{{ end }}
+                    {{ if $personIDs }}
+                    <div class="mt-2 flex flex-wrap items-center gap-1.5" aria-label="{{ i18n "participantTag" }}">
+                      {{ range $personIDs }}
+                        <a data-catalog-person="{{ . }}" class="rounded-full border border-line bg-panel-muted px-2 py-1 text-xs text-ink hover:text-accent focus-visible:outline" href="{{ "catalog/" | relURL }}?people={{ . | urlquery }}">{{ with index $peopleMarkers . }}{{ . }} {{ end }}{{ index $verifiedPeople . }}</a>
+                      {{ end }}
+                    </div>
+                    {{ end }}
                     {{ if eq .kind "video" }}
                     <p class="catalog-item-stats mt-2 flex flex-wrap items-center gap-x-4 gap-y-0.5 text-xs text-muted-ink">
                       <span class="catalog-item-views">{{ if isset . "view_count" }}{{ i18n "viewsPrefix" }} {{ printf "%.0f" (float .view_count) }}{{ else }}{{ i18n "viewsPrefix" }} 未取得{{ end }}</span>

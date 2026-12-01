@@ -80,7 +80,7 @@ flowchart LR
 - `programs[].channel_group`（`official`／`related`／`other`）はチャンネルのナビ配置先です。これだけで公式性を証明しません。各チャンネル内には動画・プレイリスト・ショート・ライブの下位導線を持てます。
 - `browse:*`はFrontend固有の仮想フィルタIDであり、JSONの`items[].category_id`に保存しません。
 - 検索はタイトル、説明、掲載先、カテゴリ、関連番組名の部分一致を基本とし、URLの`q`で共有可能です。種類フィルタ`types`、カテゴリ`category`、日付`date_field`・`from`・`to`、出演者`people`、並び順`sort`を組み合わせます。
-- 出演者の公開可能な情報がある場合だけ`people[]`と`items[].person_ids[]`で表し、未確認の出演者や関係は生成しません。
+- 人物選択肢の`people_directory`は人物マスター（ID・氏名・区分）です。詳細検索は折りたたみ式のチェックボックス、名前検索、選択件数、選択解除を表示し、区分は記号と凡例で示します。`people` URL条件はOR、他条件とはANDです。出演者の確認済みの関係だけを`people[]`と`items[].person_ids[]`で表し、動画カードのタグは`people[]`に実在するIDのみ表示します。未確認の出演者や関係は生成しません。
 - 再生数／高評価数は取得時点のスナップショットであり、リアルタイム値ではありません。非負の安全な整数を扱い、未取得を`0`と混同しません。`sort=views-desc`／`views-asc`は未取得と非対象リンクを末尾に置きます。
 - Frontendの`formatOf(record)`は、再生時間300秒未満のYouTube動画を画面上の「ショート」と扱います。`video_format`や`video_format_source`を逆書込みしません。300秒ちょうどはこの時間条件によるショートではありません。
 - 投稿日・更新日は`published_at`／`updated_at`を区別し、画面表示・日付フィルタには`Asia/Tokyo`の境界を使います。`statistics_fetched_at`はコンテンツ更新日ではありません。
@@ -92,3 +92,8 @@ flowchart LR
 - [UI・ナビゲーション回帰](frontend-ui-regression-contract-20261122.md)
 - [Backend Book4のデータ契約](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/book4-public-catalog-plan.md)
 - [Backendコンテンツ分類](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/content-classification-policy.md)
+
+## Webサイト種別（2026-11-29）
+`items[].website_type_id` はWebサイトまたはツール（platform=web）の任意の確定分類ID。Backend taxonomyのwebsite_typesの8択を同期する。公式性・category_id・kindとは独立し、未確定の旧サイトには付与しない。ナビ「その他サイト・SNS → Webサイト → 種類別」は `browse:web-type:<id>` で絞り込む。ラベルはtaxonomyから生成し、カード文言と検索に使用。Formの申告値、審査根拠、管理情報は公開しない。
+
+- `programs[].person_ids` は確認済み番組関係（カテゴリ展開時に表示）。`collections[].person_ids` は確認済みプレイリスト関係（カード・人物フィルタ）。`items[].person_ids` は個別動画・サイト・SNSの確認済み関係。番組・プレイリスト関係を所属動画に継承しない。人物の根拠・審査者・管理メモは公開しない。

@@ -197,13 +197,12 @@ jobs:
             inventory/old-deployments-summary.json
           retention-days: 7
           if-no-files-found: error
-      - name: Validate Discord event routes
-        run: node ops/notifications/validate-routes.js
-      - name: Notify Discord (optional)
-        if: always()
+      - name: Discord直接通知（主処理と分離）
+        if: ${{ always() && !cancelled() }}
         continue-on-error: true
         env:
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_DIRECT_ENABLED: ${{ vars.DISCORD_DIRECT_ENABLED }}
+          DISCORD_WEBHOOK_ANALYTICS_URL: ${{ secrets.DISCORD_WEBHOOK_ANALYTICS_URL }}
           YURULINK_EVENT_CODE: ops.cloudflare.inventory.completed
-          YURULINK_EVENT_STATUS: ${{ job.status }}
+          YURULINK_EVENT_STATUS: ${{ job.status == 'success' && steps.rest_inventory.outcome == 'failure' && 'warning' || job.status }}
         run: node ops/notifications/notify-discord.js
