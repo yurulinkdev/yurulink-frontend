@@ -81,7 +81,7 @@ test('GA4はProduction専用・公式XとサポートDiscordを表示', async ({
   await expect(page.locator('script[src*="newrelic.com"]')).toHaveCount(0);
   const footerSocial = page.locator('footer nav[aria-label*="SNS"] a');
   await expect(footerSocial).toHaveCount(2);
-  const discordLink = page.locator('footer nav[aria-label*="SNS"] a[href="https://discord.gg/nBbd2XPW9"]');
+  const discordLink = page.locator('footer nav[aria-label*="SNS"] a[href="https://discord.gg/hzpFRRcYcx"]');
   await expect(discordLink).toHaveText('サポートDiscord');
   await expect(discordLink).toHaveAccessibleName('YuruLinkのDiscordを開く');
   await expect(discordLink.locator('img')).toHaveAttribute('src', /\/icons\/social\/discord\.svg$/);
