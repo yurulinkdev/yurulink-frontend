@@ -8,7 +8,7 @@ Cloudflare Pagesは単一プロジェクト yurulink-frontend。mainはProductio
 | URL・canonical | https://staging.yurulink.com/ | https://www.yurulink.com/ |
 | 検索エンジン | noindex=true | noindex=false |
 | OGP | STAGING付き | 通常ライト |
-| 投稿フォーム | 検証有効 | 審査E2E完了まで無効 |
+| 投稿フォーム | 有効 | 有効（2026-12-02運営者承認、受付のみ。審査・自動公開は別管理） |
 | GA4 | 無効 | www限定、同意後 |
 | RUM・New Relic | 未設定 | 未設定 |
 
