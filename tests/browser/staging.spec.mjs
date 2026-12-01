@@ -420,7 +420,7 @@ test('person tags require explicit item relations and combine with dates', async
   await dropdown.locator('summary').click();
   await expect(dropdown.locator('label').first()).toHaveText('🟢出演者A');
   await expect(dropdown.locator('label').nth(1)).toHaveText('🟨出演者B');
-  await expect(dropdown).toContainText('監修者・言語学者');
+  await expect(dropdown).toContainText('監修者・言語学者・専門家');
   await page.locator('#person-filter-query').fill('出演者A');
   await expect(page.locator('input[name="person"][value="person-b"]')).toBeHidden();
   await page.locator('input[name="person"][value="person-a"]').check();

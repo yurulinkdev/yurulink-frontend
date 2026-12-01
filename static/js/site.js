@@ -134,7 +134,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         const note = document.createElement('p');
         note.className = 'text-xs text-muted-ink';
         note.textContent = peopleDefinitions.some(p => p.marker)
-          ? ylText('catalogPeopleRoleLegend','🟢 主要人物 ／ 🟨 監修者・言語学者 ／ 🟤 その他関連人物')
+          ? ylText('catalogPeopleRoleLegend','🟢 主要人物 ／ 🟨 監修者・言語学者・専門家 ／ 🟤 その他関連人物')
           : ylText('catalogPeopleLegend','🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）');
         panel.append(note);
       }
