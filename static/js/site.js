@@ -10,12 +10,225 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const catalog = document.getElementById('catalog');
   if (!catalog) return;
   const loading = document.getElementById('catalog-loading');
-  // First paint only contains the small landing shell. Fetch the full, generated
-  // catalog as an inert template so thousands of cards never join the live DOM.
-  // This preserves the original Hugo markup and all classification semantics.
+  const validCalendarDate = value => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+    const time = Date.parse(value + 'T00:00:00Z');
+    return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === value;
+  };
+  const categoryIds = item => (item.dataset.categoryIds || item.dataset.category || '').split(/\s+/).filter(Boolean);
+  // Go/Hugoが科学的記数法で出力した既存HTMLも整数として比較する。
+  const parseViewCount = value => {
+    const raw = String(value ?? '').trim();
+    if (!/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) return null;
+    const numeric = Number(raw);
+    return Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : null;
+  };
+  const formatViewCount = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 0 });
+  const parseDuration = value => {
+    const raw = String(value ?? '').trim();
+    if (!/^\d+$/.test(raw)) return null;
+    const n = Number(raw);
+    return Number.isSafeInteger(n) && n >= 0 ? n : null;
+  };
+  const formatDuration = seconds => {
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor(seconds % 3600 / 60);
+    const s = seconds % 60;
+    const two = n => String(n).padStart(2, '0');
+    return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
+  };
+  // 表示と日付絞り込みをJSTへ統一。入力はUTCのISO 8601を保持する。
+  const jstFormatter = new Intl.DateTimeFormat('ja-JP', {
+    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+  });
+  const jstText = value => {
+    const raw = String(value || '').trim();
+    // 日付しか持たないリンクに「09:00」などの推定時刻を付加しない。
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return validCalendarDate(raw) ? raw : '';
+    // タイムゾーンがない日時は閲覧者端末で異なる日時になるため未取得扱い。
+    if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)) return '';
+    const time = Date.parse(raw);
+    if (!Number.isFinite(time)) return '';
+    const p = Object.fromEntries(jstFormatter.formatToParts(time).map(x => [x.type, x.value]));
+    return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
+  };
+  const jstDate = value => jstText(value).slice(0,10);
+  const toRecord = item => ({
+    item,
+    ids: new Set(categoryIds(item)),
+    query: (item.dataset.search || '').toLocaleLowerCase('ja'),
+    title: item.dataset.title || '',
+    published: Date.parse(item.dataset.publishedAt || ''),
+    publishedDate: jstDate(item.dataset.publishedAt),
+    updatedDate: jstDate(item.dataset.updatedAt),
+    personIds: new Set((item.dataset.personIds || '').split(/\s+/).filter(Boolean)),
+    views: parseViewCount(item.dataset.viewCount),
+    likes: parseViewCount(item.dataset.likeCount),
+    duration: parseDuration(item.dataset.durationSeconds),
+    kind: item.dataset.kind || '',
+    platform: item.dataset.platform || '',
+    websiteTypeId: item.dataset.websiteTypeId || '',
+    provenance: item.dataset.provenance || '',
+    categoryId: item.dataset.category || '',
+    verified: item.dataset.classificationVerified === 'true',
+    videoRelation: item.dataset.videoRelation || '',
+    programLabels: item.dataset.programLabels || '',
+    format: item.dataset.videoFormat || 'video',
+    playlistId: item.dataset.playlistId || '',
+    playlistChannelId: item.dataset.playlistChannelId || '',
+    playlistChannelName: item.dataset.playlistChannelName || ''
+  });
+  const isVideo = record => record.kind === 'video' && record.platform === 'youtube';
+  // 5分未満をサイト内表示上の「ショート」とする（YouTube公式のShorts認定ではない）。
+  // 再生時間未取得の場合はBook2のvideo_formatを利用し、300秒ちょうどは通常形式。
+  const formatOf = record => {
+    if (record.kind === 'playlist') return 'playlist';
+    if (record.kind === 'video' && record.platform === 'youtube') {
+      // UIラベル、種類フィルタ、サイドバーのカテゴリが必ず同じ判定を使用。
+      // 5分未満はサイト内のショート扱い（YouTube公式Shorts認定ではない）。
+      if (record.duration !== null && record.duration < 300) return 'short';
+      return ['short','live'].includes(record.format) ? record.format : 'video';
+    }
+    if (['website','tool'].includes(record.kind)) return 'site';
+    if (['social_profile','social_post'].includes(record.kind)) return 'social';
+    return 'other';
+  };
+  // 初期描画のため全カードへ同期DOM書込する旧処理を廃止。
+  // 表示対象20〜100件だけを初回表示時に整形し、その後は再処理しない。
+  const formatVisibleRecord = (record, item = record.item) => {
+    if (item.dataset.uiFormatted === '1') return;
+    const durationNode = item.querySelector('.catalog-item-duration');
+    if (durationNode && isVideo(record)) {
+      if (record.duration === null) durationNode.hidden = true;
+      else {
+        const duration = formatDuration(record.duration);
+        durationNode.textContent = duration;
+        durationNode.setAttribute('aria-label', ylText('durationLabel', '再生時間') + ' ' + duration);
+      }
+    }
+    if (isVideo(record)) {
+      const views = item.querySelector('.catalog-item-views');
+      if (views) views.textContent = record.views === null
+        ? ylText('viewsPrefix','再生数:') + ' ' + ylText('valueNotFetched','未取得') : ylText('viewsPrefix','再生数:') + ' ' + formatViewCount.format(record.views);
+      const likes = item.querySelector('.catalog-item-likes');
+      if (likes) likes.textContent = record.likes === null
+        ? ylText('likesPrefix','高評価数:') + ' ' + ylText('valueNotFetched','未取得') : ylText('likesPrefix','高評価数:') + ' ' + formatViewCount.format(record.likes);
+      const formatLabel = item.querySelector('[data-format-label]');
+      if (formatLabel) formatLabel.textContent = ({
+        video:ylText('typeVideo','動画'), short:ylText('typeShort','ショート'), live:ylText('typeLiveStream','ライブ配信')
+      })[formatOf(record)] || ylText('typeVideo','動画');
+    }
+    const date = item.querySelector('time.catalog-item-date');
+    if (date) {
+      const value = jstText(date.getAttribute('datetime'));
+      date.textContent = value
+        ? ylText('publishedPrefix','公開日:') + ' ' + value + (value.length === 10 ? ylText('catalogTimeNotFetched','（時刻未取得）') : '')
+        : ylText('publishedPrefix','公開日:') + ' ' + ylText('valueNotFetched','未取得');
+    }
+    item.dataset.uiFormatted = '1';
+  };
+  const viewKey = 'yurulink-catalog-view';
+  let currentView = 'grid';
+  const applyImageSizes = visibleItems => {
+    const sizes = currentView === 'list'
+      ? '(max-width: 639px) 128px, 168px'
+      : '(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) 50vw, 33vw';
+    // 3,600件すべてではなく、現在描画する最大100件だけに適用する。
+    visibleItems.forEach(item => {
+      const image = item.querySelector('img[data-thumbnail-image]');
+      if (image && image.sizes !== sizes) image.sizes = sizes;
+    });
+  };
+  let initialView = 'grid';
+  try { initialView = localStorage.getItem(viewKey) || 'grid'; } catch { /* storage disabled */ }
+  // 静的カードを含むテストfixtureと、JSON配信を同じ絞り込み処理で扱う。
   const cardTemplate = document.createElement('template');
-  // Older Playwright fixtures still supply an inline, tiny catalog.
+  const readJSON = async url => {
+    const response = await fetch(url, {credentials:'same-origin'});
+    if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
+    const value = await response.json();
+    if (!Array.isArray(value)) throw new Error('Catalog JSON is not an array');
+    return value;
+  };
+  const asDataset = attrs => Object.fromEntries(Object.entries(attrs).map(([key,value]) =>
+    [key.replace(/-([a-z])/g, (_, c) => c.toUpperCase()), String(value)]));
+  const materialize = (attrs, html) => {
+    const item = document.createElement('li');
+    // HTML本文は既存Hugoカードテンプレートが公開条件・URL・エスケープを検証済み。
+    for (const [key,value] of Object.entries(attrs)) item.setAttribute('data-'+key, String(value));
+    item.innerHTML = html;
+    return item;
+  };
   let items = [...catalog.querySelectorAll('[data-catalog-item]')];
+  let remote = false;
+  let displayRows = null;
+  let searchRows = null;
+  let searchPromise = null;
+  let initializing = true;
+  const initialParams = new URL(location.href).searchParams;
+  const firstCategory = initialParams.has('category') ? (initialParams.get('category') || '') : (window.YuruLinkCategoryState?.get() || '');
+  const firstSearch = document.getElementById('query');
+  if (firstSearch) firstSearch.value = initialParams.get('q') || '';
+  let interacted = false;
+  const invalidatePreview = () => {
+    interacted = true;
+    if (initializing) catalog.replaceChildren();
+  };
+  if (!items.length && catalog.dataset.indexUrl) {
+    // 最初の20件は指定条件が単純な場合のみ先行表示。全件索引取得後に照合する。
+    const simple = !['q','types','from','to','people','date_field'].some(key=>initialParams.get(key))
+      && (!initialParams.get('sort') || initialParams.get('sort') === 'newest')
+      && (!initialParams.get('page') || initialParams.get('page') === '1')
+      && (!initialParams.get('size') || initialParams.get('size') === '20');
+    const prebuilt = !firstCategory || /^(?:youtube-(?:channel|playlist):[A-Za-z0-9_-]+|browse:(?:video|short|live|playlists)(?::youtube-channel:[A-Za-z0-9_-]+)?)$/.test(firstCategory);
+    const firstUrl = prebuilt && catalog.dataset.firstBase
+      ? catalog.dataset.firstBase.replace(/\/?$/, '/') + (firstCategory || 'all').replace(/:/g,'/') + '.json' : '';
+    // 検索欄はヘッダーにある。準備中の条件変更で古いプレビューを残さない。
+    document.addEventListener('input', invalidatePreview, {capture:true});
+    document.addEventListener('change', invalidatePreview, {capture:true});
+    if (simple && firstUrl) {
+      readJSON(firstUrl).then(rows => {
+        if (!initializing || interacted || !rows.length) return;
+        const visible = rows.map(({attrs,html}) => {
+          const node = materialize(attrs,html);
+          formatVisibleRecord(toRecord(node));
+          return node;
+        });
+        currentView = initialView === 'list' ? 'list' : 'grid';
+        catalog.classList.toggle('catalog-list-view', currentView === 'list');
+        applyImageSizes(visible);
+        const title = document.getElementById('selected-category-title');
+        if (title && firstCategory) {
+          const definition = [...document.querySelectorAll('[data-category-definition]')].find(node=>node.dataset.categoryDefinition === firstCategory);
+          const nav = [...document.querySelectorAll('#category-buttons [data-category]')].find(node=>node.dataset.category === firstCategory);
+          title.textContent = definition?.dataset.label || nav?.textContent.trim() || title.textContent;
+        }
+        catalog.replaceChildren(...visible);
+        catalog.classList.add('catalog-first-page');
+      }).catch(error => console.warn('YuruLink: first page unavailable',error));
+    }
+    try {
+      const [indexRows, bodies] = await Promise.all([
+        readJSON(catalog.dataset.indexUrl),
+        readJSON(catalog.dataset.displayUrl)
+      ]);
+      if (!indexRows.length || indexRows.length !== bodies.length ||
+          !indexRows.every(row => row && typeof row === 'object' && !Array.isArray(row)) ||
+          !bodies.every(body => typeof body === 'string')) throw new Error('Catalog index/display mismatch');
+      displayRows = bodies;
+      items = indexRows.map((attrs,index)=>({attrs,index,dataset:asDataset(attrs)}));
+      remote = true;
+    } catch (error) {
+      console.warn('YuruLink: JSON payload unavailable; use HTML fallback',error);
+      // 取得エラー時のみ従来HTMLへフォールバックする。通常時は全件DOMを生成しない。
+    } finally {
+      initializing = false;
+      document.removeEventListener('input', invalidatePreview, {capture:true});
+      document.removeEventListener('change', invalidatePreview, {capture:true});
+      catalog.classList.remove('catalog-first-page');
+    }
+  }
   if (!items.length) try {
     const response = await fetch('/catalog-data/', {credentials:'same-origin'});
     if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
@@ -33,9 +246,17 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (loading) loading.firstChild.textContent = ylText('catalogLoadingFailed', 'リンク一覧を読み込めませんでした。通信状態を確認して再読み込みするか、');
     return;
   }
-  // Diagnostics and E2E assertions inspect the complete detached public catalog.
-  // The live document still holds only the current page's cards.
+  initializing = false;
+  // 診断用の全件索引。JSON経路ではDOMではなくdataset互換のプレーンオブジェクト。
   window.YuruLinkCatalogItems = items;
+  const ensureSearch = () => {
+    if (!searchPromise) searchPromise = readJSON(catalog.dataset.searchUrl).then(rows => {
+      if (rows.length !== items.length || !rows.every(value => typeof value === 'string'))
+        throw new Error('Catalog search/index mismatch');
+      searchRows = rows.map(value=>value.toLocaleLowerCase('ja'));
+    }).catch(error => { searchPromise = null; throw error; });
+    return searchPromise;
+  };
   const search = document.getElementById('query');
   const selected = document.getElementById('selected-category');
   const count = document.getElementById('count');
@@ -64,7 +285,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   if (selectedTypes.size && typeFilterDisclosure) typeFilterDisclosure.open = true;
   let page = Math.max(1, Number.parseInt(params.get('page'), 10) || 1);
   let pageSize = [20,50,100].includes(Number(params.get('size'))) ? Number(params.get('size')) : 20;
-  if (search) search.value = params.get('q') || '';
+  if (search && search !== firstSearch) search.value = params.get('q') || '';
   const dateFieldControl = document.getElementById('date-field');
   const dateFromControl = document.getElementById('date-from');
   const dateToControl = document.getElementById('date-to');
@@ -72,11 +293,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const advancedDetails = document.getElementById('search-advanced');
   // URLから渡された存在しない日付（例: 2026-02-30）を検索条件に採用しない。
   // new Date("YYYY-MM-DD")のみでは繰上がりが起きるため、ISOに戻して同値性を確認する。
-  const validCalendarDate = value => {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
-    const time = Date.parse(value + 'T00:00:00Z');
-    return Number.isFinite(time) && new Date(time).toISOString().slice(0,10) === value;
-  };
+
   const initialDate = value => validCalendarDate(value) ? value : '';
   let dateField = params.get('date_field') === 'updated' ? 'updated' : 'published';
   let dateFrom = initialDate(params.get('from'));
@@ -200,95 +417,21 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   if ((dateFrom || dateTo || selectedPeople.size) && advancedDetails) advancedDetails.open = true;
   if (sortSelect) sortSelect.value = sort;
   if (pageSizeSelect) pageSizeSelect.value = String(pageSize);
-  const viewKey = 'yurulink-catalog-view';
-  let currentView = 'grid';
-  const applyImageSizes = visibleItems => {
-    const sizes = currentView === 'list'
-      ? '(max-width: 639px) 128px, 168px'
-      : '(max-width: 639px) calc(100vw - 2rem), (max-width: 1279px) 50vw, 33vw';
-    // 3,600件すべてではなく、現在描画する最大100件だけに適用する。
-    visibleItems.forEach(item => {
-      const image = item.querySelector('img[data-thumbnail-image]');
-      if (image && image.sizes !== sizes) image.sizes = sizes;
-    });
-  };
+
   const applyView = value => {
     currentView = value === 'list' ? 'list' : 'grid';
     catalog.classList.toggle('catalog-list-view', currentView === 'list');
     applyImageSizes([...catalog.querySelectorAll('[data-catalog-item]:not([hidden])')]);
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.catalogView === currentView)));
   };
-  let initialView = 'grid';
-  try { initialView = localStorage.getItem(viewKey) || 'grid'; } catch { /* storage disabled */ }
+
   viewButtons.forEach(button => button.addEventListener('click', () => {
     applyView(button.dataset.catalogView);
     try { localStorage.setItem(viewKey, button.dataset.catalogView); } catch { /* storage disabled */ }
   }));
   // 関連付けは多対多。URLを再生成しても同じ分類を再現する。
-  const categoryIds = item => (item.dataset.categoryIds || item.dataset.category || '').split(/\s+/).filter(Boolean);
-  // Go/Hugoが科学的記数法で出力した既存HTMLも整数として比較する。
-  const parseViewCount = value => {
-    const raw = String(value ?? '').trim();
-    if (!/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(raw)) return null;
-    const numeric = Number(raw);
-    return Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : null;
-  };
-  const formatViewCount = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 0 });
-  const parseDuration = value => {
-    const raw = String(value ?? '').trim();
-    if (!/^\d+$/.test(raw)) return null;
-    const n = Number(raw);
-    return Number.isSafeInteger(n) && n >= 0 ? n : null;
-  };
-  const formatDuration = seconds => {
-    const h = Math.floor(seconds / 3600);
-    const m = Math.floor(seconds % 3600 / 60);
-    const s = seconds % 60;
-    const two = n => String(n).padStart(2, '0');
-    return h ? h + ':' + two(m) + ':' + two(s) : m + ':' + two(s);
-  };
-  // 表示と日付絞り込みをJSTへ統一。入力はUTCのISO 8601を保持する。
-  const jstFormatter = new Intl.DateTimeFormat('ja-JP', {
-    timeZone: 'Asia/Tokyo', year: 'numeric', month: '2-digit', day: '2-digit',
-    hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
-  });
-  const jstText = value => {
-    const raw = String(value || '').trim();
-    // 日付しか持たないリンクに「09:00」などの推定時刻を付加しない。
-    if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return validCalendarDate(raw) ? raw : '';
-    // タイムゾーンがない日時は閲覧者端末で異なる日時になるため未取得扱い。
-    if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(raw)) return '';
-    const time = Date.parse(raw);
-    if (!Number.isFinite(time)) return '';
-    const p = Object.fromEntries(jstFormatter.formatToParts(time).map(x => [x.type, x.value]));
-    return `${p.year}-${p.month}-${p.day} ${p.hour}:${p.minute}`;
-  };
-  const jstDate = value => jstText(value).slice(0,10);
-  const records = items.map(item => ({
-    item,
-    ids: new Set(categoryIds(item)),
-    query: (item.dataset.search || '').toLocaleLowerCase('ja'),
-    title: item.dataset.title || '',
-    published: Date.parse(item.dataset.publishedAt || ''),
-    publishedDate: jstDate(item.dataset.publishedAt),
-    updatedDate: jstDate(item.dataset.updatedAt),
-    personIds: new Set((item.dataset.personIds || '').split(/\s+/).filter(Boolean)),
-    views: parseViewCount(item.dataset.viewCount),
-    likes: parseViewCount(item.dataset.likeCount),
-    duration: parseDuration(item.dataset.durationSeconds),
-    kind: item.dataset.kind || '',
-    platform: item.dataset.platform || '',
-    websiteTypeId: item.dataset.websiteTypeId || '',
-    provenance: item.dataset.provenance || '',
-    categoryId: item.dataset.category || '',
-    verified: item.dataset.classificationVerified === 'true',
-    videoRelation: item.dataset.videoRelation || '',
-    programLabels: item.dataset.programLabels || '',
-    format: item.dataset.videoFormat || 'video',
-    playlistId: item.dataset.playlistId || '',
-    playlistChannelId: item.dataset.playlistChannelId || '',
-    playlistChannelName: item.dataset.playlistChannelName || ''
-  }));
+
+  const records = items.map(toRecord);
   const categoryMetadata = new Map([...document.querySelectorAll('[data-category-definition]')].map(node => [
     node.dataset.categoryDefinition,
     {
@@ -385,7 +528,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (['community_site','community_social_profile','community_video','open_mic_video','guest_video'].includes(record.categoryId)) return 'community';
     return record.verified ? record.provenance : 'unknown';
   };
-  const isVideo = record => record.kind === 'video' && record.platform === 'youtube';
+
   const videoRole = record => {
     if (!isVideo(record)) return '';
     const manual = record.videoRelation || '';
@@ -397,55 +540,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (record.verified && record.provenance === 'official') return 'official';
     return [...record.ids].some(id => registeredChannelIds.has(id)) ? 'channel' : 'related';
   };
-  // 5分未満をサイト内表示上の「ショート」とする（YouTube公式のShorts認定ではない）。
-  // 再生時間未取得の場合はBook2のvideo_formatを利用し、300秒ちょうどは通常形式。
-  const formatOf = record => {
-    if (record.kind === 'playlist') return 'playlist';
-    if (record.kind === 'video' && record.platform === 'youtube') {
-      // UIラベル、種類フィルタ、サイドバーのカテゴリが必ず同じ判定を使用。
-      // 5分未満はサイト内のショート扱い（YouTube公式Shorts認定ではない）。
-      if (record.duration !== null && record.duration < 300) return 'short';
-      return ['short','live'].includes(record.format) ? record.format : 'video';
-    }
-    if (['website','tool'].includes(record.kind)) return 'site';
-    if (['social_profile','social_post'].includes(record.kind)) return 'social';
-    return 'other';
-  };
-  // 初期描画のため全カードへ同期DOM書込する旧処理を廃止。
-  // 表示対象20〜100件だけを初回表示時に整形し、その後は再処理しない。
-  const formatVisibleRecord = record => {
-    const item = record.item;
-    if (item.dataset.uiFormatted === '1') return;
-    const durationNode = item.querySelector('.catalog-item-duration');
-    if (durationNode && isVideo(record)) {
-      if (record.duration === null) durationNode.hidden = true;
-      else {
-        const duration = formatDuration(record.duration);
-        durationNode.textContent = duration;
-        durationNode.setAttribute('aria-label', ylText('durationLabel', '再生時間') + ' ' + duration);
-      }
-    }
-    if (isVideo(record)) {
-      const views = item.querySelector('.catalog-item-views');
-      if (views) views.textContent = record.views === null
-        ? ylText('viewsPrefix','再生数:') + ' ' + ylText('valueNotFetched','未取得') : ylText('viewsPrefix','再生数:') + ' ' + formatViewCount.format(record.views);
-      const likes = item.querySelector('.catalog-item-likes');
-      if (likes) likes.textContent = record.likes === null
-        ? ylText('likesPrefix','高評価数:') + ' ' + ylText('valueNotFetched','未取得') : ylText('likesPrefix','高評価数:') + ' ' + formatViewCount.format(record.likes);
-      const formatLabel = item.querySelector('[data-format-label]');
-      if (formatLabel) formatLabel.textContent = ({
-        video:ylText('typeVideo','動画'), short:ylText('typeShort','ショート'), live:ylText('typeLiveStream','ライブ配信')
-      })[formatOf(record)] || ylText('typeVideo','動画');
-    }
-    const date = item.querySelector('time.catalog-item-date');
-    if (date) {
-      const value = jstText(date.getAttribute('datetime'));
-      date.textContent = value
-        ? ylText('publishedPrefix','公開日:') + ' ' + value + (value.length === 10 ? ylText('catalogTimeNotFetched','（時刻未取得）') : '')
-        : ylText('publishedPrefix','公開日:') + ' ' + ylText('valueNotFetched','未取得');
-    }
-    item.dataset.uiFormatted = '1';
-  };
+
   const matchesType = record => !selectedTypes.size || selectedTypes.has(formatOf(record));
   const navType = id => {
     if (/^browse:video(?::|$)/.test(id)) return 'video';
@@ -826,29 +921,45 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (selectedPeople.size && ![...selectedPeople].some(id => record.personIds.has(id))) return false;
     return true;
   };
+  let updateRevision = 0;
   const update = () => {
+    const revision = ++updateRevision;
     renderPersonSelection();
     if (typeFilterStatus) {
       const labels = validTypes.filter(type => selectedTypes.has(type)).map(type => typeLabels[type]);
       typeFilterStatus.textContent = labels.length ? ylText('catalogSelectionPrefix','選択中：') + labels.join('・') : ylText('catalogAllShown','すべて表示');
     }
     const q = (search?.value || '').trim().toLocaleLowerCase('ja');
-    const matching = records.filter(record => matchesCategory(record) && matchesType(record) && matchesAdvanced(record) && record.query.includes(q)).sort(compareItems);
+    if (q && remote && !searchRows) {
+      // 全文索引が届くまでは結果件数を確定しない。入力変更時は最新条件で再評価。
+      catalog.classList.remove('catalog-ready');
+      catalog.replaceChildren();
+      if (count) count.textContent = '';
+      if (empty) empty.hidden = true;
+      paginations.forEach(node=>node.replaceChildren());
+      if (loading) loading.hidden = false;
+      ensureSearch().then(()=>{ if (revision === updateRevision) update(); }).catch(error=>{
+        if (revision !== updateRevision) return;
+        console.error('YuruLink: catalog search failed',error);
+        if (loading) loading.firstChild.textContent = ylText('catalogLoadingFailed', 'リンク一覧を読み込めませんでした。通信状態を確認して再読み込みするか、');
+      });
+      return;
+    }
+    const matching = records.filter(record => matchesCategory(record) && matchesType(record) && matchesAdvanced(record) &&
+      (!q || (remote ? searchRows[record.item.index] : record.query).includes(q))).sort(compareItems);
     const pages = Math.max(1, Math.ceil(matching.length/pageSize));
     page = Math.min(Math.max(1,page),pages);
     const visibleRecords = matching.slice((page-1)*pageSize,page*pageSize);
-    visibleRecords.forEach(formatVisibleRecord);
-    const visible = visibleRecords.map(record => record.item);
-    applyImageSizes(visible);
-    // Return the previous page's cards to inert storage before adding the next
-    // page. Only pageSize (20/50/100) card DOM nodes exist in the live document.
-    while (catalog.firstChild) cardTemplate.content.append(catalog.firstChild);
-    const fragment = document.createDocumentFragment();
-    visible.forEach(item => {
-      item.hidden = false;
-      fragment.append(item);
+    const visible = visibleRecords.map(record => {
+      const item = remote ? materialize(record.item.attrs, displayRows[record.item.index]) : record.item;
+      formatVisibleRecord(record,item);
+      return item;
     });
-    catalog.append(fragment);
+    applyImageSizes(visible);
+    if (!remote) while (catalog.firstChild) cardTemplate.content.append(catalog.firstChild);
+    // JSON経路は表示分だけ構築し、前ページのDOMは解放する。
+    catalog.replaceChildren(...visible);
+    if (loading) loading.hidden = true;
     catalog.classList.add('catalog-ready');
     const label = categoryLabels.get(category) || virtualLabels.get(category)
       || (category.startsWith('browse:playlists:') ? ylText('navPlaylistList','プレイリスト一覧') : '')
@@ -946,10 +1057,9 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   update();
   // 初期URLでリスト表示の記憶を復元。既に非表示になった全件画像を走査しない。
   applyView(initialView);
-  if (loading) loading.hidden = true;
 })().catch(error => {
   console.error('YuruLink: catalog initialization failed', error);
   const loading = document.getElementById('catalog-loading');
-  if (loading) loading.textContent = ylText('catalogInitFailed', 'リンク一覧の初期化に失敗しました。再読み込みするか、HTML一覧を直接開いてください。');
+  if (loading) { loading.hidden = false; loading.firstChild.textContent = ylText('catalogInitFailed', 'リンク一覧の初期化に失敗しました。再読み込みするか、HTML一覧を直接開いてください。'); }
 });
 })();

@@ -1,0 +1,107 @@
+{{/* HTML代替と同じカードから、検索条件・カード本文・全文索引を分離する。
+  属性はHugoでエスケープ済み。JSONへ戻す時だけHTMLエンティティを復号する。
+  説明などの利用者由来の文字列はHTML本文として再解釈しない。 */}}
+{{ $markup := partialCached "site/catalog-cards.html" . .Site.Language.Lang }}
+{{ $cards := findRE `(?s)<li data-catalog-item\b[^>]*>.*?</li>` $markup }}
+{{ $index := slice }}
+{{ $display := slice }}
+{{ $search := slice }}
+{{ $ranked := slice }}
+{{ $earlySafe := true }}
+{{ range $i, $card := $cards }}
+  {{ $opening := index (findRE `^<li[^>]*>` $card 1) 0 }}
+  {{ $attrs := dict }}
+  {{ $query := "" }}
+  {{ range findRESubmatch `data-([a-z][a-z0-9-]*)(?:="([^"]*)")?` $opening }}
+    {{ $key := index . 1 }}
+    {{ $value := transform.HTMLUnescape (replaceRE "\\r\\n?" "\n" (index . 2)) }}
+    {{ if eq $key "search" }}
+      {{ $query = $value }}
+    {{ else }}
+      {{ $attrs = merge $attrs (dict $key $value) }}
+    {{ end }}
+  {{ end }}
+  {{ $body := replaceRE `(?s)^<li[^>]*>|</li>$` "" $card }}
+  {{ $index = append (slice $attrs) $index }}
+  {{ $display = append (slice $body) $display }}
+  {{ $search = append (slice $query) $search }}
+  {{ $date := index $attrs "published-at" | default "" }}
+  {{/* ISO 8601の日付・時刻をUTCで比較する。未知の形式は初回プレビューを生成しない。 */}}
+  {{ $stamp := 0 }}
+  {{ if $date }}
+    {{ if findRE "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$" $date }}
+      {{ with try (time.AsTime $date "UTC") }}
+        {{ if .Err }}
+          {{ $earlySafe = false }}
+        {{ else }}
+          {{ $stamp = add .Value.UnixMilli 62135596800000 }}
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      {{ $earlySafe = false }}
+    {{ end }}
+  {{ end }}
+  {{ $ranked = append (dict "i" $i "rank" (printf "%020d/%08d" $stamp (sub 99999999 $i))) $ranked }}
+{{ end }}
+{{ if ne (len $cards) (len (findRE "<li data-catalog-item\\b" $markup)) }}
+  {{ errorf "catalog payload: HTML card count mismatch" }}
+{{ end }}
+{{/* 初回パケットは全件と、チャンネル・個別プレイリスト・形式別の単純な条件。
+  仮想分類・人物・日付・文字列・ソートの複合条件はJSで正確に計算する。 */}}
+{{ $firsts := newScratch }}
+{{ $firsts.Set "pages" (dict) }}
+{{ $firstBase := printf "catalog-payload/first/%s/" (sha256 $markup) }}
+{{ if $earlySafe }}
+  {{ range sort $ranked "rank" "desc" }}
+    {{ $attrs := index $index .i }}
+    {{ $body := index $display .i }}
+    {{ $keys := slice "all" }}
+    {{ $kind := index $attrs "kind" }}
+    {{ $format := "" }}
+    {{ if eq $kind "playlist" }}
+      {{ $format = "playlists" }}
+      {{ $keys = append "browse:playlists" $keys }}
+      {{ with index $attrs "playlist-channel-id" }}
+        {{ if findRE "^youtube-channel:[A-Za-z0-9_-]+$" . }}
+          {{ $keys = append . $keys }}
+          {{ $keys = append (printf "browse:playlists:%s" .) $keys }}
+        {{ end }}
+      {{ end }}
+    {{ else if and (eq $kind "video") (eq (index $attrs "platform") "youtube") }}
+      {{ $format = index $attrs "video-format" | default "video" }}
+      {{ $duration := index $attrs "duration-seconds" | default "" }}
+      {{ if and (findRE "^\\d+$" $duration) (lt (int $duration) 300) }}
+        {{ $format = "short" }}
+      {{ else if not (in (slice "short" "live") $format) }}
+        {{ $format = "video" }}
+      {{ end }}
+      {{ $keys = append (printf "browse:%s" $format) $keys }}
+    {{ end }}
+    {{ range split (index $attrs "category-ids" | default "") " " }}
+      {{ if findRE "^youtube-channel:[A-Za-z0-9_-]+$" . }}
+        {{ $keys = append . $keys }}
+        {{ if and $format (ne $format "playlists") }}
+          {{ $keys = append (printf "browse:%s:%s" $format .) $keys }}
+        {{ end }}
+      {{ else if and (ne $kind "playlist") (findRE "^youtube-playlist:[A-Za-z0-9_-]+$" .) }}
+        {{ $keys = append . $keys }}
+      {{ end }}
+    {{ end }}
+    {{ range uniq $keys }}
+      {{ $prior := index ($firsts.Get "pages") . | default (slice) }}
+      {{ if lt (len $prior) 20 }}
+        {{ $firsts.SetInMap "pages" . (append (dict "attrs" $attrs "html" $body) $prior) }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  {{ range $key, $rows := $firsts.Get "pages" }}
+    {{ $path := printf "%s%s.json" $firstBase (replaceRE ":" "/" $key) }}
+    {{ $resource := resources.FromString $path (jsonify (dict "noHTMLEscape" true) $rows) }}
+    {{ $published := $resource.RelPermalink }}
+  {{ end }}
+{{ end }}
+{{/* ハッシュ付きURLにより、異なるビルド世代のindex/display/searchが混ざらない。 */}}
+{{ $indexResource := resources.FromString "catalog-payload/index.json" (jsonify $index) | fingerprint "sha256" }}
+{{ $displayResource := resources.FromString "catalog-payload/display.json" (jsonify (dict "noHTMLEscape" true) $display) | fingerprint "sha256" }}
+{{ $searchResource := resources.FromString "catalog-payload/search.json" (jsonify $search) | fingerprint "sha256" }}
+{{ return (dict "index" $indexResource.RelPermalink "display" $displayResource.RelPermalink "search" $searchResource.RelPermalink "firstBase" (cond $earlySafe ($firstBase | relURL) "")) }}

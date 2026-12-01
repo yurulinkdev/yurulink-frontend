@@ -30,7 +30,7 @@
             <p class="w-full text-xs text-muted-ink">{{ i18n "catalogKindsHint" }}</p>
           </fieldset>
         </details>
-        <nav id="pagination-top" class="mb-4 flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPageTop" }}"></nav>
+        <nav id="pagination-top" class="mb-4 min-h-[40px] flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPageTop" }}"></nav>
         {{ $catalog := .Site.Data.public.catalog }}
         {{ if and $catalog (eq (int ($catalog.schema_version | default 0)) 2) }}
           {{ $programs := dict }}
@@ -131,7 +131,8 @@
               {{ end }}
             {{ end }}
           </div>
-          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog">
+          {{ $payload := partial "site/catalog-payloads.html" . }}
+          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog" data-index-url="{{ $payload.index }}" data-display-url="{{ $payload.display }}" data-search-url="{{ $payload.search }}" data-first-base="{{ $payload.firstBase }}">
           </ul>
           <p id="catalog-loading" role="status" aria-live="polite" class="mt-4 rounded-xl border border-line bg-panel p-4 text-sm text-muted-ink">{{ i18n "catalogLoading" }} <a class="text-accent underline" href="{{ "catalog-data/" | relURL }}">{{ i18n "catalogOpenHTML" }}</a></p>
 
