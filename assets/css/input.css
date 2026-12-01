@@ -15,6 +15,12 @@
 }
 html { font-family: var(--font-ui); font-size: var(--type-body); line-height: var(--type-body-leading); }
 body { background: var(--page); color: var(--text); }
+/* SNS SVGは黒を基準とし、OS設定ではなくサイトの実効テーマを優先する。 */
+.site-social-icon { filter: none; }
+:root[data-theme="dark"] .site-social-icon { filter: invert(1); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .site-social-icon { filter: invert(1); }
+}
 .brand-wordmark { font-family: var(--font-brand); font-size: var(--type-brand); font-weight: 700; line-height: var(--type-brand-leading); letter-spacing: -.02em; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
