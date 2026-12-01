@@ -143,3 +143,18 @@ test('遅い本文取得中に条件を変えても古い結果を描画しな�
   await expect(page.locator('#sort-order')).toHaveValue('newest');
   await expect(page).not.toHaveURL(/sort=oldest/);
 });
+
+test('一覧HTMLとJS/CSSは内容ハッシュ付き公開URLでキャッシュ世代を分離する', async ({page}) => {
+  const requests=[];
+  page.on('request',req=>requests.push(new URL(req.url())));
+  await page.goto('/catalog/?category=',{waitUntil:'domcontentloaded'});
+  await expect(page.locator('#catalog.catalog-ready')).toBeAttached();
+  for (const path of ['/js/site.js','/css/site.css']) {
+    const found=requests.filter(url=>url.pathname===path);
+    expect(found.length).toBeGreaterThan(0);
+    expect(found.every(url=>/^[a-f0-9]{64}$/.test(url.searchParams.get('v')||''))).toBe(true);
+  }
+  await expect(page.locator('#catalog')).toHaveAttribute('aria-busy','false');
+  await expect(page.locator('#catalog-skeleton')).toBeHidden();
+  expect(requests.some(url=>url.pathname==='/catalog-data/')).toBe(false);
+});

@@ -6,7 +6,8 @@
   {{ partial "head/meta.html" . }}
   {{ partial "head/observability.html" . }}
   {{ partial "theme-init.html" . }}
-  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
+  {{/* HTMLと静的資産の新旧キャッシュ混在を防ぐ。ビルド済み実ファイルのハッシュをURLキーに使う。 */}}
+  <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ readFile "static/css/site.css" | sha256 }}">
   <script src="{{ "js/theme-control.js" | relURL }}" defer></script>
   <script src="{{ "js/category-state.js" | relURL }}" defer></script>
   {{ if partial "site/catalog-available.html" . }}<script src="{{ "js/onboarding.js" | relURL }}" defer></script>{{ end }}
@@ -14,7 +15,7 @@
   {{ if gt (len (findRE "^G-[A-Z0-9]+$" $ga)) 0 }}
     <script src="{{ "js/ga4-consent.js" | relURL }}" defer></script>
   {{ end }}
-  {{ if and (eq .Section "catalog") (partial "site/catalog-available.html" .) }}<script src="{{ "js/site.js" | relURL }}" defer></script>{{ end }}
+  {{ if and (eq .Section "catalog") (partial "site/catalog-available.html" .) }}<script src="{{ "js/site.js" | relURL }}?v={{ readFile "static/js/site.js" | sha256 }}" defer></script>{{ end }}
 </head>
 <body class="min-h-screen bg-page text-ink">
   {{ partial "site/ui-translations.html" . }}
