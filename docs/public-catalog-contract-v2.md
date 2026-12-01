@@ -95,3 +95,5 @@ flowchart LR
 
 ## Webサイト種別（2026-11-29）
 `items[].website_type_id` はWebサイトまたはツール（platform=web）の任意の確定分類ID。Backend taxonomyのwebsite_typesの8択を同期する。公式性・category_id・kindとは独立し、未確定の旧サイトには付与しない。ナビ「その他サイト・SNS → Webサイト → 種類別」は `browse:web-type:<id>` で絞り込む。ラベルはtaxonomyから生成し、カード文言と検索に使用。Formの申告値、審査根拠、管理情報は公開しない。
+
+- `programs[].person_ids` は確認済み番組関係（カテゴリ展開時に表示）。`collections[].person_ids` は確認済みプレイリスト関係（カード・人物フィルタ）。`items[].person_ids` は個別動画・サイト・SNSの確認済み関係。番組・プレイリスト関係を所属動画に継承しない。人物の根拠・審査者・管理メモは公開しない。
