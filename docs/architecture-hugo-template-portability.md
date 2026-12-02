@@ -25,4 +25,4 @@ catalog/list.html と catalog-data/list.html は site/catalog-page.html を共�
 - 英語UI辞書を追加した。既存日本語のMarkdown記事、分類データ、ブランド素材を自動翻訳する機能ではない。複数言語の同時配備、画像のホスト許可拡張、完全なHugo Module化は今回の対象外。
 - 現行の日付絞り込み・掲載履歴はJSTを維持する。日本語以外の場合のタイトル検索、比較、数値表示はHTMLの言語を参照する。単一言語サイトと異なるbaseURLパスを検証する。
 
-`npm run css:build` 後に `python3 scripts/verify-template-portability.py` を実行する。隔離した一時ディレクトリで英語の別サイトを生成し、カタログなし、別データ、taxonomyなし、programsなしのケースを検証する。既存の smoke-test.sh でも実行する。
+`npm run css:build` 後に `python3 scripts/template-portability-verify.py` を実行する。隔離した一時ディレクトリで英語の別サイトを生成し、カタログなし、別データ、taxonomyなし、programsなしのケースを検証する。既存の site-smoke-test.sh でも実行する。

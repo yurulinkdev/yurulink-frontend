@@ -37,6 +37,6 @@ jobs:
       - name: Install frontend dependencies
         run: npm install --no-audit --no-fund
       - name: Build and smoke test
-        run: bash scripts/smoke-test.sh
+        run: bash scripts/site-smoke-test.sh
       - name: Verify Preview and Production SEO and submission gates
-        run: node scripts/verify-site-environments.mjs
+        run: node scripts/site-environments-verify.mjs

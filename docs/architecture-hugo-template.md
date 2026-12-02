@@ -68,13 +68,13 @@ flowchart LR
 
 `title`・`params.brand_logo`・`params.favicon_svg`・`params.favicon_png`・`params.apple_touch_icon`はサイト全体の共通設定である。HTMLの`head`はこれらのパスを参照し、OGP画像は`og_image`と`og_staging_image`を使い分ける。
 
-`scripts/prepare-site-build.mjs` は `CF_PAGES_BRANCH` を基準に `config/main/hugo.toml` または `config/staging/hugo.toml` を選び、旧Pagesコマンド向けに追跡対象外の `config/production/hugo.toml` を生成する。環境値の正本・DNSは変更しない。
+`scripts/site-build-prepare.mjs` は `CF_PAGES_BRANCH` を基準に `config/main/hugo.toml` または `config/staging/hugo.toml` を選び、旧Pagesコマンド向けに追跡対象外の `config/production/hugo.toml` を生成する。環境値の正本・DNSは変更しない。
 
 Backendが検証済み`catalog.json`をFrontend `staging`と`main`の`data/public/catalog.json`へ自動配信する処理は、既存サイトの**定期コンテンツ更新**である。データのみの更新は毎回の個別承認を要しない。Hugoテンプレート・JavaScript・設定を`main`へ変更する行為、初回Production公開、DNS・Pages設定の変更、Backend Blue／Green切替は別途承認を要する。JSONだけのコミットでもCloudflare Pagesの自動ビルドが起動し得る。
 
 ## 変更と検証
 
-- 通常ビルド：`npm run build`。`scripts/smoke-test.sh`はJSONあり・なしのHugo生成と主要URLを検査する。
+- 通常ビルド：`npm run build`。`scripts/site-smoke-test.sh`はJSONあり・なしのHugo生成と主要URLを検査する。
 - コード変更時は`node --check static/js/site.js`とHugo Smokeを実施する。変更した翻訳キーは出力HTML・ブラウザ画面で照合する。
 - `tests/browser/catalog-deferred-loading.spec.mjs`などで、Welcomeと検索ページの分離、カタログの遅延取得、カテゴリ操作、初回表示を検証する。
 - 正式な多言語公開前に、翻訳キーの欠損、言語切替、検索キーワードの正規化・並び順、日付・数値表示、スクリーンリーダー用文言、OGPロケールを検証する。
@@ -88,6 +88,6 @@ Backendのカタログ配信処理は、Frontendブランチにある直前の�
 
 `/change-log/`の月別一覧は`daily_summaries`の日付と種類別件数を表示する。サイドバーは全月の`daily_summaries`から最新5日を表示する。例：`2026-11-24：動画2件 / リンク1件追加`。日付リンクは月別記事の日付見出しへ遷移する。旧形式の月別記事は移行まで`last_update`と`latest_summary`を使用する。統計値だけが変わった場合は、更新履歴に新しい項目を作らない。未公開の記事・架空の初回公開記録は生成しない。
 
-更新履歴の書込範囲、障害時の扱い、検証事項はBackendの[公開差分・更新履歴配信設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/catalog-changelog-publication.md)を参照する。
+更新履歴の書込範囲、障害時の扱い、検証事項はBackendの[公開差分・更新履歴配信設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/design-catalog-changelog-publication.md)を参照する。
 
 動画タイトルは公開カタログのYouTube URLを参照するMarkdownリンクとして生成する。日別件数はBackendが同日の明細を集計し、動画・プレイリスト・その他リンクを区別する。月別記事の冒頭に旧説明文は出力しない。掲載終了した動画や移行時にURLが特定できない旧明細は、誤ったリンクを生成しない。

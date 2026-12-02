@@ -12,7 +12,7 @@
 
 履歴は分岐している。`main...staging`の比較で、StagingはMainの祖先になっておらず、Staging側に2件、Main側に56件の固有コミットがある。ただし**履歴の差分件数と現在のファイル内容の差分は別の指標**である。GitHubのCompare／Pull Request画面はmerge-base起点の差分（三点比較）を使う場合があるため、ブランチ先端の実ファイル比較には `git diff origin/main origin/staging`（二点比較）を併用する。
 
-確認した公開JSON `data/public/catalog.json` のGit blob SHAは両ブランチとも `014a4352820478924f27f16457ae0634298ea680`。本文は巨大ファイルのためコネクタから全件取得できておらず、**同じblobであることのみ確認**した。`static/js/ga4-consent.js` と `scripts/prepare-site-build.mjs` もblob SHAが一致する。
+確認した公開JSON `data/public/catalog.json` のGit blob SHAは両ブランチとも `014a4352820478924f27f16457ae0634298ea680`。本文は巨大ファイルのためコネクタから全件取得できておらず、**同じblobであることのみ確認**した。`static/js/ga4-consent.js` と `scripts/site-build-prepare.mjs` もblob SHAが一致する。
 
 ## ファイル別の判定
 
@@ -20,11 +20,11 @@
 | --- | --- | --- | --- |
 | `README.md` | CompareではStaging由来の変更として表示されるが、両ブランチの取得本文は一致 | **同期不要** | 既存内容を維持。今後の共通変更は通常PRで更新 |
 | `docs/operations-environments.md` | CompareではStaging由来の変更として表示されるが、両ブランチの取得本文は一致 | **同期不要** | データ配信例外と独自ドメインの履歴を維持 |
-| `hugo.toml` | `main`: `baseURL=https://www.yurulink.com/`、`noindex=false`、`submission.enabled=false`、`embed_enabled=false`。`staging`: 対応する値が `https://staging.yurulink.com/`、`true`、`true`、`true` | **意図的に分離** | 4つの値を単純コピーしない。デプロイ実際の値は `scripts/prepare-site-build.mjs` と `scripts/verify-site-environments.mjs` で検証 |
+| `hugo.toml` | `main`: `baseURL=https://www.yurulink.com/`、`noindex=false`、`submission.enabled=false`、`embed_enabled=false`。`staging`: 対応する値が `https://staging.yurulink.com/`、`true`、`true`、`true` | **意図的に分離** | 4つの値を単純コピーしない。デプロイ実際の値は `scripts/site-build-prepare.mjs` と `scripts/site-environments-verify.mjs` で検証 |
 | `.github/workflows/cloudflare-inventory-request.yml` | Main側にトークン／DNS読取・旧Pagesプロジェクト確認を追加した差分 | **Mainに維持** | Stagingへコピーする必要はない。Cloudflareトークン分離に合わせて見直す場合は別PR |
 | `ops/requests/cloudflare-inventory.json` | `request_id`のみ異なる（Main：`cf-custom-domain-preflight-20261123-01`、Staging：`cf-preview-check-e5e49c6-20261117`） | **同期対象外** | ChatOpsの実行要求ID。ソースコードの差異と扱わない |
 | `ops/requests/cloudflare-domains-20261123.json` | Mainのみ。`mode=plan` の一回限りのCustom Domain検査要求 | **Mainに維持・整理候補** | 将来の定常運用で使用するか確認後、不要なら別の保守PRで整理。Stagingへ移さない |
-| `scripts/ops/cloudflare-custom-domains-20261123.py` | Mainのみ。2026-11-23のCustom Domain接続で使った固定スコープの操作・検証スクリプト | **Mainに維持・整理候補** | 現行Workflowから参照されているか確認し、必要ならアーカイブまたは削除を別PRで判断。安易に再実行しない |
+| `scripts/ops/cloudflare-20261123-custom-domains.py` | Mainのみ。2026-11-23のCustom Domain接続で使った固定スコープの操作・検証スクリプト | **Mainに維持・整理候補** | 現行Workflowから参照されているか確認し、必要ならアーカイブまたは削除を別PRで判断。安易に再実行しない |
 
 **判定結果**：追加の機能同期は0件。恒久的な環境分離1件、Main固有の運用資産3件、実行要求の環境固有値1件、双方一致2件。Main固有運用資産にはワークフロー1件、JSON要求1件、スクリプト1件を含む。ここでいう件数は上表の7行を分類したもので、コードの品質評価数ではない。
 
@@ -68,7 +68,7 @@ git diff origin/main origin/staging -- data/public/catalog.json
 ## 根拠
 
 - GitHub：`yurulinkdev/yurulink-frontend`、上記2コミットを基準とする双方向Compareとファイル取得（2026-11-23）。
-- [Frontend環境・公開ゲート](./operations-environments.md)、[Hugoの環境別ビルド](../scripts/prepare-site-build.mjs)、[Production/Staging生成HTML検査](../scripts/verify-site-environments.mjs)。
+- [Frontend環境・公開ゲート](./operations-environments.md)、[Hugoの環境別ビルド](../scripts/site-build-prepare.mjs)、[Production/Staging生成HTML検査](../scripts/site-environments-verify.mjs)。
 - Google Drive正本：`AGENTS.md`（ファイルID `18LMI8AzDmGR83vSecWYRk3OYij5nxjMC`）、`Project.md`（ファイルID `1JP3WYfMBarxcHTjimjYW8330el9msYSD`）。
 - 文章規範：[AgentSentenceRule.md v1.3.0](https://drive.google.com/file/d/1GV4vhiy6tk3Bpf1Ta0wu4VbM6Zx3Rmr4/view)（2026-11-23）。
 - [GitHub：三点比較と二点比較](https://docs.github.com/en/pull-requests/reference/branches)。
