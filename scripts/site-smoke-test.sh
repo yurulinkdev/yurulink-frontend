@@ -76,7 +76,7 @@ echo "YURULINK_HTML_BYTES:"; wc -c public/index.html public/welcome/index.html p
 echo "::endgroup::"
 
 echo "::group::Template independence and i18n"
-python3 scripts/verify-template-portability.py
+python3 scripts/template-portability-verify.py
 echo "::endgroup::"
 
 echo "::group::Markdown single-page smoke"

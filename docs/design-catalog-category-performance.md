@@ -42,7 +42,7 @@ YouTube動画
 
 ## 動作・性能の確認
 
-- `scripts/smoke-test.sh`でHugo生成、主要ページ、404などを確認する。
+- `scripts/site-smoke-test.sh`でHugo生成、主要ページ、404などを確認する。
 - `tests/browser/catalog-category-performance.spec.mjs`でカテゴリ構造、表示ラベル、表示件数、フィルタを検証する。
 - `tests/browser/regression-site-wide.spec.mjs`、`regression-feedback-20261120.spec.mjs`、`regression-feedback-20261121.spec.mjs`、`regression-frontend-ux.spec.mjs`で既存の検索・遷移・操作を確認する。
 - 同じコミットSHAでSmoke、Cloudflare PreviewのデプロイSHA、Playwright Chromiumの結果を照合する。実機の体感速度はCIとは別に評価する。

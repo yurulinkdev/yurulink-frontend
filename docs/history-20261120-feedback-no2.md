@@ -23,4 +23,4 @@ Frontend staging：ルーティングとナビ、動画表示形式、フィル�
 
 Backend develop：Google Forms等の分類定義JSONにInstagramおよびnoteカテゴリを追加。**既存Google Formの選択肢変更・本番Book3回答先更新・SubmissionMasterとBook4への実リンク反映は未実施。** 既存投稿審査と公式性を維持する。
 
-CSVでの一括投稿は`yurulink-backend/docs/bulk-submission-import-design.md`を参照。Book3原本にForms回答を偽装挿入しない。
+CSVでの一括投稿は`yurulink-backend/docs/proposal-bulk-submission-import.md`を参照。Book3原本にForms回答を偽装挿入しない。

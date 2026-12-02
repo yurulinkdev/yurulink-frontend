@@ -21,7 +21,7 @@
 | Cloudflare Pages読み取り専用棚卸し | `main`固有Workflow 2件と要求JSONを維持 |
 | Discord通知 | `main`固有のルーティング設定・検証・送信モジュールを保持。未設定スレッドへの送信は行わない |
 | 共通変更ファイル | `staging`を優先。`layouts/index.html`と`static/js/site.js`にはmainのカテゴリ順序制御を含むことを確認 |
-| `scripts/wait-cloudflare-pages.py` | 両ブランチのGit blob SHAが同じためそのまま |
+| `scripts/cloudflare-pages-wait.py` | 両ブランチのGit blob SHAが同じためそのまま |
 | 旧`content/news/_index.md`／`content/posts/_index.md` | `staging`での意図的削除を維持 |
 | `main`固有の旧移行計画・Discord設計書 | 履歴・参照の欠損防止のため保持。確定仕様は最新`docs/operations-environments.md`および現行実装を優先。別チャットの文書整理で再判定 |
 

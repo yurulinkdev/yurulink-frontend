@@ -39,7 +39,7 @@ jobs:
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID"; exit 1; }
       - name: Wait for exact staging commit to deploy as Preview
         run: |
-          python3 scripts/wait-cloudflare-pages.py \
+          python3 scripts/cloudflare-pages-wait.py \
             --project yurulink-frontend \
             --branch staging \
             --environment preview \

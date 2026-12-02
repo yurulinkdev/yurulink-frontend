@@ -135,6 +135,10 @@ Cloudflare Pagesは**単一の`yurulink-frontend`プロジェクト**を使用�
 
 Playwrightの `testDir` は `tests/browser`。GitHub Actionsは `npx playwright test --config=playwright.config.mjs` で全specを自動検出する。新規テストも同じ命名・拡張子に従う。
 
+### スクリプトの命名と固定パス
+
+`scripts/` は `分類-目的-操作.拡張子`（例：`site-build-prepare.mjs`、`site-smoke-test.sh`、`template-portability-verify.py`）。一回限りの実行記録は分類の後に確認済み日付を付ける。`layouts/`・`content/`・`config/`・`i18n/` のフレームワーク指定名、公開URLに対応する `static/`、共有ブランド素材のDrive同期パス、`.github/workflows/` の外部実行ID、`ops/requests/` の入力契約は維持する。ディレクトリ名がすでに分類を表すファイルへ同じ接頭辞を重ねない。
+
 ## 運営方針とブランド画像
 
 YuruLinkはゆる界隈の関連コンテンツを集約する**非公式の統合リンク集**です。過去の活動やいわゆる「黒歴史」も公開範囲・権利を尊重して対象とし、利用者の情報提供をもとに集合知として継続的に整備します。運営方針の原本は運営者Ryohei側GitHubの[principle.md](https://github.com/Halhira/WebSite/blob/main/docs/yurulink/principle.md)です。

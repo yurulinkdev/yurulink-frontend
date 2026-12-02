@@ -36,7 +36,7 @@ description = "掲載候補をお寄せください"
 - 新サポートDiscordサーバーはユーザーが作成済み。一般閲覧は「メンバー」ロール付与後。3つの通知フォーラム「開発・運用」「利用統計」「監視」はメンバーが閲覧可能な構成。新Forum/Thread IDとWebhookは未設定。
 - Contributor向けの一括投稿とBook0の対象追加申請はAutomation LabのDiscordアプリ/Bot案または専用repoで設計。Frontendから直接Google Sheetsの管理権限を付与しない。
 - Notification/Member向け表示に内部ログ・個人情報・投稿原本・Secretsを出さない。
-- 関連: [Backend統合設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/support-discord-observability-architecture.md)
+- 関連: [Backend統合設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/architecture-support-discord-observability.md)
 
 ## 変更境界
 設計資料のみ。Hugo実装、Webhook発火、New Relic監視の作成、GA4 Data API接続、DNS、Production/mainマージをこの変更では実施していない。
