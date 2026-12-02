@@ -23,7 +23,7 @@
 | 共通変更ファイル | `staging`を優先。`layouts/index.html`と`static/js/site.js`にはmainのカテゴリ順序制御を含むことを確認 |
 | `scripts/wait-cloudflare-pages.py` | 両ブランチのGit blob SHAが同じためそのまま |
 | 旧`content/news/_index.md`／`content/posts/_index.md` | `staging`での意図的削除を維持 |
-| `main`固有の旧移行計画・Discord設計書 | 履歴・参照の欠損防止のため保持。確定仕様は最新`docs/environments.md`および現行実装を優先。別チャットの文書整理で再判定 |
+| `main`固有の旧移行計画・Discord設計書 | 履歴・参照の欠損防止のため保持。確定仕様は最新`docs/operations-environments.md`および現行実装を優先。別チャットの文書整理で再判定 |
 
 準備ブランチの統合コミットは、`staging`を第1親、`main`を第2親とし、`staging`のGit treeに`main`固有の8ファイルだけを追加した。**本番ブランチは変更しない**。
 
@@ -40,8 +40,8 @@
 ## 参照
 
 - [Frontend統合Draft PR #13](https://github.com/yurulinkdev/yurulink-frontend/pull/13)
-- [現行デプロイ設計](environments.md)
-- [公開カタログ仕様](public-catalog-contract-v2.md)
+- [現行デプロイ設計](operations-environments.md)
+- [公開カタログ仕様](contract-public-catalog-v2.md)
 - [Cloudflare Pagesのブランチ別ビルド条件](https://developers.cloudflare.com/pages/configuration/build-configuration/)
 - [Hugoの環境別設定](https://gohugo.io/configuration/introduction/)
 

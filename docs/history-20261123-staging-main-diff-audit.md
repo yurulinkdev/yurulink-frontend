@@ -19,7 +19,7 @@
 | パス | 実内容・差分 | 同期判定 | 具体的な扱い |
 | --- | --- | --- | --- |
 | `README.md` | CompareではStaging由来の変更として表示されるが、両ブランチの取得本文は一致 | **同期不要** | 既存内容を維持。今後の共通変更は通常PRで更新 |
-| `docs/environments.md` | CompareではStaging由来の変更として表示されるが、両ブランチの取得本文は一致 | **同期不要** | データ配信例外と独自ドメインの履歴を維持 |
+| `docs/operations-environments.md` | CompareではStaging由来の変更として表示されるが、両ブランチの取得本文は一致 | **同期不要** | データ配信例外と独自ドメインの履歴を維持 |
 | `hugo.toml` | `main`: `baseURL=https://www.yurulink.com/`、`noindex=false`、`submission.enabled=false`、`embed_enabled=false`。`staging`: 対応する値が `https://staging.yurulink.com/`、`true`、`true`、`true` | **意図的に分離** | 4つの値を単純コピーしない。デプロイ実際の値は `scripts/prepare-site-build.mjs` と `scripts/verify-site-environments.mjs` で検証 |
 | `.github/workflows/cloudflare-inventory-request.yml` | Main側にトークン／DNS読取・旧Pagesプロジェクト確認を追加した差分 | **Mainに維持** | Stagingへコピーする必要はない。Cloudflareトークン分離に合わせて見直す場合は別PR |
 | `ops/requests/cloudflare-inventory.json` | `request_id`のみ異なる（Main：`cf-custom-domain-preflight-20261123-01`、Staging：`cf-preview-check-e5e49c6-20261117`） | **同期対象外** | ChatOpsの実行要求ID。ソースコードの差異と扱わない |
@@ -42,7 +42,7 @@ Backendの検証済み `data/public/catalog.json` の定期更新は、コード
 
 - GitHubの `main` 用Ruleset／Branch protectionの**有効化状態、Require status checks、承認数、GitHub Actionsのbypass権限は未取得**。GitHub管理画面で確認してから保護手順を有効化する。
 - `Project.md`（Google DriveのネイティブMarkdown正本）には、2026-11-23時点で旧Pagesドメインを正式URLとする記述、旧Staging Pagesプロジェクト未削除、MainのUI未同期など、今回のGitHub実装と一致しない記述が残る。GitHubとCloudflareの確認結果を基に**別作業で正本を更新する**。本書は正本の無断上書きに代わるものではない。
-- `docs/environments.md` には「Production初期公開のビルド・受付ゲート」という履歴節がある。現行値の判断は後続の「Custom Domain切替の実施」と実コードを優先する。履歴節を削除するならDev-historyとの整合を別途確認する。
+- `docs/operations-environments.md` には「Production初期公開のビルド・受付ゲート」という履歴節がある。現行値の判断は後続の「Custom Domain切替の実施」と実コードを優先する。履歴節を削除するならDev-historyとの整合を別途確認する。
 - 設計判定の根拠はソース差分とリポジトリ本文。今回の監査のための新規ProductionデプロイやブラウザE2Eは実施していない。
 
 ## 再監査のためのコマンド
@@ -59,7 +59,7 @@ git diff --check origin/main origin/staging
 差分の詳細を表示する正式なコマンドは次のとおり。
 
 ```bash
-git diff origin/main origin/staging -- README.md docs/environments.md hugo.toml
+git diff origin/main origin/staging -- README.md docs/ hugo.toml
 git diff origin/main origin/staging -- data/public/catalog.json
 ```
 
@@ -68,7 +68,7 @@ git diff origin/main origin/staging -- data/public/catalog.json
 ## 根拠
 
 - GitHub：`yurulinkdev/yurulink-frontend`、上記2コミットを基準とする双方向Compareとファイル取得（2026-11-23）。
-- [Frontend環境・公開ゲート](./environments.md)、[Hugoの環境別ビルド](../scripts/prepare-site-build.mjs)、[Production/Staging生成HTML検査](../scripts/verify-site-environments.mjs)。
+- [Frontend環境・公開ゲート](./operations-environments.md)、[Hugoの環境別ビルド](../scripts/prepare-site-build.mjs)、[Production/Staging生成HTML検査](../scripts/verify-site-environments.mjs)。
 - Google Drive正本：`AGENTS.md`（ファイルID `18LMI8AzDmGR83vSecWYRk3OYij5nxjMC`）、`Project.md`（ファイルID `1JP3WYfMBarxcHTjimjYW8330el9msYSD`）。
 - 文章規範：[AgentSentenceRule.md v1.3.0](https://drive.google.com/file/d/1GV4vhiy6tk3Bpf1Ta0wu4VbM6Zx3Rmr4/view)（2026-11-23）。
 - [GitHub：三点比較と二点比較](https://docs.github.com/en/pull-requests/reference/branches)。

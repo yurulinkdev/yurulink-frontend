@@ -1,5 +1,5 @@
 import {test, expect} from '@playwright/test';
-import {gotoAndWaitForCatalog} from './catalog-test-helpers.mjs';
+import {gotoAndWaitForCatalog} from './helper-catalog.mjs';
 
 test('website types are independent of officiality, with browser-only fixture', async ({page}) => {
   const fixture = [

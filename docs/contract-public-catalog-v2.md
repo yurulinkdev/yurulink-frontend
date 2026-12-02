@@ -88,8 +88,8 @@ flowchart LR
 
 ## 関連契約
 
-- [カテゴリ構造・性能](frontend-refactoring-performance-category-20261122.md)
-- [UI・ナビゲーション回帰](frontend-ui-regression-contract-20261122.md)
+- [カテゴリ構造・性能](design-catalog-category-performance.md)
+- [UI・ナビゲーション回帰](contract-ui-regression.md)
 - [Backend Book4のデータ契約](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/book4-public-catalog-plan.md)
 - [Backendコンテンツ分類](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/content-classification-policy.md)
 

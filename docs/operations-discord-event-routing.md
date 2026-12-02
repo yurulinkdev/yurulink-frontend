@@ -22,4 +22,4 @@
 
 ## 利用統計
 
-GA4測定IDは本番設定にあるが、GA4 Data APIでの集計コード・週次実行は未実装。数値Property ID、Data APIの有効化と既存SAの閲覧認可、実データ照合が必要。Cloudflare Pagesの棚卸しは既存Workflowで読取可能だが、RUMの週次取得コードは未実装。Cloudflare Web Analyticsの実計測・Analytics権限、サイト識別子の確認が必要。New Relic Browser設定口のみ、Synthetics/Heartbeatは別工程。旧設計は[観測設計](entrypoints-and-monitoring-plan-20261121.md)参照。
+GA4測定IDは本番設定にあるが、GA4 Data APIでの集計コード・週次実行は未実装。数値Property ID、Data APIの有効化と既存SAの閲覧認可、実データ照合が必要。Cloudflare Pagesの棚卸しは既存Workflowで読取可能だが、RUMの週次取得コードは未実装。Cloudflare Web Analyticsの実計測・Analytics権限、サイト識別子の確認が必要。New Relic Browser設定口のみ、Synthetics/Heartbeatは別工程。旧設計は[観測設計](history-20261121-entrypoints-monitoring-plan.md)参照。

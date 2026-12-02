@@ -2,9 +2,9 @@
 
 ## 適用範囲と優先順位
 
-- 本書はユーザーの2026-11-22のStaging実画面フィードバックを受けた**確定仕様**。以前の `docs/frontend-feedback-20261120-no2.md` の `/history/` と、2026-11-21 No.4 のサムネイル `object-fit:contain` については、**本書を優先する**。
+- 本書はユーザーの2026-11-22のStaging実画面フィードバックを受けた**確定仕様**。以前の `docs/history-20261120-feedback-no2.md` の `/history/` と、2026-11-21 No.4 のサムネイル `object-fit:contain` については、**本書を優先する**。
 - 対象：Hugo Extended + Tailwind CSS v4、`yurulinkdev/yurulink-frontend` の `staging`。main/Production、Cloudflare DNS、Google Forms、Backendデータは変更しない。
-- 回帰検証：`tests/browser/frontend-ux-regression.spec.mjs` と既存 `feedback-20261120.spec.mjs` / `feedback-20261121.spec.mjs` / `staging.spec.mjs`。視覚検証はGrid/List×PC/モバイルの同一SHA Preview上で行う。CI成功と画面確認は区別する。
+- 回帰検証：`tests/browser/regression-frontend-ux.spec.mjs` と既存 `regression-feedback-20261120.spec.mjs` / `regression-feedback-20261121.spec.mjs` / `regression-site-wide.spec.mjs`。視覚検証はGrid/List×PC/モバイルの同一SHA Preview上で行う。CI成功と画面確認は区別する。
 
 ## 1. サムネイル（カード・リストの共通契約）
 

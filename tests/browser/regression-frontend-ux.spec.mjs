@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 
 // Frontend UI の確定仕様。日付や個別のYouTube動画IDに依存せず、
 // Staging に実際に配信されたHugo/JS/CSSをブラウザで検証する。
