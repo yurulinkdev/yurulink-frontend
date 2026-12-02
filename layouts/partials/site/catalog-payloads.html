@@ -1,4 +1,5 @@
-{{/* HTML代替と同じカードから、検索条件・カード本文・全文索引を分離する。
+{{/* EN: Split shared HTML cards into filter metadata, card bodies, and search index. Decode escaped attributes only when serializing JSON; do not reinterpret user text as HTML.
+  JA: HTML代替と同じカードから、検索条件・カード本文・全文索引を分離する。
   属性はHugoでエスケープ済み。JSONへ戻す時だけHTMLエンティティを復号する。
   説明などの利用者由来の文字列はHTML本文として再解釈しない。 */}}
 {{ $markup := partialCached "site/catalog-cards.html" . .Site.Language.Lang }}
@@ -26,7 +27,8 @@
   {{ $display = append (slice $body) $display }}
   {{ $search = append (slice $query) $search }}
   {{ $date := index $attrs "published-at" | default "" }}
-  {{/* ISO 8601の日付・時刻をUTCで比較する。未知の形式は初回プレビューを生成しない。 */}}
+  {{/* EN: Compare ISO 8601 timestamps in UTC; skip initial preview for unknown formats.
+  JA: ISO 8601の日付・時刻をUTCで比較する。未知の形式は初回プレビューを生成しない。 */}}
   {{ $stamp := 0 }}
   {{ if $date }}
     {{ if findRE "^\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?(Z|[+-]\\d{2}:\\d{2}))?$" $date }}
@@ -46,11 +48,13 @@
 {{ if ne (len $cards) (len (findRE "<li data-catalog-item\\b" $markup)) }}
   {{ errorf "catalog payload: HTML card count mismatch" }}
 {{ end }}
-{{/* 初回パケットは全件と、チャンネル・個別プレイリスト・形式別の単純な条件。
+{{/* EN: Initial packets cover all items and simple channel, playlist, or format filters. JavaScript handles compound queries.
+  JA: 初回パケットは全件と、チャンネル・個別プレイリスト・形式別の単純な条件。
   仮想分類・人物・日付・文字列・ソートの複合条件はJSで正確に計算する。 */}}
 {{ $firsts := newScratch }}
 {{ $firsts.Set "pages" (dict) }}
-{{/* 先行パケットのスキーマ変更時も旧キャッシュとURLを共有しない。 */}}
+{{/* EN: Change initial packet URLs when their schema changes to prevent stale cached responses.
+  JA: 先行パケットのスキーマ変更時も旧キャッシュとURLを共有しない。 */}}
 {{ $firstBase := printf "catalog-payload/first/v2/%s/" (sha256 $markup) }}
 {{ if $earlySafe }}
   {{ range sort $ranked "rank" "desc" }}
@@ -102,7 +106,8 @@
     {{ $published := $resource.RelPermalink }}
   {{ end }}
 {{ end }}
-{{/* 本文は公開日順100件単位。索引の元の順序を維持し、位置表で対応する本文へ到達する。 */}}
+{{/* EN: Chunk card bodies by publication date in groups of 100; preserve index order and locate bodies through a position map.
+  JA: 本文は公開日順100件単位。索引の元の順序を維持し、位置表で対応する本文へ到達する。 */}}
 {{ $chunkSize := 100 }}
 {{ $chunkURLs := slice }}
 {{ $positions := slice }}
@@ -123,7 +128,8 @@
 {{ range sort $positions "i" "asc" }}
   {{ $locations = append (dict "chunk" .chunk "offset" .offset) $locations }}
 {{ end }}
-{{/* ハッシュ付きURLにより異なる世代の索引・本文・全文索引が混ざらない。 */}}
+{{/* EN: Fingerprint URLs so index, body, and search data from different generations cannot mix.
+  JA: ハッシュ付きURLにより異なる世代の索引・本文・全文索引が混ざらない。 */}}
 {{ $indexResource := resources.FromString "catalog-payload/index.json" (jsonify (dict "rows" $index "chunks" $chunkURLs "locations" $locations "chunkSize" $chunkSize)) | fingerprint "sha256" }}
 {{ $searchResource := resources.FromString "catalog-payload/search.json" (jsonify $search) | fingerprint "sha256" }}
 {{ return (dict "index" $indexResource.RelPermalink "search" $searchResource.RelPermalink "firstBase" (cond $earlySafe ($firstBase | relURL) "")) }}

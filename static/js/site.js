@@ -4,6 +4,7 @@ const ylUITexts = (() => {
   try { return JSON.parse(document.getElementById('yl-ui-messages')?.textContent || '{}'); }
   catch { return {}; }
 })();
+const uiLocale = document.documentElement?.lang || "ja";
 const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUITexts[key] ? ylUITexts[key] : fallback;
 
 (async () => {
@@ -23,7 +24,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     const numeric = Number(raw);
     return Number.isSafeInteger(numeric) && numeric >= 0 ? numeric : null;
   };
-  const formatViewCount = new Intl.NumberFormat('ja-JP', { maximumFractionDigits: 0 });
+  const formatViewCount = new Intl.NumberFormat(uiLocale, { maximumFractionDigits: 0 });
   const parseDuration = value => {
     const raw = String(value ?? '').trim();
     if (!/^\d+$/.test(raw)) return null;
@@ -57,7 +58,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   const toRecord = item => ({
     item,
     ids: new Set(categoryIds(item)),
-    query: (item.dataset.search || '').toLocaleLowerCase('ja'),
+    query: (item.dataset.search || '').toLocaleLowerCase(uiLocale),
     title: item.dataset.title || '',
     published: Date.parse(item.dataset.publishedAt || ''),
     publishedDate: jstDate(item.dataset.publishedAt),
@@ -319,7 +320,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     }
   }
   if (!items.length) try {
-    const response = await fetch('/catalog-data/', {credentials:'same-origin'});
+    const response = await fetch(loading?.querySelector('a')?.href || new URL('../catalog-data/', document.baseURI), {credentials:'same-origin'});
     if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
     const html = await response.text();
     const opening = /<ul\b[^>]*\bid\s*=\s*(?:"catalog"|'catalog'|catalog)(?=\s|>)[^>]*>/i.exec(html);
@@ -342,7 +343,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
     if (!searchPromise) searchPromise = readJSON(catalog.dataset.searchUrl).then(rows => {
       if (!Array.isArray(rows) || rows.length !== items.length || !rows.every(value => typeof value === 'string'))
         throw new Error('Catalog search/index mismatch');
-      searchRows = rows.map(value=>value.toLocaleLowerCase('ja'));
+      searchRows = rows.map(value=>value.toLocaleLowerCase(uiLocale));
     }).catch(error => { searchPromise = null; throw error; });
     return searchPromise;
   };
@@ -475,10 +476,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       noMatch.textContent = ylText('catalogPeopleNoMatch','該当する名前がありません。');
       panel.append(list,noMatch);
       personSearch.addEventListener('input', () => {
-        const q = personSearch.value.trim().normalize('NFKC').toLocaleLowerCase('ja');
+        const q = personSearch.value.trim().normalize('NFKC').toLocaleLowerCase(uiLocale);
         let matches = 0;
         for (const p of peopleDefinitions) {
-          const visible = p.name.normalize('NFKC').toLocaleLowerCase('ja').includes(q);
+          const visible = p.name.normalize('NFKC').toLocaleLowerCase(uiLocale).includes(q);
           labels.get(p.id).hidden = !visible;
           if (visible) matches++;
         }
@@ -547,7 +548,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   }
   const categories = [...new Set(records.flatMap(record => [...record.ids]))]
     .map(id => [id, categoryMetadata.get(id) || primaryMeta.get(id) || {label:id, order:Number.MAX_SAFE_INTEGER}])
-    .sort((a,b) => a[1].order - b[1].order || a[1].label.localeCompare(b[1].label,'ja'));
+    .sort((a,b) => a[1].order - b[1].order || a[1].label.localeCompare(b[1].label,uiLocale));
   const categoryLabels = new Map(categories.map(([id, meta]) => [id, meta.label]));
   // 大・小カテゴリ表示ラベルはBackend taxonomyのFrontend複製から受け取る。
   // 定義未読込のテストfixtureでは従来ラベルへフォールバックする。
@@ -777,7 +778,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
   registeredChannelIds = new Set(channels.map(([id]) => id));
   const playlists = categories.filter(([id]) => id.startsWith('youtube-playlist:'));
   const channelByName = new Map();
-  const normalize = label => label.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase('ja');
+  const normalize = label => label.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase(uiLocale);
   for (const [id, meta] of channels) {
     const name = normalize(meta.label);
     channelByName.set(name, [...(channelByName.get(name) || []), id]);
@@ -994,7 +995,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
         if (aVideo !== bVideo) return aVideo ? -1 : 1;
       }
       if (av && a.duration !== b.duration) return sort === 'duration-desc' ? b.duration - a.duration : a.duration - b.duration;
-      return a.title.localeCompare(b.title, 'ja');
+      return a.title.localeCompare(b.title, uiLocale);
     }
     if (sort === 'likes-desc' || sort === 'likes-asc') {
       // 高評価数を取得できた動画だけを順位に含め、未取得を0と扱わない。
@@ -1002,7 +1003,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       const validB = b.kind === 'video' && b.platform === 'youtube' && Number.isSafeInteger(b.likes);
       if (validA !== validB) return validA ? -1 : 1;
       if (validA && a.likes !== b.likes) return sort === 'likes-desc' ? b.likes - a.likes : a.likes - b.likes;
-      return a.title.localeCompare(b.title, 'ja');
+      return a.title.localeCompare(b.title, uiLocale);
     }
     if (sort === 'views-desc' || sort === 'views-asc') {
       // 非動画と未取得の再生数は、どちらの方向でも最後に配置する。
@@ -1010,10 +1011,10 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       const bValid = b.kind === 'video' && b.platform === 'youtube' && Number.isSafeInteger(b.views);
       if (aValid !== bValid) return aValid ? -1 : 1;
       if (aValid && a.views !== b.views) return sort === 'views-desc' ? b.views - a.views : a.views - b.views;
-      return a.title.localeCompare(b.title, 'ja');
+      return a.title.localeCompare(b.title, uiLocale);
     }
     if (sort.startsWith('title-')) {
-      const result = a.title.localeCompare(b.title, 'ja');
+      const result = a.title.localeCompare(b.title, uiLocale);
       return sort === 'title-asc' ? result : -result;
     }
     const left = a.published, right = b.published;
@@ -1053,7 +1054,7 @@ const ylText = (key, fallback) => typeof ylUITexts[key] === 'string' && ylUIText
       const labels = validTypes.filter(type => selectedTypes.has(type)).map(type => typeLabels[type]);
       typeFilterStatus.textContent = labels.length ? ylText('catalogSelectionPrefix','選択中：') + labels.join('・') : ylText('catalogAllShown','すべて表示');
     }
-    const q = (search?.value || '').trim().toLocaleLowerCase('ja');
+    const q = (search?.value || '').trim().toLocaleLowerCase(uiLocale);
     if (q && remote && !searchRows) {
       // 全文索引が届くまでは結果件数を確定しない。入力変更時は最新条件で再評価。
       cancelPrefetch();

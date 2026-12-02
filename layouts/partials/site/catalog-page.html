@@ -1,0 +1,117 @@
+{{ $page := .page }}
+{{ $fallback := .fallback }}
+{{ if partial "site/catalog-available.html" $page }}
+      <section class="mx-auto max-w-7xl px-4 py-6 sm:px-7">
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="mb-1 text-xs text-muted-ink">{{ i18n "catalogCurrentCategory" }}</p>
+            <h1 id="selected-category" class="text-xl font-semibold sm:text-2xl"><span id="selected-category-title">{{ i18n "allContents" }}</span><a id="playlist-title-link" href="#" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4" hidden>{{ i18n "catalogPlaylistOpen" }}</a></h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-3"><p id="count" class="text-sm text-muted-ink" aria-live="polite"></p><label class="text-sm text-muted-ink">{{ i18n "catalogSort" }} <select id="sort-order" class="rounded-lg border border-line bg-panel px-2 py-1.5 text-ink" aria-label="{{ i18n "catalogSortAria" }}"><option value="newest">{{ i18n "catalogNew" }}</option><option value="oldest">{{ i18n "catalogOld" }}</option><option value="title-asc">{{ i18n "catalogTitleAsc" }}</option><option value="title-desc">{{ i18n "catalogTitleDesc" }}</option><option value="views-desc">{{ i18n "catalogViewsDesc" }}</option><option value="views-asc">{{ i18n "catalogViewsAsc" }}</option><option value="likes-desc">{{ i18n "catalogLikesDesc" }}</option><option value="likes-asc">{{ i18n "catalogLikesAsc" }}</option><option value="duration-desc">{{ i18n "catalogDurationDesc" }}</option><option value="duration-asc">{{ i18n "catalogDurationAsc" }}</option></select></label><label class="text-sm text-muted-ink">{{ i18n "catalogPageSize" }} <select id="page-size" class="rounded-lg border border-line bg-panel px-2 py-1.5 text-ink" aria-label="{{ i18n "catalogPageSizeAria" }}"><option value="20">{{ i18n "catalogPageSizeOption" 20 }}</option><option value="50">{{ i18n "catalogPageSizeOption" 50 }}</option><option value="100">{{ i18n "catalogPageSizeOption" 100 }}</option></select></label><div role="group" aria-label="{{ i18n "catalogViewAria" }}" class="inline-flex gap-1"><button type="button" data-catalog-view="grid" class="catalog-view-button rounded-lg border border-line px-3 py-1.5 text-sm" aria-pressed="true">{{ i18n "catalogGrid" }}</button><button type="button" data-catalog-view="list" class="catalog-view-button rounded-lg border border-line px-3 py-1.5 text-sm" aria-pressed="false">{{ i18n "catalogList" }}</button></div></div>
+        </div>
+        {{/* EN: Native HTML details/summary supports toggling without clearing filter selections.
+  JA: details/summary は標準HTMLで開閉できる。フィルタの選択値は折りたたんでも保持する。 */}}
+        <details id="content-type-filter" class="content-type-disclosure mb-4 rounded-lg border border-line bg-panel text-sm">
+          <summary class="flex cursor-pointer select-none items-center justify-between gap-3 px-4 py-3 font-semibold text-ink focus-visible:outline" aria-label="{{ i18n "catalogTypeDisclosure" }}">
+            <span class="flex min-w-0 flex-wrap items-center gap-2">
+              <span>{{ i18n "catalogTypeFilter" }}</span>
+              <span id="content-type-filter-status" class="text-xs font-normal text-muted-ink">{{ i18n "catalogAllShown" }}</span>
+            </span>
+            <svg class="content-type-chevron h-5 w-5 shrink-0 text-muted-ink" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <fieldset class="flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line px-4 py-4" aria-label="{{ i18n "catalogKindsAria" }}">
+            <legend class="sr-only">{{ i18n "catalogKindsAria" }}</legend>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="video" class="accent-accent">{{ i18n "typeVideo" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="playlist" class="accent-accent">{{ i18n "typePlaylist" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="short" class="accent-accent">{{ i18n "typeShort" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="live" class="accent-accent">{{ i18n "typeLive" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="site" class="accent-accent">{{ i18n "typeSite" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="social" class="accent-accent">{{ i18n "typeSocial" }}</label>
+            <label class="inline-flex cursor-pointer items-center gap-1.5"><input type="checkbox" name="content-type" value="other" class="accent-accent">{{ i18n "typeOther" }}</label>
+            <button type="button" id="reset-content-type-filter" class="rounded-md border border-line px-2 py-1 text-xs hover:bg-panel-muted">{{ i18n "catalogClear" }}</button>
+            <p class="w-full text-xs text-muted-ink">{{ i18n "catalogKindsHint" }}</p>
+          </fieldset>
+        </details>
+        <nav id="pagination-top" class="mb-4 min-h-[40px] flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPageTop" }}"></nav>
+        {{ $catalog := $page.Site.Data.public.catalog }}
+        {{ if and $catalog (eq (int ($catalog.schema_version | default 0)) 2) }}
+          {{ $programs := dict }}
+          {{ $categoryOrder := dict }}
+          {{ range $index, $program := $catalog.programs }}
+            {{ $programs = merge $programs (dict $program.id $program.name) }}
+            {{ $order := $program.order | default (add (mul $index 10) 10) }}
+            {{ $categoryOrder = merge $categoryOrder (dict $program.id $order) }}
+          {{ end }}
+          {{ range $index, $collection := $catalog.collections }}
+            {{ $label := $collection.title }}
+            {{ if and (eq $collection.kind "playlist") $collection.channel_name }}
+              {{ $label = printf "%s[%s]" $collection.title $collection.channel_name }}
+            {{ end }}
+            {{ $programs = merge $programs (dict $collection.id $label) }}
+            {{ $order := $collection.order | default (add (mul (add $index (len ($catalog.programs | default (slice)))) 10) 10) }}
+            {{ $categoryOrder = merge $categoryOrder (dict $collection.id $order) }}
+          {{ end }}
+          <div id="category-definitions" hidden>
+            {{ range $catalog.programs }}
+              <span data-category-definition="{{ .id }}" data-label="{{ .name }}" data-order="{{ index $categoryOrder .id }}" data-category-type="program" data-official-channel="{{ if isset . "order" }}true{{ else }}false{{ end }}" data-channel-group="{{ .channel_group | default "other" }}" data-officiality="{{ if .officiality_verified }}{{ if in (slice "official" "authorized" "unofficial") (.officiality | default .official_status | default "") }}{{ .officiality | default .official_status }}{{ else }}unknown{{ end }}{{ else }}unknown{{ end }}"></span>
+            {{ end }}
+            {{ range $catalog.collections }}
+              <span data-category-definition="{{ .id }}" data-label="{{ index $programs .id }}" data-order="{{ index $categoryOrder .id }}" data-category-type="collection" data-collection-kind="{{ .kind }}" data-channel-name="{{ .channel_name | default "" }}" data-channel-id="{{ .channel_id | default "" }}"></span>
+            {{ end }}
+          </div>
+          {{ $tax := $page.Site.Data.taxonomy | default dict }}
+          {{/* EN: Expose parent and child taxonomy definitions as escaped data attributes, using one taxonomy master for labels.
+  JA: 設問の大・小カテゴリ定義をビルドしたHTMLに安全なdata属性として渡し、UIの表示文言を単一の分類マスターへ集約する。 */}}
+          <div id="taxonomy-definitions" hidden>
+            {{ with $tax }}
+              {{ range .categories }}
+                {{ $groupId := .id }}
+                <span data-taxonomy-group="{{ .id }}" data-label="{{ .label }}"></span>
+                {{ range .children }}
+                  <span data-taxonomy-id="{{ .id }}" data-parent-id="{{ $groupId }}" data-label="{{ .label }}"></span>
+                {{ end }}
+              {{ end }}
+            {{ end }}
+          </div>
+          {{/* EN: Show person options only when the public catalog provides verified person metadata.
+  JA: 公開カタログが信頼できる出演者マスターを持つ場合だけ選択肢を表示。 */}}
+          <div id="people-definitions" hidden>
+            {{ $directoryIDs := dict }}
+            {{ range ($catalog.people_directory | default (slice)) }}
+              {{ $directoryIDs = merge $directoryIDs (dict .id true) }}
+              <span data-person-id="{{ .id }}" data-label="{{ .name }}" data-person-affiliation="{{ .affiliation }}" data-person-marker="{{ .marker | default "" }}" data-person-directory="true"></span>
+            {{ end }}
+            {{ range ($catalog.people | default (slice)) }}
+              {{ if not (isset $directoryIDs .id) }}
+                <span data-person-id="{{ .id }}" data-label="{{ .name }}"></span>
+              {{ end }}
+            {{ end }}
+          </div>
+          {{ if $fallback }}
+          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog">
+            {{ partialCached "site/catalog-cards.html" $page $page.Site.Language.Lang }}
+          </ul>
+          <nav id="pagination" class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPage" }}"></nav>
+          <p id="no-results" class="rounded-xl border border-dashed border-line p-6 text-muted-ink" hidden>{{ i18n "catalogNoResults" }}</p>
+          {{ else }}
+          {{ $payload := partial "site/catalog-payloads.html" $page }}
+          <div class="catalog-results-region">
+          <ul class="grid list-none grid-cols-1 gap-3 p-0 sm:grid-cols-2 xl:grid-cols-3" id="catalog" aria-busy="true" data-index-url="{{ $payload.index }}" data-search-url="{{ $payload.search }}" data-first-base="{{ $payload.firstBase }}">
+          </ul>
+          <div id="catalog-skeleton" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
+            {{ range seq 3 }}<div class="catalog-skeleton-card"><div></div><span></span><span></span></div>{{ end }}
+          </div>
+          <p id="catalog-loading" role="status" aria-live="polite" class="mt-4 rounded-xl border border-line bg-panel p-4 text-sm text-muted-ink">{{ i18n "catalogLoading" }} <a class="text-accent underline" href="{{ "catalog-data/" | relURL }}">{{ i18n "catalogOpenHTML" }}</a></p>
+
+          <nav id="pagination" class="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="{{ i18n "catalogPage" }}"></nav>
+          <p id="no-results" class="rounded-xl border border-dashed border-line p-6 text-muted-ink" hidden>{{ i18n "catalogNoResults" }}</p>
+          </div>
+          {{ end }}
+        {{ end }}
+      </section>
+{{ else }}
+  <section class="mx-auto max-w-7xl px-4 py-6 sm:px-7">
+    <h1 class="mb-3 text-2xl font-bold">{{ $page.Title }}</h1>
+    <p class="rounded-xl border border-dashed border-line bg-panel p-6 text-muted-ink">{{ i18n "catalogNoData" }}</p>
+  </section>
+{{ end }}

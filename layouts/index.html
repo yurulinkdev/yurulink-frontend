@@ -1,3 +1,7 @@
 {{ define "main" }}
-  {{ partial "site/welcome.html" . }}
+  {{ if .Site.GetPage "/welcome" }}
+    {{ partial "site/welcome.html" . }}
+  {{ else }}
+    <section class="mx-auto max-w-4xl px-4 py-10 sm:px-7"><h1 class="text-2xl font-bold">{{ .Site.Title }}</h1><div class="article-prose mt-5">{{ .Content }}</div></section>
+  {{ end }}
 {{ end }}

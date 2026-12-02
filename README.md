@@ -100,3 +100,8 @@ Cloudflare PagesのPreview（`main`以外のブランチ）は通常のライト
 ## ブランド素材（2026-11-24）
 
 B案（#F4EFE7）採用。画像管理は [assets/brand-library](assets/brand-library/README.md)。公開用の既存staticパスを維持し、同じGit blobを利用します。制作履歴はDriveで管理します。
+
+### テンプレートの再利用と記事連携
+
+- [Hugoテンプレートの再利用条件・i18n検証](docs/template-portability.md)
+- [Notion記事連携の設計案（未実装）](docs/notion-article-sync-proposal.md)

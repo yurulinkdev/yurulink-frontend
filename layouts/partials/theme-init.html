@@ -1,4 +1,5 @@
-{{- /* Synchronous, tiny theme initialization before CSS paints; source lives in assets/js. */ -}}
+{{- /* EN: Synchronous, tiny theme initialization before CSS paints; source lives in assets/js.
+  JA: CSS描画前に小さなテーマ初期化処理を同期実行。ソースはassets/js。 */ -}}
 {{- with resources.Get "js/theme-init.js" -}}
   {{- $init := . | minify -}}
   <script>{{ $init.Content | safeJS }}</script>
