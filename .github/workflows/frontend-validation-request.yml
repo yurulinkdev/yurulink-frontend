@@ -96,7 +96,12 @@ jobs:
         shell: bash
         run: |
           npm install --no-audit --no-fund
-          bash scripts/site-smoke-test.sh
+          # 過去の対象SHAも従来名で検証できるよう、既知の2パスだけ選択。
+          if [ -f scripts/site-smoke-test.sh ]; then
+            bash scripts/site-smoke-test.sh
+          else
+            bash scripts/smoke-test.sh
+          fi
       - name: Wait for exact staging Preview deployment
         id: preview
         if: ${{ needs.validate.outputs.action == 'preview_staging_readonly' || needs.validate.outputs.action == 'browser_staging_readonly' || needs.validate.outputs.action == 'full_staging_readonly' }}
@@ -109,7 +114,7 @@ jobs:
           set -euo pipefail
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID"; exit 1; }
-          result=$(python3 scripts/cloudflare-pages-wait.py \
+          result=$(python3 scripts/wait-cloudflare-pages.py \
             --project yurulink-frontend --branch staging --environment preview \
             --sha "$TARGET_SHA" --timeout 600 --interval 15)
           printf '%s\n' "$result"
