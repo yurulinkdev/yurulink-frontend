@@ -5,7 +5,7 @@
 ## 前提と実装状態
 - Hugo静的サイトをCloudflare Pagesへ配信。Frontend stagingブランチでカテゴリナビ、スマホドロワー、記事/更新履歴、ブランド資産を開発中。
 - `hugo.toml`に `params.social.x=https://x.com/YuruLinkDev`、`params.analytics.ga4_measurement_id=G-8Y659Y3Y8Y` が設定済み。`ga4_hostnames=["www.yurulink.com"]` によりStagingは本番GA4を計測しない。GA4は明示同意後の読み込み設計。本番計測は未検証。
-- `params.analytics.cloudflare_web_analytics_token` と `params.analytics.new_relic_browser_snippet` は空欄なら無効。RUMの本番動作・同意・CSP・二重ビーコンは未検証。詳細は `docs/observability-evaluation.md`。
+- `params.analytics.cloudflare_web_analytics_token` と `params.analytics.new_relic_browser_snippet` は空欄なら無効。RUMの本番動作・同意・CSP・二重ビーコンは未検証。詳細は `docs/design-observability.md`。
 
 ## Google Form専用CTA（提案）
 - 一般のSNSリンクとは分離し、PCサイドバーとモバイルドロワーの認識しやすい場所へ「リンクを投稿する」の独立リンクを設置。フォームの**回答者用**URLを使用し、Google Formの編集用URLを掲載しない。

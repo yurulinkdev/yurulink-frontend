@@ -39,10 +39,10 @@ Webフォントへの必須依存を置かず、日本語システムフォン�
 - カード／リストを切り替え、利用者の選択をブラウザに保持します。コンテンツが複数所属しても同一Itemを重複公開しません。
 - ブランドロゴまたは「すべてのコンテンツ」は選択カテゴリを解除します。他の表示設定や展開状態は保持します。
 - スキップリンク、意味のある見出し、操作ボタンの`aria-label`、キーボードフォーカス、Escapeによるドロワー閉鎖、`prefers-reduced-motion`を尊重します。
-- ドロワーのスワイプ閾値、カテゴリ保存、更新履歴URL、カードの表示寸法は[UI回帰仕様](frontend-ui-regression-contract-20261122.md)で一意に定義します。
+- ドロワーのスワイプ閾値、カテゴリ保存、更新履歴URL、カードの表示寸法は[UI回帰仕様](contract-ui-regression.md)で一意に定義します。
 
 ## 性能と検証
 
 静的ビルドと必要最小限のJavaScriptを基本に、表示対象ページの画像・メタ情報を優先して処理します。`loading=lazy`、画像寸法と`sizes`、画面外描画抑制、初期表示のLCP・INP・CLSを検証対象とします。操作時のDOM更新件数と初期HTMLの転送量を別々に計測します。
 
-参照：[Frontend分類・性能契約](frontend-refactoring-performance-category-20261122.md)／[WCAG 2.2](https://www.w3.org/TR/WCAG22/)／[Core Web Vitals](https://web.dev/vitals/)。
+参照：[Frontend分類・性能契約](design-catalog-category-performance.md)／[WCAG 2.2](https://www.w3.org/TR/WCAG22/)／[Core Web Vitals](https://web.dev/vitals/)。

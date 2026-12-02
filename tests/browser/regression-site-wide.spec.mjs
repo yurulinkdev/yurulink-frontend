@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 

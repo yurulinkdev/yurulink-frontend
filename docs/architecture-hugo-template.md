@@ -40,7 +40,7 @@ flowchart LR
 
 実際の検索処理はブラウザでJSONを直接パースする方式ではない。**HugoがJSONを読み込みカードHTMLを生成**し、`site.js`が`/catalog-data/`のHTMLから`data-catalog-item`を読み取る。全件要素は`template`内に保持し、通常DOMへ追加するカードは1ページ分（20／50／100件）に限定する。
 
-検索はタイトル・説明等の部分一致で、複数語を自動でAND分割しない。カテゴリ・種類・日付・出演者の条件は検索ロジックで組み合わせる。URLの`q`、`category`、`types`、`sort`、`page`等を保持する。公開データのスキーマ契約は[公開カタログ仕様](public-catalog-contract-v2.md)を参照する。
+検索はタイトル・説明等の部分一致で、複数語を自動でAND分割しない。カテゴリ・種類・日付・出演者の条件は検索ロジックで組み合わせる。URLの`q`、`category`、`types`、`sort`、`page`等を保持する。公開データのスキーマ契約は[公開カタログ仕様](contract-public-catalog-v2.md)を参照する。
 
 ## 公開JSONがない場合
 
@@ -76,11 +76,11 @@ Backendが検証済み`catalog.json`をFrontend `staging`と`main`の`data/publi
 
 - 通常ビルド：`npm run build`。`scripts/smoke-test.sh`はJSONあり・なしのHugo生成と主要URLを検査する。
 - コード変更時は`node --check static/js/site.js`とHugo Smokeを実施する。変更した翻訳キーは出力HTML・ブラウザ画面で照合する。
-- `tests/browser/deferred-catalog-20261123.spec.mjs`などで、Welcomeと検索ページの分離、カタログの遅延取得、カテゴリ操作、初回表示を検証する。
+- `tests/browser/catalog-deferred-loading.spec.mjs`などで、Welcomeと検索ページの分離、カタログの遅延取得、カテゴリ操作、初回表示を検証する。
 - 正式な多言語公開前に、翻訳キーの欠損、言語切替、検索キーワードの正規化・並び順、日付・数値表示、スクリーンリーダー用文言、OGPロケールを検証する。
 - 同じコミットSHAについてSmoke・Pages Preview・Playwrightの結果を確認する。GitHub ActionsのJob成功はProductionサイトでの表示検証とは別に記録する。
 
-関連：[Frontend環境とデプロイ](environments.md)／[初期表示・ページ境界](frontend-initial-render-performance-20261123.md)／[UI回帰仕様](frontend-ui-regression-contract-20261122.md)。
+関連：[Frontend環境とデプロイ](operations-environments.md)／[初期表示・ページ境界](design-catalog-initial-render-performance.md)／[UI回帰仕様](contract-ui-regression.md)。
 
 ## 更新履歴の生成
 

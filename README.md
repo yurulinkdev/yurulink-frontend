@@ -56,7 +56,7 @@ npm run build
 
 「ようこそ」の文章は`content/welcome/_index.md`、共通の操作文言は`i18n/ja.toml`で管理します。サイトタイトルとアイコンの参照先は`config/_default/hugo.toml`の`title`と`params.brand_logo`／`params.favicon_*`／`params.apple_touch_icon`に設定します。
 
-カタログJSONが不在または空の場合、検索画面・カテゴリーツリー・検索JavaScriptを出力しません。案内・ヘルプ・記事などは、通常のHugoページとして生成します。構成とi18n追加手順は[Hugoテンプレート設計](docs/hugo-template-architecture.md)を参照してください。
+カタログJSONが不在または空の場合、検索画面・カテゴリーツリー・検索JavaScriptを出力しません。案内・ヘルプ・記事などは、通常のHugoページとして生成します。構成とi18n追加手順は[Hugoテンプレート設計](docs/architecture-hugo-template.md)を参照してください。
 
 ## デプロイと公開判断
 
@@ -67,21 +67,73 @@ npm run build
 
 Cloudflare Pagesは**単一の`yurulink-frontend`プロジェクト**を使用します。2026-11-23に`www.yurulink.com`（Production）と`staging.yurulink.com`（Preview）を同一PagesプロジェクトのCustom Domainとして登録し、Cloudflare DNSにプロキシ有効のCNAMEを設定しました。`*.pages.dev`の既存ホストは引き続き補助的に利用できます。両ブランチで同一の設定ファイルを保持し、環境別にURL・canonical／OGP・noindex・投稿受付・計測を選択します。コードのマージが自動デプロイを起動する可能性を前提に扱い、Production反映・DNS変更は事前承認を要します。 **例外：Backendの定期ジョブによる`data/public/catalog.json`と掲載差分由来の`content/change-log/YYYY-MM.md`の更新は既存データ配信として自動反映します。**
 
-## 詳細仕様
+## 詳細仕様と文書の命名規則
 
-- [公開カタログのデータ契約](docs/public-catalog-contract-v2.md)
-- [カテゴリ・性能要件](docs/frontend-refactoring-performance-category-20261122.md)
-- [UI・操作の回帰契約](docs/frontend-ui-regression-contract-20261122.md)
-- [デザインシステム](docs/design-system-phase2.md)
-- [環境・デプロイ](docs/environments.md)
-- [ブランチ統合・昇格手順](docs/staging-main-promotion-runbook.md)
-- [2026-11-25の差分監査](docs/branch-convergence-20261125.md)
-- [Staging ChatOpsの検証手順](docs/staging-chatops.md)
-- [Google Forms埋め込み](docs/submission-embed-staging.md)
-- [計測サービスの設定](docs/observability-evaluation.md)
-- [Backendリポジトリ](https://github.com/yurulinkdev/yurulink-backend)
+`docs/` は内容の分類を先頭に置く。継続して使う仕様・設計・手順には日付を付けず、履歴資料は `history-YYYYMMDD-目的.md` とする。ファイル名は小文字の英数字とハイフンで統一する。文書を改名する場合はREADME、文書間の相対リンク、コード・CIの参照を同時に更新する。コミットSHA固定の過去版リンクは変更しない。
 
-- [公開コンテンツの検索・絞り込みガイド](content/help/search-guide.md)
+### アーキテクチャ（architecture）
+
+- [Hugoテンプレート構成](docs/architecture-hugo-template.md)
+- [Hugoテンプレートの再利用条件・i18n検証](docs/architecture-hugo-template-portability.md)
+
+### 確定仕様・データ契約（contract）
+
+- [公開カタログのデータ契約](docs/contract-public-catalog-v2.md)
+- [SNS・note投稿の分類](docs/contract-social-post-scope.md)
+- [UI・操作の回帰契約](docs/contract-ui-regression.md)
+
+### 設計（design）
+
+- [ブランドv2・ベクター資産](docs/design-brand-v2-vector-assets.md)
+- [カテゴリ・性能要件](docs/design-catalog-category-performance.md)
+- [初期表示性能とページ境界](docs/design-catalog-initial-render-performance.md)
+- [計測サービスの設計](docs/design-observability.md)
+- [デザインシステム](docs/design-ui-system-phase2.md)
+
+### 運用・実行手順（operations）
+
+- [Discord通知ルーティング](docs/operations-discord-event-routing.md)
+- [環境・デプロイ](docs/operations-environments.md)
+- [Staging ChatOpsの検証手順](docs/operations-staging-chatops.md)
+- [ブランチ統合・昇格手順](docs/operations-staging-main-promotion.md)
+- [Google Forms埋め込み](docs/operations-submission-embed.md)
+
+### 未採用・検討中の提案（proposal）
+
+- [Notion記事連携の設計案（未実装）](docs/proposal-notion-article-sync.md)
+
+### 参照資料（reference）
+
+- [SNSアイコンの出典・ライセンス](docs/reference-social-icon-license.md)
+
+### 履歴（history）
+
+- [2026-11-17 Cloudflare Pages移行計画](docs/history-20261117-cloudflare-pages-migration.md)
+- [2026-11-17 コンテンツ収集・設定計画](docs/history-20261117-content-intake-config-plan.md)
+- [2026-11-20 フィードバック No.1](docs/history-20261120-feedback-no1.md)
+- [2026-11-20 フィードバック No.2](docs/history-20261120-feedback-no2.md)
+- [2026-11-20 フィードバック No.3・ドメイン](docs/history-20261120-feedback-no3-domain.md)
+- [2026-11-21 投稿・サポート導線・計測の計画](docs/history-20261121-entrypoints-monitoring-plan.md)
+- [2026-11-21 本公開前改修](docs/history-20261121-prelaunch-enhancements.md)
+- [2026-11-22 main同期準備](docs/history-20261122-main-sync-preparation.md)
+- [2026-11-23 staging・main差分監査](docs/history-20261123-staging-main-diff-audit.md)
+- [2026-11-25 ブランチ統合監査](docs/history-20261125-branch-convergence.md)
+
+関連：[Backendリポジトリ](https://github.com/yurulinkdev/yurulink-backend)／[公開コンテンツの検索・絞り込みガイド](content/help/search-guide.md)
+
+## ブラウザテストの命名規則
+
+`tests/browser/` のテストは `分類-目的.spec.mjs` とする。継続して実行する機能別・横断回帰テストには日付を付けず、日別フィードバックに対応する横断回帰テストは `regression-feedback-YYYYMMDD.spec.mjs` とする。共通ヘルパーは `helper-目的.mjs` とし、`.spec.mjs` を付けない。
+
+| 分類 | 対象 |
+| --- | --- |
+| `catalog-` | カテゴリ・検索・データ取得・性能・ソート |
+| `environment-` | 環境別の設定・公開メタデータ |
+| `regression-` | サイト全体・画面操作・フィードバック回帰 |
+| `submission-` | 投稿導線とフォーム |
+| `helper-` | テスト間で共有する補助関数 |
+
+Playwrightの `testDir` は `tests/browser`。GitHub Actionsは `npx playwright test --config=playwright.config.mjs` で全specを自動検出する。新規テストも同じ命名・拡張子に従う。
 
 ## 運営方針とブランド画像
 
@@ -95,13 +147,8 @@ YuruLinkはゆる界隈の関連コンテンツを集約する**非公式の統�
 
 ### Staging専用のOGP
 
-Cloudflare PagesのPreview（`main`以外のブランチ）は通常のライトOGPに `STAGING` ラベルを載せた `static/ogp/yurulink-staging.png` を使用します。`main`は `static/ogp/yurulink-light.png` を使用。`config/staging/hugo.toml` と `config/main/hugo.toml` がOGPを定義し、既存Pagesコマンド向けには生成設定 `config/production/hugo.toml` を利用します。詳細は[環境・デプロイ](docs/environments.md)を参照。
+Cloudflare PagesのPreview（`main`以外のブランチ）は通常のライトOGPに `STAGING` ラベルを載せた `static/ogp/yurulink-staging.png` を使用します。`main`は `static/ogp/yurulink-light.png` を使用。`config/staging/hugo.toml` と `config/main/hugo.toml` がOGPを定義し、既存Pagesコマンド向けには生成設定 `config/production/hugo.toml` を利用します。詳細は[環境・デプロイ](docs/operations-environments.md)を参照。
 
 ## ブランド素材（2026-11-24）
 
 B案（#F4EFE7）採用。画像管理は [assets/brand-library](assets/brand-library/README.md)。公開用の既存staticパスを維持し、同じGit blobを利用します。制作履歴はDriveで管理します。
-
-### テンプレートの再利用と記事連携
-
-- [Hugoテンプレートの再利用条件・i18n検証](docs/template-portability.md)
-- [Notion記事連携の設計案（未実装）](docs/notion-article-sync-proposal.md)

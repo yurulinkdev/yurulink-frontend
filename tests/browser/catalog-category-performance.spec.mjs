@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 
 test('共通カテゴリは「すべて」＋トップレベル2分類で、名称に推測の公式性表示を付けない', async ({ page }) => {
   for (const url of ['/', '/submit/']) {

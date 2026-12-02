@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 
 test('No4: Google Formは指定の公開回答URLを案内し、編集URLを露出しない', async ({ page }) => {
   await gotoAndWaitForCatalog(page,'/catalog/');
