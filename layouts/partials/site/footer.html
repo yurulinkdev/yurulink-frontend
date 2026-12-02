@@ -1,9 +1,9 @@
 <footer class="mx-auto mt-10 max-w-7xl border-t border-line px-4 py-6 text-sm text-muted-ink sm:px-7">
   <nav aria-label="{{ i18n "siteFooterNav" }}" class="flex flex-wrap items-center gap-4">
-    <a href="{{ "about/" | relURL }}" class="hover:underline">{{ i18n "siteAbout" }}</a>
-    <a href="{{ "about/#articles" | relURL }}" class="hover:underline">{{ .Site.Params.navigation.posts_label | default (i18n "sitePosts") }}</a>
-    <a href="{{ "change-log/" | relURL }}" class="hover:underline">{{ i18n "siteChangeLog" }}</a>
-    <a href="{{ "help/" | relURL }}" class="hover:underline">{{ i18n "siteHelp" }}</a>
+    {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}" class="hover:underline">{{ i18n "siteAbout" }}</a>{{ end }}
+    {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}#articles" class="hover:underline">{{ ($.Site.Params.navigation | default dict).posts_label | default (i18n "sitePosts") }}</a>{{ end }}
+    {{ with .Site.GetPage "/change-log" }}<a href="{{ .RelPermalink }}" class="hover:underline">{{ i18n "siteChangeLog" }}</a>{{ end }}
+    {{ with .Site.GetPage "/help" }}<a href="{{ .RelPermalink }}" class="hover:underline">{{ i18n "siteHelp" }}</a>{{ end }}
   </nav>
   <nav class="mt-3 flex flex-wrap gap-2" aria-label="{{ i18n "siteSNSLinks" .Site.Title }}">{{ partial "site/social-links.html" . }}</nav>
   <p class="mt-3">{{ .Site.Title }} — {{ i18n "siteDescriptor" }}</p>

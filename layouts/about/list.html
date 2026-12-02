@@ -3,7 +3,7 @@
   <h1 class="mb-5 text-2xl font-bold">{{ .Title }}</h1>
   <div class="article-prose">{{ .Content }}</div>
   <section id="articles" class="mt-10 scroll-mt-24 border-t border-line pt-7" aria-labelledby="articles-heading">
-    <h2 id="articles-heading" class="mb-4 text-xl font-bold">{{ .Site.Params.navigation.posts_label | default (i18n "sitePosts") }}</h2>
+    <h2 id="articles-heading" class="mb-4 text-xl font-bold">{{ (.Site.Params.navigation | default dict).posts_label | default (i18n "sitePosts") }}</h2>
     {{ $pages := .RegularPages.ByDate.Reverse }}
     {{ if $pages }}
       <ul class="space-y-3">

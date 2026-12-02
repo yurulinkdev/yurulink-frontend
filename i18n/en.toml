@@ -1,0 +1,617 @@
+[welcomeSuffix]
+other = " — Welcome"
+
+[allContents]
+other = "All content"
+
+[siteDescriptor]
+other = "Unofficial link directory"
+
+[previewImageSuffix]
+other = " (STAGING / Preview)"
+
+[socialOpen]
+other = "Open {{ .site }} on {{ .network }}"
+
+[siteHome]
+other = "{{ . }} home page"
+
+[home]
+other = "Home"
+
+[siteNav]
+other = "Site navigation"
+
+[siteAbout]
+other = "About this site"
+
+[sitePosts]
+other = "Articles and announcements"
+
+[siteChangeLog]
+other = "Change log"
+
+[siteHelp]
+other = "Help"
+
+[siteCategoryTitle]
+other = "Categories and programs"
+
+[siteCatalogCategory]
+other = "Catalog categories"
+
+[siteSNS]
+other = "Social media"
+
+[siteSNSLinks]
+other = "{{ . }} social media"
+
+[siteRecentChanges]
+other = "Recent changes"
+
+[siteChangeLogPending]
+other = "No catalog changes have been recorded yet."
+
+[siteAllChanges]
+other = "All changes"
+
+[siteFooterNav]
+other = "Footer navigation"
+
+[menuOpen]
+other = "Open menu"
+
+[menuClose]
+other = "Close category menu"
+
+[themeGroup]
+other = "Display theme"
+
+[themeToggle]
+other = "Switch theme"
+
+[themeAuto]
+other = "Follow system theme"
+
+[skipToMain]
+other = "Skip to main content"
+
+[searchLabel]
+other = "Search content"
+
+[searchPlaceholder]
+other = "Search titles, descriptions, and programs"
+
+[searchHelpOpen]
+other = "Open search guide"
+
+[searchHelp]
+other = "Search guide"
+
+[advancedSearch]
+other = "Advanced search by date and person"
+
+[dateFilter]
+other = "Filter by date"
+
+[dateField]
+other = "Date field"
+
+[publishedDate]
+other = "Publication date"
+
+[updatedDateKnown]
+other = "Updated date (when available)"
+
+[startDate]
+other = "Start date"
+
+[endDate]
+other = "End date"
+
+[participantTag]
+other = "People"
+
+[participantVerified]
+other = "Only verified appearances are included. Program membership alone does not count."
+
+[advancedReset]
+other = "Reset advanced filters"
+
+[noPosts]
+other = "No articles have been published yet."
+
+[aboutNoPosts]
+other = "Articles and announcements are not available yet."
+
+[notFound]
+other = "Page not found"
+
+[notFoundText]
+other = "This page may have moved or been removed."
+
+[notFoundHome]
+other = "Return to the directory"
+
+[submitBreadcrumb]
+other = "Submit a link"
+
+[submitFrameTitle]
+other = "{{ . }} link submission Google Form"
+
+[submitFrameHelp]
+other = "If the form does not appear, open Google Forms directly. Confirm submission in the form."
+
+[submitFrameUnavailable]
+other = "The embedded form is currently unavailable."
+
+[submitExternal]
+other = "Open Google Forms in a new tab"
+
+[submitCTA]
+other = "Submit a link"
+
+[submitCTAScope]
+other = "Opens the submission page on this site."
+
+[submitCTAHelp]
+other = "Suggest content for the directory."
+
+[submitCTAArea]
+other = "Submit a link to {{ . }}"
+
+[analyticsText]
+other = "Google Analytics helps improve the site. Measurement requires your consent."
+
+[analyticsAllow]
+other = "Allow measurement"
+
+[analyticsDeny]
+other = "Decline"
+
+[analyticsChange]
+other = "Change settings"
+
+[catalogCurrentCategory]
+other = "Current category"
+
+[catalogPlaylistOpen]
+other = "Open playlist"
+
+[catalogSort]
+other = "Sort order"
+
+[catalogSortAria]
+other = "Content sort order"
+
+[catalogNew]
+other = "Publication date: newest"
+
+[catalogOld]
+other = "Publication date: oldest"
+
+[catalogTitleAsc]
+other = "Title: ascending"
+
+[catalogTitleDesc]
+other = "Title: descending"
+
+[catalogViewsDesc]
+other = "Views: most"
+
+[catalogViewsAsc]
+other = "Views: fewest"
+
+[catalogLikesDesc]
+other = "Likes: most"
+
+[catalogLikesAsc]
+other = "Likes: fewest"
+
+[catalogDurationDesc]
+other = "Duration: longest"
+
+[catalogDurationAsc]
+other = "Duration: shortest"
+
+[catalogPageSize]
+other = "Items per page"
+
+[catalogPageSizeAria]
+other = "Number of items per page"
+
+[catalogViewAria]
+other = "Catalog view"
+
+[catalogGrid]
+other = "Cards"
+
+[catalogList]
+other = "List"
+
+[catalogTypeDisclosure]
+other = "Expand or collapse content type filters"
+
+[catalogTypeFilter]
+other = "Filter by type (multiple selections)"
+
+[catalogAllShown]
+other = "All types"
+
+[catalogKindsAria]
+other = "Filter by content type"
+
+[typeVideo]
+other = "Video"
+
+[typePlaylist]
+other = "Playlist"
+
+[typeShort]
+other = "Short"
+
+[typeLive]
+other = "Live"
+
+[typeSite]
+other = "Website or tool"
+
+[typeSocial]
+other = "Social media"
+
+[typeOther]
+other = "Other"
+
+[typeLiveStream]
+other = "Live stream"
+
+[catalogClear]
+other = "Clear"
+
+[catalogKindsHint]
+other = "No selection shows all types. Types are combined with OR. YouTube videos under 5 minutes are classified as shorts."
+
+[catalogPageTop]
+other = "Pagination (top)"
+
+[catalogPage]
+other = "Pagination"
+
+[catalogLoading]
+other = "Loading links. Categories, search and site information are available."
+
+[catalogOpenHTML]
+other = "Open the HTML directory"
+
+[catalogNoResults]
+other = "No matching links."
+
+[catalogNoData]
+other = "The public catalog is not available yet."
+
+[catalogPlaylistAria]
+other = "Open YouTube playlist"
+
+[catalogPlaylistFull]
+other = "YouTube playlist"
+
+[catalogPlaylistOnYouTube]
+other = "Open playlist on YouTube"
+
+[catalogSocialOpen]
+other = "Open social profile"
+
+[durationLabel]
+other = "Duration"
+
+[publishedPrefix]
+other = "Published:"
+
+[viewsPrefix]
+other = "Views:"
+
+[likesPrefix]
+other = "Likes:"
+
+[valueNotFetched]
+other = "Unavailable"
+
+[statusOfficial]
+other = "Official"
+
+[statusAuthorized]
+other = "Authorized"
+
+[statusUnofficial]
+other = "Unofficial"
+
+[catalogLoadingFailed]
+other = "Unable to load links. Check your connection and reload, or"
+
+[catalogInitFailed]
+other = "Unable to initialize links. Reload or open the HTML directory."
+
+[catalogParticipantPending]
+other = "Verified person data is not available yet."
+
+[catalogSelectionPrefix]
+other = "Selected: "
+
+[catalogCount]
+other = "{matching} of {total} items"
+
+[catalogPrevious]
+other = "Previous"
+
+[catalogNext]
+other = "Next"
+
+[catalogTimeNotFetched]
+other = " (time unavailable)"
+
+[catalogSingleVideo]
+other = "Videos without channel or playlist membership"
+
+[onboardingMobile]
+other = "Use the menu button to select programs and categories."
+
+[onboardingDesktop]
+other = "Use the sidebar to select programs and categories."
+
+[onboardingClose]
+other = "Close guide"
+
+[channelGroup_official]
+other = "Official channels"
+
+[channelGroup_related]
+other = "Collaborations and related channels"
+
+[channelGroup_other]
+other = "Other"
+
+[navYoutube]
+other = "YouTube videos"
+
+[navOther]
+other = "Other websites and social media"
+
+[navSection_web]
+other = "Websites"
+
+[navSection_social]
+other = "Social media"
+
+[navBrowse_web_official]
+other = "Official and authorized"
+
+[navBrowse_web_community]
+other = "Unofficial"
+
+[navBrowse_social_official]
+other = "Official and related people"
+
+[navBrowse_social_other]
+other = "Other"
+
+[navGroupAll]
+other = "All in this category"
+
+[navChannelAll]
+other = "All from this channel"
+
+[navPlaylistList]
+other = "Playlist directory"
+
+[navOtherPlaylists]
+other = "Other playlists"
+
+[catalogKindsTypeLegend]
+other = "Content types to display"
+
+[navYoutubeChannels]
+other = "YouTube channels"
+
+[navVideoPosition]
+other = "Video relationship"
+
+[navOfficialRelated]
+other = "Official and related"
+
+[navCommunity]
+other = "Community and unofficial"
+
+[navUnknown]
+other = "Official status unverified"
+
+[navSiteSocial]
+other = "Websites and social media"
+
+[navSocialNote]
+other = "Social content and note"
+
+[navOtherCategories]
+other = "Other categories"
+
+[suffixVideo]
+other = " — Videos"
+
+[suffixPlaylist]
+other = " — Playlists"
+
+[suffixShort]
+other = " — Shorts"
+
+[suffixLive]
+other = " — Live streams"
+
+[analyticsStatusPrefix]
+other = "Google Analytics settings: "
+
+[analyticsStatusAllowed]
+other = "Allowed"
+
+[analyticsStatusDenied]
+other = "Declined"
+
+[analyticsDefaultNotice]
+other = "Google Analytics is used to improve this site only with your consent."
+
+[virtual_browse_video]
+other = "YouTube videos (all)"
+
+[virtual_browse_youtube_group_official]
+other = "Official channels"
+
+[virtual_browse_youtube_group_related]
+other = "Collaborations and related channels"
+
+[virtual_browse_youtube_group_other]
+other = "Other"
+
+[virtual_browse_playlists]
+other = "Playlists (all)"
+
+[virtual_browse_channel_status_official]
+other = "Official channels"
+
+[virtual_browse_channel_status_authorized]
+other = "Authorized channels"
+
+[virtual_browse_channel_status_unofficial]
+other = "Unofficial channels"
+
+[virtual_browse_channel_status_unknown]
+other = "Channels with unverified official status"
+
+[virtual_browse_short]
+other = "Shorts (all)"
+
+[virtual_browse_live]
+other = "Live streams (all)"
+
+[virtual_browse_single]
+other = "Videos without channel or playlist membership"
+
+[virtual_browse_social]
+other = "Social accounts"
+
+[virtual_browse_social_profiles]
+other = "Social profiles"
+
+[virtual_browse_social_posts]
+other = "Social posts and reels"
+
+[virtual_browse_note_articles]
+other = "note articles"
+
+[virtual_browse_note_series]
+other = "note series"
+
+[virtual_browse_web_official]
+other = "Official and related websites"
+
+[virtual_browse_web_community]
+other = "Community and unofficial websites"
+
+[virtual_browse_web_other]
+other = "Websites with unverified official status"
+
+[virtual_browse_social_official]
+other = "Official social accounts"
+
+[virtual_browse_social_community]
+other = "Community and unofficial social accounts"
+
+[virtual_browse_social_other]
+other = "Social accounts with unverified official status"
+
+[virtual_browse_video_official]
+other = "Verified official videos"
+
+[virtual_browse_video_channel]
+other = "Videos from tracked channels"
+
+[virtual_browse_video_community]
+other = "Community-produced videos"
+
+[virtual_browse_video_open_mic]
+other = "Open mic videos"
+
+[virtual_browse_video_guest]
+other = "Guest appearances"
+
+[virtual_browse_video_related]
+other = "Other related videos (unverified)"
+
+[navWebsiteTypes]
+other = "By website type"
+
+[catalogPeopleChoose]
+other = "Select people (none selected)"
+
+[catalogPeopleSelected]
+other = "{count} selected"
+
+[catalogPeopleSearch]
+other = "Filter by name"
+
+[catalogPeopleLegend]
+other = "🔵 Official / 🟢 Related / ⚪ Unofficial (site classification)"
+
+[catalogPeopleOptions]
+other = "People options"
+
+[catalogPeopleNoMatch]
+other = "No matching names."
+
+[catalogPeopleRoleLegend]
+other = "🟢 Main participants / 🟨 Reviewers, linguists and specialists / 🟤 Other related people"
+
+[siteCatalogStats]
+other = "Published content counts"
+
+[siteVideoCount]
+other = "Videos"
+
+[siteVideoUnit]
+other = " videos"
+
+[siteLinkCount]
+other = "Links"
+
+[siteLinkUnit]
+other = " links"
+
+[catalogPageSizeOption]
+other = "{{ . }} items"
+
+[breadcrumb]
+other = "Breadcrumb"
+
+[submitCTASuffix]
+other = " (opens the submission page)"
+
+[advancedSearchGroup]
+other = "Advanced search filters"
+
+[sitePages]
+other = "Site pages"
+
+[verifiedRelatedPeople]
+other = "Verified related people"
+
+[relatedPeoplePrefix]
+other = "Related people: "
+
+[supportDiscord]
+other = "Support Discord"
+
+[notFoundShort]
+other = "Not Found"
+
+[labelColon]
+other = ": "
+
+[labelSeparator]
+other = " · "

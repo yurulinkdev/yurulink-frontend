@@ -1,4 +1,5 @@
-{{/* 公開カードの条件（catalog-cards.html）に合わせてビルド時に一度集計。
+{{/* EN: Count at build time using the catalog card publication criteria; shorts and live streams count as videos, playlists as links. Do not count duplicate memberships.
+  JA: 公開カードの条件（catalog-cards.html）に合わせてビルド時に一度集計。
   ショート・ライブもvideo。リンク数は動画以外のカード（プレイリスト含む）。
   番組・プレイリストへの重複所属は動画数に加算しない。 */}}
 {{ $catalog := .Site.Data.public.catalog }}
@@ -20,7 +21,7 @@
 {{ end }}
 <section id="sidebar-catalog-stats" class="mt-5 border-t border-line pt-4 text-xs text-muted-ink" aria-label="{{ i18n "siteCatalogStats" }}">
   <dl class="space-y-1.5">
-    <div class="flex flex-wrap items-baseline"><dt>{{ i18n "siteVideoCount" }}：</dt><dd class="font-semibold tabular-nums text-ink" data-video-count="{{ $videos }}">{{ lang.FormatNumber 0 $videos }}{{ i18n "siteVideoUnit" }}</dd></div>
-    <div class="flex flex-wrap items-baseline"><dt>{{ i18n "siteLinkCount" }}：</dt><dd class="font-semibold tabular-nums text-ink" data-link-count="{{ $links }}">{{ lang.FormatNumber 0 $links }}{{ i18n "siteLinkUnit" }}</dd></div>
+    <div class="flex flex-wrap items-baseline"><dt>{{ i18n "siteVideoCount" }}{{ i18n "labelColon" }}</dt><dd class="font-semibold tabular-nums text-ink" data-video-count="{{ $videos }}">{{ lang.FormatNumber 0 $videos }}{{ i18n "siteVideoUnit" }}</dd></div>
+    <div class="flex flex-wrap items-baseline"><dt>{{ i18n "siteLinkCount" }}{{ i18n "labelColon" }}</dt><dd class="font-semibold tabular-nums text-ink" data-link-count="{{ $links }}">{{ lang.FormatNumber 0 $links }}{{ i18n "siteLinkUnit" }}</dd></div>
   </dl>
 </section>

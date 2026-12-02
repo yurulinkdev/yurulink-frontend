@@ -1,8 +1,8 @@
 <header class="relative z-20 border-b border-line bg-panel/95 px-4 py-3 backdrop-blur sm:px-7 lg:sticky lg:top-0">
   <div class="flex flex-wrap items-center gap-3">
     <button id="open-categories" type="button" aria-controls="category-drawer" aria-expanded="false" class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-line px-3 py-2 lg:hidden">☰ <span class="sr-only">{{ i18n "menuOpen" }}</span></button>
-    <a class="inline-flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-accent lg:hidden" href="{{ "" | relURL }}" data-reset-category aria-label="{{ i18n "siteHome" .Site.Title }}">
-      <img src="{{ .Site.Params.brand_logo | relURL }}" alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain" decoding="async">
+    <a class="inline-flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight text-accent lg:hidden" href="{{ .Site.Home.RelPermalink }}" data-reset-category aria-label="{{ i18n "siteHome" .Site.Title }}">
+      {{ with .Site.Params.brand_logo }}<img src="{{ . | relURL }}" alt="" width="36" height="36" class="h-9 w-9 shrink-0 object-contain" decoding="async">{{ end }}
       <span class="brand-wordmark">{{ .Site.Title }}</span>
     </a>
     {{ if and (eq .Section "catalog") (partial "site/catalog-available.html" .) }}
@@ -12,16 +12,18 @@
             <label class="sr-only" for="query">{{ i18n "searchLabel" }}</label>
             <input id="query" type="search" placeholder="{{ i18n "searchPlaceholder" }}" class="w-full rounded-xl border border-line bg-page py-2.5 pl-4 pr-12 text-ink placeholder:text-muted-ink" autocomplete="off">
             <a id="search-help-link" href="{{ "help/search-guide/" | relURL }}" class="absolute right-1 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-lg text-muted-ink hover:bg-panel-muted hover:text-accent" aria-label="{{ i18n "searchHelpOpen" }}" title="{{ i18n "searchHelp" }}">
-              {{/* Heroicons outline question-mark-circle */}}
+              {{/* EN: Heroicons outline question-mark-circle
+  JA: Heroiconsのアウトライン版 question-mark-circle。 */}}
               <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-6 w-6"><circle cx="12" cy="12" r="9.75"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519a3 3 0 1 1 4.242 4.242c-.765.765-2.121 1.378-2.121 2.489V15m0 3h.008v.008H12V18Z"/></svg>
             </a>
           </div>
           <details id="search-advanced" class="group relative shrink-0">
             <summary class="inline-flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-xl border border-line bg-page text-ink hover:bg-panel-muted focus-visible:outline" aria-label="{{ i18n "advancedSearch" }}" title="{{ i18n "advancedSearch" }}">
-              {{/* Heroicons outline funnel */}}
+              {{/* EN: Heroicons outline funnel
+  JA: Heroiconsのアウトライン版 funnel。 */}}
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4.5h18v2.25l-7.5 8.25v5.25l-3 1.5v-6.75L3 6.75V4.5Z"/></svg>
             </summary>
-            <div class="absolute right-0 top-full z-50 mt-2 max-h-[min(70vh,32rem)] w-[min(88vw,22rem)] space-y-4 overflow-y-auto rounded-xl border border-line bg-panel p-4 shadow-xl" role="group" aria-label="詳細検索条件">
+            <div class="absolute right-0 top-full z-50 mt-2 max-h-[min(70vh,32rem)] w-[min(88vw,22rem)] space-y-4 overflow-y-auto rounded-xl border border-line bg-panel p-4 shadow-xl" role="group" aria-label="{{ i18n "advancedSearchGroup" }}">
               <fieldset class="space-y-2">
                 <legend class="text-sm font-semibold">{{ i18n "dateFilter" }}</legend>
                 <label class="block text-xs text-muted-ink" for="date-field">{{ i18n "dateField" }}</label>

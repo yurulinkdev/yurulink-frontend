@@ -1,4 +1,5 @@
-{{/* SNS URLはhugo.tomlの[params.social]のみを参照。未設定・非HTTPSは出力しない。 */}}
+{{/* EN: Read social URLs from params.social; omit unset or non-HTTPS links.
+  JA: SNS URLはhugo.tomlの[params.social]のみを参照。未設定・非HTTPSは出力しない。 */}}
 {{ $links := slice
   (dict "key" "x" "label" "X")
   (dict "key" "instagram" "label" "Instagram")
@@ -10,7 +11,7 @@
 {{ range $links }}
   {{ $label := .label }}
   {{ $key := .key }}
-  {{ $url := index $.Site.Params.social $key | default "" }}
+  {{ $url := index ($.Site.Params.social | default dict) $key | default "" }}
   {{ with $url }}
     {{ $parsed := urls.Parse . }}
     {{ if and (eq $parsed.Scheme "https") $parsed.Host (not $parsed.User) }}
@@ -23,7 +24,7 @@
         {{ if eq $key "x" }}
           <span class="font-semibold">{{ $account }}</span>
         {{ else if eq $key "discord" }}
-          <span class="font-semibold">サポートDiscord</span>
+          <span class="font-semibold">{{ i18n "supportDiscord" }}</span>
         {{ else }}
           <span>{{ $label }} <span class="font-semibold">{{ $account }}</span></span>
         {{ end }}
