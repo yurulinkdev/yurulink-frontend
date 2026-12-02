@@ -137,7 +137,7 @@ Playwrightの `testDir` は `tests/browser`。GitHub Actionsは `npx playwright 
 
 ### スクリプトの命名と固定パス
 
-`scripts/` は `分類-目的-操作.拡張子`（例：`site-build-prepare.mjs`、`site-smoke-test.sh`、`template-portability-verify.py`）。一回限りの実行記録は分類の後に確認済み日付を付ける。`layouts/`・`content/`・`config/`・`i18n/` のフレームワーク指定名、公開URLに対応する `static/`、共有ブランド素材のDrive同期パス、`.github/workflows/` の外部実行ID、`ops/requests/` の入力契約は維持する。ディレクトリ名がすでに分類を表すファイルへ同じ接頭辞を重ねない。
+`scripts/` は `分類-目的-操作.拡張子`（例：`site-build-prepare.mjs`、`site-smoke-test.sh`、`template-portability-verify.py`）。一回限りの実行記録は分類の後に確認済み日付を付ける。`layouts/`・`content/`・`config/`・`i18n/` のフレームワーク指定名、公開URLに対応する `static/`、共有ブランド素材のDrive同期パス、`.github/workflows/` の外部実行ID、`ops/requests/` の入力契約は維持する。ディレクトリ名がすでに分類を表すファイルへ同じ接頭辞を重ねない。 Cloudflare Preview検証はmainに固定された信頼済みコードを実行するため、旧 `scripts/wait-cloudflare-pages.py` は公開済みWorkflowとの互換入口として残す。実装の正本は `scripts/cloudflare-pages-wait.py`。過去SHAを指定するChatOpsは新旧両方のSmokeパスを扱う。
 
 ## 運営方針とブランド画像
 
