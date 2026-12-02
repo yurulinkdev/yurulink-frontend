@@ -96,7 +96,12 @@ jobs:
         shell: bash
         run: |
           npm install --no-audit --no-fund
-          bash scripts/smoke-test.sh
+          # 過去の対象SHAも従来名で検証できるよう、既知の2パスだけ選択。
+          if [ -f scripts/site-smoke-test.sh ]; then
+            bash scripts/site-smoke-test.sh
+          else
+            bash scripts/smoke-test.sh
+          fi
       - name: Wait for exact staging Preview deployment
         id: preview
         if: ${{ needs.validate.outputs.action == 'preview_staging_readonly' || needs.validate.outputs.action == 'browser_staging_readonly' || needs.validate.outputs.action == 'full_staging_readonly' }}

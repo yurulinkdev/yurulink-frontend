@@ -5,7 +5,7 @@
 ## 前提と実装状態
 - Hugo静的サイトをCloudflare Pagesへ配信。Frontend stagingブランチでカテゴリナビ、スマホドロワー、記事/更新履歴、ブランド資産を開発中。
 - `hugo.toml`に `params.social.x=https://x.com/YuruLinkDev`、`params.analytics.ga4_measurement_id=G-8Y659Y3Y8Y` が設定済み。`ga4_hostnames=["www.yurulink.com"]` によりStagingは本番GA4を計測しない。GA4は明示同意後の読み込み設計。本番計測は未検証。
-- `params.analytics.cloudflare_web_analytics_token` と `params.analytics.new_relic_browser_snippet` は空欄なら無効。RUMの本番動作・同意・CSP・二重ビーコンは未検証。詳細は `docs/observability-evaluation.md`。
+- `params.analytics.cloudflare_web_analytics_token` と `params.analytics.new_relic_browser_snippet` は空欄なら無効。RUMの本番動作・同意・CSP・二重ビーコンは未検証。詳細は `docs/design-observability.md`。
 
 ## Google Form専用CTA（提案）
 - 一般のSNSリンクとは分離し、PCサイドバーとモバイルドロワーの認識しやすい場所へ「リンクを投稿する」の独立リンクを設置。フォームの**回答者用**URLを使用し、Google Formの編集用URLを掲載しない。
@@ -36,7 +36,7 @@ description = "掲載候補をお寄せください"
 - 新サポートDiscordサーバーはユーザーが作成済み。一般閲覧は「メンバー」ロール付与後。3つの通知フォーラム「開発・運用」「利用統計」「監視」はメンバーが閲覧可能な構成。新Forum/Thread IDとWebhookは未設定。
 - Contributor向けの一括投稿とBook0の対象追加申請はAutomation LabのDiscordアプリ/Bot案または専用repoで設計。Frontendから直接Google Sheetsの管理権限を付与しない。
 - Notification/Member向け表示に内部ログ・個人情報・投稿原本・Secretsを出さない。
-- 関連: [Backend統合設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/support-discord-observability-architecture.md)
+- 関連: [Backend統合設計](https://github.com/yurulinkdev/yurulink-backend/blob/develop/docs/architecture-support-discord-observability.md)
 
 ## 変更境界
 設計資料のみ。Hugo実装、Webhook発火、New Relic監視の作成、GA4 Data API接続、DNS、Production/mainマージをこの変更では実施していない。

@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="{{ .Site.Language.Lang | default "ja" }}">
+<html lang="{{ .Site.Language.Lang | default "en" }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {{ partial "head/meta.html" . }}
   {{ partial "head/observability.html" . }}
   {{ partial "theme-init.html" . }}
-  {{/* HTMLと静的資産の新旧キャッシュ混在を防ぐ。ビルド済み実ファイルのハッシュをURLキーに使う。 */}}
+  {{/* EN: Use the built asset hash in the URL to prevent mixing cached HTML and static assets from different builds.
+  JA: HTMLと静的資産の新旧キャッシュ混在を防ぐ。ビルド済み実ファイルのハッシュをURLキーに使う。 */}}
   <link rel="stylesheet" href="{{ "css/site.css" | relURL }}?v={{ readFile "static/css/site.css" | sha256 }}">
   <script src="{{ "js/theme-control.js" | relURL }}" defer></script>
   <script src="{{ "js/category-state.js" | relURL }}" defer></script>
   {{ if partial "site/catalog-available.html" . }}<script src="{{ "js/onboarding.js" | relURL }}" defer></script>{{ end }}
-  {{ $ga := .Site.Params.analytics.ga4_measurement_id | default "" }}
+  {{ $ga := (.Site.Params.analytics | default dict).ga4_measurement_id | default "" }}
   {{ if gt (len (findRE "^G-[A-Z0-9]+$" $ga)) 0 }}
     <script src="{{ "js/ga4-consent.js" | relURL }}" defer></script>
   {{ end }}
@@ -19,8 +20,9 @@
 </head>
 <body class="min-h-screen bg-page text-ink">
   {{ partial "site/ui-translations.html" . }}
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-panel focus:p-3">本文へ移動</a>
-  {{/* 補助ジェスチャーの視覚案内。Heroicons 24 outline arrow-right (MIT)。 */}}
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-panel focus:p-3">{{ i18n "skipToMain" }}</a>
+  {{/* EN: Visual hint for the auxiliary swipe gesture. Heroicons 24 outline arrow-right (MIT).
+  JA: 補助ジェスチャーの視覚案内。Heroicons 24 outline arrow-right (MIT)。 */}}
   <div id="swipe-guide" class="swipe-guide" aria-hidden="true" hidden>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12M21 12L13.5 19.5M21 12H3"/></svg>
   </div>
@@ -30,7 +32,7 @@
       {{ partial "site/header.html" . }}
       {{ block "main" . }}{{ end }}
       {{ if or .IsHome (eq .Section "welcome") }}
-        <footer class="mx-auto max-w-4xl px-4 py-5 text-center text-xs text-muted-ink sm:px-7"><p>YuruLink — 非公式リンク集</p>{{ partial "site/analytics-consent.html" . }}</footer>
+        <footer class="mx-auto max-w-4xl px-4 py-5 text-center text-xs text-muted-ink sm:px-7"><p>{{ .Site.Title }} — {{ i18n "siteDescriptor" }}</p>{{ partial "site/analytics-consent.html" . }}</footer>
       {{ else }}
         {{ partial "site/footer.html" . }}
       {{ end }}

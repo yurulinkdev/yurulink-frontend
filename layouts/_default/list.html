@@ -13,7 +13,7 @@
               <h2 class="text-lg font-semibold"><a class="text-accent hover:underline" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
               <ul class="mt-3 space-y-2 text-sm text-muted-ink">
                 {{ range .Params.daily_summaries }}
-                  <li><a class="hover:text-accent hover:underline" href="{{ $month.RelPermalink }}#{{ .date }}"><time datetime="{{ .date }}">{{ .date }}</time>：{{ .summary }}</a></li>
+                  <li><a class="hover:text-accent hover:underline" href="{{ $month.RelPermalink }}#{{ .date }}"><time datetime="{{ .date }}">{{ .date }}</time>{{ i18n "labelColon" }}{{ .summary }}</a></li>
                 {{ end }}
               </ul>
             {{ else }}

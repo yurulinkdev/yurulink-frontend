@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 
 test('リンク投稿ページを埋め込み、既存フォームへの外部導線も残す', async ({ page }) => {
   await gotoAndWaitForCatalog(page,'/submit/');

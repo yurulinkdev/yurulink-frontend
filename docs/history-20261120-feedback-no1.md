@@ -10,6 +10,6 @@
 - 時間による検索・ソート。Backendでは既存Book2のISO8601時間を秒へ正規化し、Book4の自動管理項目へ伝搬。
 - Xの投稿単体の分類を追加。投稿リンクのデータ投入は別工程。
 - GA4は測定IDが空のとき無効。設定した場合もユーザー同意後だけ計測。
-- APMは採否を保留し、Cloudflare Web AnalyticsとNew Relic Browserの相違を docs/observability-evaluation.md に記録。
+- APMは採否を保留し、Cloudflare Web AnalyticsとNew Relic Browserの相違を docs/design-observability.md に記録。
 
 残る判断：YuruLink SNSの実URL、GA4測定IDと運用、Observabilityサービス、X以外のSNS投稿範囲、過去の更新履歴の確定データ。Book2/Book4実データへの再投入とProduction反映は未実施。

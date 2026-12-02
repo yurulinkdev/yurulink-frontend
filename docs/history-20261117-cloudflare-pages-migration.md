@@ -1,6 +1,6 @@
 # Cloudflare Pages Staging / Production 構成移行計画
 
-> **履歴資料（2026-11-17の移行検証）**：以下に記載する旧Pages維持・両サイト比較は当時の工程です。2026-11-22時点では単一PagesプロジェクトのPreview検証済み、旧独立 `yurulink-frontend-staging` はユーザーによる削除待ちです。現行運用の正本は [environments.md](environments.md) を参照してください。
+> **履歴資料（2026-11-17の移行検証）**：以下に記載する旧Pages維持・両サイト比較は当時の工程です。2026-11-22時点では単一PagesプロジェクトのPreview検証済み、旧独立 `yurulink-frontend-staging` はユーザーによる削除待ちです。現行運用の正本は [operations-environments.md](operations-environments.md) を参照してください。
 
 ## 目標
 - Pagesプロジェクト `yurulink-frontend` のProduction branchをGitHub `main` にする。
@@ -44,7 +44,7 @@
 
 ## 2026-11-17 Previewデプロイ実証結果と待機方式
 - 本番Pagesプロジェクト `yurulink-frontend` のデプロイ `7174987e-036a-4826-b511-81066805e23a` は `environment=preview`, `branch=staging`, `commit_hash=e5e49c6a3502345f38fadb1cbdeb46e05c970164`, `latest_stage=success` を確認。Preview URL: https://7174987e.yurulink-frontend.pages.dev 。単一Pagesプロジェクトによる分離が動作している。
-- `scripts/wait-cloudflare-pages.py`: Cloudflare Pagesデプロイ一覧APIを15秒間隔、最大600秒ポーリングし、SHA・ブランチ・環境がすべて一致するデプロイの成功を待つ。タイムアウト・失敗・APIエラーは非ゼロ終了。固定Sleepのみで成功とみなさない。
+- `scripts/cloudflare-pages-wait.py`: Cloudflare Pagesデプロイ一覧APIを15秒間隔、最大600秒ポーリングし、SHA・ブランチ・環境がすべて一致するデプロイの成功を待つ。タイムアウト・失敗・APIエラーは非ゼロ終了。固定Sleepのみで成功とみなさない。
 - `.github/workflows/cloudflare-preview-verify.yml`: `staging`へのPushをトリガーとして、対象コミットのPreview反映を待機。手動実行では任意のフルSHAを指定可能。読み取り専用。
 - ブラウザテストは別途失敗しており、Cloudflareデプロイ成功とアプリ機能の合格を区別する。
 - 旧Stagingプロジェクトの停止・削除は未実施。切替後のアクセスURL・ブラウザテスト・運用手順の確認を残す。
@@ -52,5 +52,5 @@
 ## 2026-11-17 検証完了と運用切替
 - `staging` SHA `d45de61ad6e15b9ae53a734933fa4eb4d8e652b5`: Frontend smoke test `44041615638` 成功、Preview検証 `44041615724` 成功、Playwright `44041615658` 成功。
 - `staging`の `.github/workflows/staging-browser.yml` を更新し、旧Staging URLではなく、対象SHAのPreviewデプロイ完了を待って取得したデプロイ固有URLをPlaywrightで検査する運用へ移行済み。
-- `docs/environments.md` の検証環境を単一PagesプロジェクトのPreviewへ変更。旧プロジェクトは残置。
+- `docs/operations-environments.md` の検証環境を単一PagesプロジェクトのPreviewへ変更。旧プロジェクトは残置。
 - 未完了: 本番へのアプリ変更マージ（別途承認）、ブランチエイリアスURLの疎通検証、旧Stagingプロジェクトの停止・削除（別途承認）。

@@ -19,7 +19,7 @@
 
 ## URLの関係（本番公開前の必須照合）
 - `hugo.toml params.submission.url`: ユーザー指定の短縮回答リンク `https://forms.gle/hgYcATGs2oHEbf9v9`
-- `hugo.toml params.submission.embed_url`: Backend `develop/docs/google-forms-first-run.md` に記録されていた**既存Formの回答用URL**。iframeには `?embedded=true` を付ける。
+- `hugo.toml params.submission.embed_url`: Backend `develop/docs/operations-google-forms.md` に記録されていた**既存Formの回答用URL**。iframeには `?embedded=true` を付ける。
 - Google Forms所有者として、**2つのURLが同一のForm ID（`1W7ZMlY4pcQk1zWOL3s47StzndF5OxZG-PzRFS63-mSU`）の回答画面を表示することをブラウザで照合する**。公開URLのレスポンスからForm IDを単純に文字列比較できるとは限らない。
 - 本埋め込みのHTMLが有効であることと、実フォームの公開/回答受付/Book3接続/実際の回答記録は**別々に検証**する。Google Drive経由のフォームAPI読取は403で、これらは未確認。
 - 同一性未確認の間はStagingでの表示試験のみ。本番のCTAはユーザー判断後に有効化する。

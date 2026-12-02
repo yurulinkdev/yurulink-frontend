@@ -1,5 +1,7 @@
 {{ if partial "site/catalog-available.html" . }}
-{{/* 全ページ共通のカテゴリー木構造を利用。ホームと下層で階層・名称を分岐させない。 */}}
-{{/* 共通ツリーのビルドはホーム/下層で各1回だけ。公開カタログは同一。 */}}
-{{ partialCached "site/category-navigation.html" . .Section }}
+{{/* EN: Use one category tree across all pages, preserving the same hierarchy and labels.
+  JA: 全ページ共通のカテゴリー木構造を利用。ホームと下層で階層・名称を分岐させない。 */}}
+{{/* EN: Cache the shared navigation per section and language for the same catalog.
+  JA: 共通ツリーのビルドはホーム/下層で各1回だけ。公開カタログは同一。 */}}
+{{ partialCached "site/category-navigation.html" . .Section .Site.Language.Lang }}
 {{ end }}

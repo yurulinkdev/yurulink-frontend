@@ -42,9 +42,9 @@ YouTube動画
 
 ## 動作・性能の確認
 
-- `scripts/smoke-test.sh`でHugo生成、主要ページ、404などを確認する。
-- `tests/browser/category-performance-20261122.spec.mjs`でカテゴリ構造、表示ラベル、表示件数、フィルタを検証する。
-- `tests/browser/staging.spec.mjs`、`feedback-20261120.spec.mjs`、`feedback-20261121.spec.mjs`、`frontend-ux-regression.spec.mjs`で既存の検索・遷移・操作を確認する。
+- `scripts/site-smoke-test.sh`でHugo生成、主要ページ、404などを確認する。
+- `tests/browser/catalog-category-performance.spec.mjs`でカテゴリ構造、表示ラベル、表示件数、フィルタを検証する。
+- `tests/browser/regression-site-wide.spec.mjs`、`regression-feedback-20261120.spec.mjs`、`regression-feedback-20261121.spec.mjs`、`regression-frontend-ux.spec.mjs`で既存の検索・遷移・操作を確認する。
 - 同じコミットSHAでSmoke、Cloudflare PreviewのデプロイSHA、Playwright Chromiumの結果を照合する。実機の体感速度はCIとは別に評価する。
 
-関連：[初期表示とURLの境界](frontend-initial-render-performance-20261123.md)／[UI回帰仕様](frontend-ui-regression-contract-20261122.md)。
+関連：[初期表示とURLの境界](design-catalog-initial-render-performance.md)／[UI回帰仕様](contract-ui-regression.md)。

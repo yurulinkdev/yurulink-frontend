@@ -75,6 +75,10 @@ grep -q 'YuruLinkへようこそ' public/index.html
 echo "YURULINK_HTML_BYTES:"; wc -c public/index.html public/welcome/index.html public/catalog/index.html public/catalog-data/index.html
 echo "::endgroup::"
 
+echo "::group::Template independence and i18n"
+python3 scripts/template-portability-verify.py
+echo "::endgroup::"
+
 echo "::group::Markdown single-page smoke"
 cat > content/about/smoke-ci.md <<'EOF'
 ---

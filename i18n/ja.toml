@@ -557,7 +557,7 @@ other = "{count}名選択中"
 other = "名前で絞り込む"
 
 [catalogPeopleLegend]
-other = "🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（YuruLink内の分類）"
+other = "🔵 公式 ／ 🟢 関連 ／ ⚪ 非公式（サイト内の分類）"
 
 [catalogPeopleOptions]
 other = "出演者の候補"
@@ -578,3 +578,36 @@ other = "本"
 other = "リンク数"
 [siteLinkUnit]
 other = "個"
+
+[catalogPageSizeOption]
+other = "{{ . }}件"
+
+[breadcrumb]
+other = "パンくずリスト"
+
+[submitCTASuffix]
+other = "（サイト内の投稿ページを開きます）"
+
+[advancedSearchGroup]
+other = "詳細検索条件"
+
+[sitePages]
+other = "サイト内ページ"
+
+[verifiedRelatedPeople]
+other = "確認済み関連人物"
+
+[relatedPeoplePrefix]
+other = "関連人物："
+
+[supportDiscord]
+other = "サポートDiscord"
+
+[notFoundShort]
+other = "Not Found"
+
+[labelColon]
+other = "："
+
+[labelSeparator]
+other = "・"

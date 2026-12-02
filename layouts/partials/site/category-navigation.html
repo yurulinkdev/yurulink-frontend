@@ -1,7 +1,11 @@
-{{/* 共通カテゴリ: 初期描画はHugoの静的HTML。大規模カタログでもJSを待たず操作可能。 */}}
+{{/* EN: Render shared categories in static Hugo HTML without waiting for JavaScript.
+  JA: 共通カテゴリ: 初期描画はHugoの静的HTML。大規模カタログでもJSを待たず操作可能。 */}}
 {{ $root := . }}
 {{ $catalog := .Site.Data.public.catalog }}
-{{ $nav := .Site.Data.taxonomy.navigation }}
+{{ $taxonomy := .Site.Data.taxonomy | default dict }}
+{{ $nav := $taxonomy.navigation | default dict }}
+{{ $youtube := $nav.youtube | default dict }}
+{{ $other := $nav.other | default dict }}
 {{ $channels := slice }}
 {{ $playlists := slice }}
 {{ $channelIds := dict }}
@@ -20,7 +24,8 @@
     {{ $id := $p.id | default "" }}
     {{ $name := $p.name | default "" }}
     {{ if and (hasPrefix $id "youtube-channel:") (not (hasPrefix $name "YouTube channel UC")) (isset $p "order") }}
-      {{/* Book1で指定された配置グループは検証済み公式性とは別。未設定はその他へ。 */}}
+      {{/* EN: Keep Book1 display groups distinct from verified official status; default to other.
+  JA: Book1で指定された配置グループは検証済み公式性とは別。未設定はその他へ。 */}}
       {{ $group := $p.channel_group | default "other" }}
       {{ if not (in (slice "official" "related" "other") $group) }}{{ $group = "other" }}{{ end }}
       {{ $channels = append (dict "id" $id "name" $name "group" $group "people" ($p.person_ids | default (slice)) "order" (int ($p.order | default (add $index 1000)))) $channels }}
@@ -39,7 +44,8 @@
 {{ end }}
 {{ $channels = sort $channels "order" "asc" }}
 {{ $playlists = sort $playlists "order" "asc" }}
-{{/* 旧実装の O(チャンネル×プレイリスト) のネスト走査を廃止。
+{{/* EN: Index playlists by channel instead of scanning every channel/playlist pair. Prefer owner ID, then unique name.
+  JA: 旧実装の O(チャンネル×プレイリスト) のネスト走査を廃止。
      所有IDが一意なら優先し、名前一致は同名チャンネルが重複しない場合だけ採用。 */}}
 {{ $playlistsByChannel := dict }}
 {{ $ungrouped := slice }}
@@ -64,20 +70,21 @@
   <details class="mt-2" data-nav-group="youtube-channels" open>
     <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n "navYoutube" }}</summary>
     <div class="ml-3 border-l border-line pl-2">
-      {{ range $nav.youtube.groups }}
+      {{ range ($youtube.groups | default (slice (dict "id" "official") (dict "id" "related") (dict "id" "other"))) }}
         {{ $group := . }}
         <details class="mt-1" data-nav-group="channel-group:{{ $group.id }}">
-          <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n (printf "channelGroup_%s" $group.id) }}</summary>
+          <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n (printf "channelGroup_%s" $group.id) | default ($group.label | default $group.id) }}</summary>
           <div class="ml-3 border-l border-line pl-2">
             {{ partial "site/nav-item.html" (dict "context" $root "label" (i18n "navGroupAll") "category" (printf "browse:youtube-group:%s" $group.id)) }}
             {{ range $channel := $channels }}
               {{ if eq $channel.group $group.id }}
                 <details class="mt-1" data-nav-group="channel:{{ $channel.id }}">
-                  {{/* チャンネル名に公式性判定ラベルを追加しない。 */}}
+                  {{/* EN: Do not append official-status labels to channel names.
+  JA: チャンネル名に公式性判定ラベルを追加しない。 */}}
                   <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm hover:bg-panel-muted">{{ $channel.name }}</summary>
                   <div class="ml-3 border-l border-line pl-2">
                     {{ with $channel.people }}
-                      <p class="px-3 py-1 text-xs text-muted-ink" data-program-related-people>関連人物：
+                      <p class="px-3 py-1 text-xs text-muted-ink" data-program-related-people>{{ i18n "relatedPeoplePrefix" }}
                         {{ range . }}{{ $person := . }}{{ with index $relatedPeople $person }}<span class="inline-block mr-1">{{ with index $markers $person }}{{ . }} {{ end }}{{ . }}</span>{{ end }}{{ end }}
                       </p>
                     {{ end }}
@@ -116,18 +123,18 @@
   <details class="mt-2" data-nav-group="site-social">
     <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n "navOther" }}</summary>
     <div class="ml-3 border-l border-line pl-2">
-      {{ range $section := $nav.other.groups }}
+      {{ range $section := $other.groups }}
         <details class="mt-1" data-nav-group="{{ $section.id }}{{ if eq $section.id "web" }}-sites{{ end }}">
-          <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n (printf "navSection_%s" $section.id) }}</summary>
+          <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n (printf "navSection_%s" $section.id) | default ($section.label | default $section.id) }}</summary>
           <div class="ml-3 border-l border-line pl-2">
             {{ range $section.children }}
-              {{ partial "site/nav-item.html" (dict "context" $root "label" (i18n (printf "navBrowse_%s" (replace (strings.TrimPrefix "browse:" .id) "-" "_"))) "category" .id) }}
+              {{ partial "site/nav-item.html" (dict "context" $root "label" (i18n (printf "navBrowse_%s" (replace (strings.TrimPrefix "browse:" .id) "-" "_")) | default (.label | default .id)) "category" .id) }}
             {{ end }}
-            {{ if and (eq $section.id "web") $root.Site.Data.taxonomy.website_types }}
+            {{ if and (eq $section.id "web") $taxonomy.website_types }}
               <details class="mt-1" data-nav-group="website-types">
                 <summary class="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold hover:bg-panel-muted">{{ i18n "navWebsiteTypes" }}</summary>
                 <div class="ml-3 border-l border-line pl-2">
-                  {{ range $root.Site.Data.taxonomy.website_types }}
+                  {{ range $taxonomy.website_types }}
                     {{ partial "site/nav-item.html" (dict "context" $root "label" .label "category" (printf "browse:web-type:%s" .id)) }}
                   {{ end }}
                 </div>

@@ -10,28 +10,31 @@
 {{- $canonical := .Permalink -}}
 {{- if eq .Section "welcome" }}{{ $canonical = .Site.Home.Permalink }}{{ end }}
 <link rel="canonical" href="{{ $canonical }}">
-{{- $brandColor := .Site.Params.theme_color | default "#A35B46" -}}
+{{- $brandColor := .Site.Params.theme_color | default "#64748b" -}}
 <meta name="theme-color" content="{{ $brandColor }}">
 <meta name="msapplication-TileColor" content="{{ $brandColor }}">
-<meta property="og:locale" content="{{ .Site.Params.og_locale | default "ja_JP" }}">
+{{ with .Site.Params.og_locale }}<meta property="og:locale" content="{{ . }}">{{ end }}
 <meta property="og:site_name" content="{{ .Site.Title }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:title" content="{{ $title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ $canonical }}">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="{{ if .Site.Params.og_image }}summary_large_image{{ else }}summary{{ end }}">
 
-{{/* アイコンとOGPは採用シンボルに統一。OGP本文はHugo設定で切替可能。 */}}
-<link rel="icon" type="image/svg+xml" href="{{ .Site.Params.favicon_svg | default .Site.Params.brand_logo | relURL }}">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ .Site.Params.favicon_png | relURL }}">
-<link rel="apple-touch-icon" sizes="180x180" href="{{ .Site.Params.apple_touch_icon | relURL }}">
+{{/* EN: Use configured icons and OGP images; configure OGP text in Hugo.
+  JA: アイコンとOGPは採用シンボルに統一。OGP本文はHugo設定で切替可能。 */}}
+{{ with (.Site.Params.favicon_svg | default .Site.Params.brand_logo) }}<link rel="icon" type="image/svg+xml" href="{{ . | relURL }}">{{ end }}
+{{ with .Site.Params.favicon_png }}<link rel="icon" type="image/png" sizes="32x32" href="{{ . | relURL }}">{{ end }}
+{{ with .Site.Params.apple_touch_icon }}<link rel="apple-touch-icon" sizes="180x180" href="{{ . | relURL }}">{{ end }}
 {{- $ogImage := .Site.Params.og_image -}}
 {{- $ogAlt := printf "%s — %s" (.Site.Params.og_alt_text | default .Site.Title) .Site.Title -}}
 {{- if $isPreviewOGP -}}{{- $ogAlt = printf "%s%s" $ogAlt (i18n "previewImageSuffix") -}}{{- end -}}
-<meta property="og:image" content="{{ $ogImage | absURL }}">
+{{ with $ogImage }}
+<meta property="og:image" content="{{ . | absURL }}">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ $ogAlt }}">
-<meta name="twitter:image" content="{{ $ogImage | absURL }}">
+<meta name="twitter:image" content="{{ . | absURL }}">
 <meta name="twitter:image:alt" content="{{ $ogAlt }}">
+{{ end }}

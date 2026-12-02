@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { gotoAndWaitForCatalog } from './catalog-test-helpers.mjs';
+import { gotoAndWaitForCatalog } from './helper-catalog.mjs';
 
 test('トップのお知らせ枠を撤去・About独立・ヘルプと更新履歴', async ({ page }) => {
   await gotoAndWaitForCatalog(page,'/catalog/');

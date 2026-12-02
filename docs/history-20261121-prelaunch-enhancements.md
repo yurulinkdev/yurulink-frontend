@@ -19,7 +19,7 @@
 - HTML/CSS→PNGの再現可能な制作コード：Automation Lab `feat/brand-html-image-pipeline-20261119` の `visuals/render-notification-icons.mjs`。
 - 出力：`visuals/assets/generated/notifications/{development,operations,monitoring}.{svg,256.png,512.png}`（実ファイルは `<kind>-256.png` と `<kind>-512.png`）。
 - ブランド生成CI [Run 44902495577](https://github.com/yurulinkdev/yurulink-automation-lab/actions/runs/44902495577)：SVG構造・透過PNG各サイズ検証成功。フロントの通知用SVGは `static/brand/notifications` に配備。
-- Simple Iconsの出所、商標の注意は [social-icon-license.md](social-icon-license.md) に記録。
+- Simple Iconsの出所、商標の注意は [reference-social-icon-license.md](reference-social-icon-license.md) に記録。
 - Backend [Draft PR #16](https://github.com/yurulinkdev/yurulink-backend/pull/16)：YouTube高評価数をGreen Book2の空欄S/Tへ書込むスクリプトを準備。既存のA:R列は保護。現時点でGoogle Sheetsへの実書込やFrontend公開JSONの実データ再配信は行っていない。
 
 ## 公開前確認

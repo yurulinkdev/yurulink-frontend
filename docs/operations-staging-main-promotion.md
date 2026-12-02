@@ -8,4 +8,4 @@
 5. ProductionのSHA・canonical・OGP・noindex・投稿受付・計測・主要機能を確認。不合格ならRevert PRまたは前回正常版に復旧する。
 6. 通常の検証済みデータ配信は独立経路。main保護と両立するPR自動配信を別途設計・検証し、運用を開始するまでは既存経路を変更しない。
 
-環境値は[環境仕様](environments.md)、差分の分類は[2026-11-25監査](branch-convergence-20261125.md)を参照。
+環境値は[環境仕様](operations-environments.md)、差分の分類は[2026-11-25監査](history-20261125-branch-convergence.md)を参照。
