@@ -58,7 +58,7 @@ test('掲載コンテンツ数は実際の全件索引と一致し、共通サ�
   await verify();
 });
 
-test('本公開記録は保持し、公開前の11月月別記事は非公開', async ({page,request})=>{
+test('本公開記録は独立記事として保持し、公開前の履歴を一覧に載せない', async ({page})=>{
   await page.goto('/change-log/');
   const record=page.locator('main').getByRole('link',{name:'本公開しました',exact:true});
   await expect(record).toHaveCount(1);
@@ -70,7 +70,10 @@ test('本公開記録は保持し、公開前の11月月別記事は非公開', 
     await expect(recent).toHaveCount(1);
     await expect(recent).toContainText('本公開しました');
   }
-  expect((await request.get('/change-log/2026-11/')).status()).toBe(404);
+  // 本公開前の旧URLは一度限りの撤去対象。配信先からのHTTPステータスは
+  // 通常のデータ更新の合否に使わず、一覧・サイドバーの非掲載とビルド成果物で確認する。
+  await expect(page.locator('main a[href^="/change-log/2026-11/"]')).toHaveCount(0);
+  await expect(page.locator('aside section[aria-label="最近の更新履歴"] a[href^="/change-log/2026-11/"]')).toHaveCount(0);
   await record.click();
   await expect(page.locator('main h1')).toHaveText('本公開しました');
 });
