@@ -38,6 +38,9 @@ grep -q 'theme-auto' public/index.html
 # Stagingの更新履歴は正規URLだけを生成する。
 test ! -e public/history/index.html
 test ! -e public/news/changelog/index.html
+# 本公開前の月別記事がビルドで復活していないことを検証する（配信HTTPの一時変動には依存しない）。
+test ! -e public/change-log/2026-11/index.html
+test ! -e public/change-log/2026-11.html
 grep -q 'prefers-color-scheme: dark' assets/css/tokens.css
 grep -q "localStorage.removeItem(key)" static/js/theme-control.js
 grep -q 'page-size' public/catalog/index.html
