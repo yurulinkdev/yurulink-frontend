@@ -54512,6 +54512,25 @@
       "status": "published"
     },
     {
+      "description": "元動画↓\nhttps://youtu.be/2wBH1wJANAc\nニセ警察は、どう騙してくるのか？【実演】",
+      "duration_iso8601": "PT48S",
+      "duration_seconds": 48,
+      "like_count": 4,
+      "published_at": "2026-12-07T11:00:30Z",
+      "statistics_fetched_at": "2026-12-07T12:11:49.572186Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/eeofuQJxlU4/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 670,
+      "id": "youtube:eeofuQJxlU4",
+      "title": "「自分は絶対引っかからない」が一番危ない",
+      "url": "https://www.youtube.com/watch?v=eeofuQJxlU4",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "■出演者\n○ アルフ(ゆる馬学)\n再生リスト→https://www.youtube.com/playlist?list=PLK6EnHiG_xHl6ByDYqxWZ6ILErJoL_Wyx\n\n○ マダカ\nIT企業のPM(プロジェクトマネージャー）\n2023年の天文学新相方オーディション後に別館に参加\n本業はマネジメントなので、別館でも登壇より運営が主戦場\nTwitter→https://twitter.com/madaka_madaka_\n再生リスト→https://www.youtube.com/playlist?list=PLK6EnHiG_xHlyUuK5x1ZFK7Sbm3rWEJpU\n\n■ゆる学徒ハウス別館ANNEXとは？\nhttps://sites.google.com/view/yurugakutoannex/\nメンバーがそれぞれ得意分野を持つ蘊蓄、雑学大好き集団。\n始まりはゆる言語学ラジオのオーディション企画、「ゆる学徒ハウス」。挑戦した中で落選するも、「語りたりない」者たちが集まって立ち上げたチャンネルです。\n知的にふざけながら、興味深い動画を発信していきます。\n主に対話型のラジオ形式コンテンツを投稿してます！\n\n※収録環境が未だ手探りなため、音声や画像の質が悪い場合があります。ご了承ください。\nまた、本コンテンツは学徒たちの手作りで運営しているため、本家様ほどのクオリティは出せないかもしれません。\nご意見、ご指摘、ご感想はコメント欄かこちらのフォームよりお願いいたします。\n\n■おたよりフォーム\nhttps://forms.gle/TgH8CQzU4bRerZCz5\n※最善を尽くしていますが、個人名を指定してのご質問やご要望には対応できない場合もあります。ご了承ください。\n\n■本家「ゆる言語学ラジオ」\nhttps://www.youtube.com/channel/UCmpkIzF3xFzhPez7gXOyhVg\n\n■ゆる学徒ハウス (本館)\nhttps://www.youtube.com/channel/UCayn-KD-Qjwa8ppQJ50bEAw\n\n【BGM提供】\n・フリーBGM・音楽素材MusMus様 https://musmus.main.jp/\n\n【目次】\n0:00:00 オープニング\n0:00:41 ゆる学徒×ゲーム\n0:06:40 ポケモンのたかさ\n0:09:51 ポニータは本当にポニー？\n0:09:12 ギャロップは競馬で勝てない\n0:25:24 シママは新種のシマウマ\n0:29:45 中シマウマ、外サラブレッド\n0:32:53 ドロバンコはロバすぎる\n0:37:03 バンバドロ重すぎだが軽すぎ\n0:40:58 ポケモンは英語名もおしゃれ\n0:42:33 伝説系のウマポケモン\n0:48:45 ゲームのおかげで仕事してる",
       "duration_iso8601": "PT52M2S",
       "duration_seconds": 3122,
@@ -75581,6 +75600,25 @@
       "id": "youtube:vNjr1fl048U",
       "title": "殴り合いの文化史-人はなぜ殴り合いを求めるのか？",
       "url": "https://www.youtube.com/watch?v=vNjr1fl048U",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
+      "description": "元動画↓\nhttps://youtu.be/2wBH1wJANAc\nニセ警察は、どう騙してくるのか？【実演】",
+      "duration_iso8601": "PT35S",
+      "duration_seconds": 35,
+      "like_count": 0,
+      "published_at": "2026-12-07T09:00:14Z",
+      "statistics_fetched_at": "2026-12-07T12:11:49.572186Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/vP3SxJgHxqk/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 864,
+      "id": "youtube:vP3SxJgHxqk",
+      "title": "偽警察詐欺の被害者、最多は30代",
+      "url": "https://www.youtube.com/watch?v=vP3SxJgHxqk",
       "kind": "video",
       "platform": "youtube",
       "provenance": "unknown",
@@ -97286,6 +97324,10 @@
       "program_id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw"
     },
     {
+      "item_id": "youtube:eeofuQJxlU4",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
       "item_id": "youtube:ef-9lbWetp8",
       "program_id": "youtube-channel:UCpIKXghW7Z1vwyBmWXgrcBQ"
     },
@@ -101916,6 +101958,10 @@
     {
       "item_id": "youtube:vNjr1fl048U",
       "program_id": "youtube-channel:UC6pDJs3tlf2iw-t4JaG7Qsg"
+    },
+    {
+      "item_id": "youtube:vP3SxJgHxqk",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:vPD7k8Y7G5g",
