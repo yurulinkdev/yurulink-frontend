@@ -37797,6 +37797,25 @@
       "status": "published"
     },
     {
+      "description": "【成蹊大学国際共創学部の情報はコチラ！】 https://www.seikei.ac.jp/university/newfaculty/\n【成蹊気象観測所の情報はコチラ！】https://www.seikei.ac.jp/gakuen/esd/obs/\n【成蹊大学の入試情報サイトはコチラ！】https://www.seikei.ac.jp/university/s-net/\nPR 提供：成蹊大学\n\n気温観測のデータがない年の気温も当てられる！？歴史と科学の両面から推測する、”歴史気候学”の専門家に聞きました！\n\n【目次】 \n00:00 古文書から気候を復元する\n08:23 出島の気温データはオランダにあった\n15:20 シーボルトの汚いやり口？\n16:50 歴史学者とのコラボレーション\n20:43 成蹊学園に眠る100年分の気象データ\n24:55 国際共創学部でフィールドワークに行こう\n\n【参考文献】\n◯歴史気候学研究の現状と展望 ―歴史気候記録と古気象観測記録のデータバンク構築に向けて―\nhttp://hist-geo.jp/img/archive/267_001.pdf\n\n◯東京における江戸時代以降の気候変動\nhttps://www.jstage.jst.go.jp/article/jgeography/122/6/122_122.1010/_article/-char/ja/\n\n◯歴史資料から復元する気候変動\nhttps://www.teikokushoin.co.jp/files/news2/common/%E5%BA%83%E5%A0%B1%E5%AE%A4/ChiReKo/2025/2025-2/10_hsggbl_2025_09_p28_29.pdf\n\n◯幕末期（1859～1862年）のロシア領事館における気象観測記録と気象庁データの均質化にもとづく函館の気温の長期変動\nhttps://www.jstage.jst.go.jp/article/hgs/89/1/89_20/_article/-char/ja/\n\n◯成蹊気象観測所創設地での気象データを調べる\nhttps://www.seikei.ac.jp/gakuen/esd/column29_miyashitazaiki.pdf\n\n◯成蹊気象観測所発祥の地における気象庁検定機器による再観測\nhttps://seikei.repo.nii.ac.jp/records/2001504\n\n◯100年前から続く紙の観測記録、デジタル化に挑む 東京・成蹊学園\nhttps://www.asahi.com/articles/ASTBB0CPNTBBOXIE01PM.html\n\n◯気候変動を多様なデータで読み解く―東京の過去・現在・未来―\nhttps://www.seikei.ac.jp/universit",
+      "duration_iso8601": "PT31M21S",
+      "duration_seconds": 1881,
+      "like_count": 8,
+      "published_at": "2026-12-14T07:00:05Z",
+      "statistics_fetched_at": "2026-12-14T07:06:01.759924Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/N25RkdTtX4o/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 125,
+      "id": "youtube:N25RkdTtX4o",
+      "title": "200 年前の気温を当てろ！【歴史気候学】",
+      "url": "https://www.youtube.com/watch?v=N25RkdTtX4o",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "算数は得意だったのに数学がまるでダメだった住職が、数学の極意を学びます。講師は、京大院卒の藤井亮輔先生です。\n\n【目次】\n0:00 算数と数学の違いとは？\n3:17 例題編：親子の年齢差（1次方程式）\n4:24 「勘」から式を導こう！\n8:49 実践編：大人と子供の入場料（連立方程式）\n13:03 住職の素朴でトホホな疑問\n15:19 ちゃんと勉強しよう\n\n【まちの寺子屋CoCo 各種WEBサイト】\nInstagram：https://www.instagram.com/terakoyacoco/\nX：https://twitter.com/CoCo_terakoya\nWEB：https://tera-coco.jp/\n\n【藤井亮輔プロフィール】\n京都大学/大学院で情報学を浅く学ぶ。ゆる天文学ラジオの聞き手。舞台俳優としても活動中。水泳、クイズ、大喜利が好き。\nX→ https://twitter.com/top_of_the_fuji\nnote（毎週水曜更新）→ https://note.com/fuzuir\n個人YouTube→ https://www.youtube.com/@top_of_the_fujii_in_game\n\n【田口開途プロフィール】\n埼玉の真言宗寺院、新雲泉寺の住職。住職なのに社内分業でお祈り業務を外れ、経営と広報担当になった。\n『煩悩どこまでも』では画面外からの茶々入れ担当。無駄に多趣味。\nX→https://twitter.com/kaito_tera\nnote（毎週火曜更新）→https://note.com/kaito_bondoko\n個人YouTube→youtube.com/@kaito_tera\n\n【姉妹チャンネル】\n◯煩悩どこまでも  youtube.com/@bon-doko\n\n【SE提供】\n・効果音ラボ様 https://soundeffect-lab.info/",
       "duration_iso8601": "PT16M12S",
       "duration_seconds": 972,
@@ -111657,6 +111676,10 @@
     {
       "item_id": "youtube:N1YWmN7MSy8",
       "program_id": "youtube-channel:UCY2jjipyCL5JAqiqqHGQt-g"
+    },
+    {
+      "item_id": "youtube:N25RkdTtX4o",
+      "program_id": "youtube-channel:UCzanjpS0bGjd6Ccu2imcKqw"
     },
     {
       "item_id": "youtube:N2GU-Nln4y8",
