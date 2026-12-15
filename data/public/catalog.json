@@ -57568,6 +57568,25 @@
       "status": "published"
     },
     {
+      "description": "2026年を振り返るライブです。いつものスタジオでなく、堀元の自宅（タワマン！）からゆるくお届けします。酒飲みながらダラダラ話すので、酒飲みながらダラダラ聞いてください。\n「PODCAST AWARDS大賞受賞」「その流れでオールナイトニッポンPodcastのパーソナリティをやった」「デカい単独イベント”Radioisotope”実施して疲れ切った」など、今年あったことを色々振り返ります。\n\n【ゆる言語学ラジオ単独公演「Radioisotope」DVD BOX】\nhttps://www.valuebooks.jp/bp/VS0063313273\n※アーカイブ動画の視聴権つき&大量の特典映像がついてきます！\n\n【アーカイブ動画のみご購入はこちら】\nhttps://note.com/yurugakuto/n/nc533712604cb",
+      "duration_iso8601": "P0D",
+      "duration_seconds": 0,
+      "like_count": 0,
+      "published_at": "2026-12-15T09:07:38Z",
+      "statistics_fetched_at": "2026-12-15T09:11:27.976581Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/_-Ojft1F9dQ/default.jpg?v=6b21035c",
+      "video_format": "live",
+      "video_format_source": "youtube_live_streaming_details",
+      "view_count": 0,
+      "id": "youtube:_-Ojft1F9dQ",
+      "title": "2026年を振り返るライブ【in 堀元のタワマン】",
+      "url": "https://www.youtube.com/watch?v=_-Ojft1F9dQ",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "https://www.youtube.com/watch?v=5QYQbzVSXTI\nrightはなぜ「右」も「権利」も表すのか？\n4:37~",
       "duration_iso8601": "PT56S",
       "duration_seconds": 56,
@@ -116167,6 +116186,10 @@
     {
       "item_id": "youtube:ZyMDkBcVkNQ",
       "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
+      "item_id": "youtube:_-Ojft1F9dQ",
+      "program_id": "youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg"
     },
     {
       "item_id": "youtube:_-jvWhKeOKA",
