@@ -61827,6 +61827,25 @@
       "status": "published"
     },
     {
+      "description": "元動画\nhttps://youtu.be/Ou964xyOsDs?si=MDZCvVyEmowHDbJH\n霊感商法の手口とは？",
+      "duration_iso8601": "PT1M1S",
+      "duration_seconds": 61,
+      "like_count": 4,
+      "published_at": "2026-12-17T22:00:15Z",
+      "statistics_fetched_at": "2026-12-17T22:49:54.795859Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/bVenVN72oag/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 324,
+      "id": "youtube:bVenVN72oag",
+      "title": "健全な信仰とマインドコントロールの境界線",
+      "url": "https://www.youtube.com/watch?v=bVenVN72oag",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "このチャンネルは「クリスマスの星は\"夏の星座\"」「地球以外に住むならどの惑星？」などの身近なトピックからはゆるく楽しく天文学の話をするラジオです。\n\nチャンネル登録はこちら\n  @yurutenmon  \n\n【オススメの過去動画】\n〇星座に興味がある方\n「クリスマスの星」は\"夏\"の大三角の中にある？冬なのに？#1\nhttps://youtu.be/03tcrym0u40\n\n〇神話に興味がある方\nおうし座はゼウス座だし、わし座もゼウス座【ゼウスの星座が多すぎる1】#3\nhttps://youtu.be/TGYa7UukAHM\n\n〇惑星に興味がある方\n地球から移住したい人必見！オススメ惑星物件を紹介します【金星は暖かい】#5\nhttps://youtu.be/jJslNjSBv8Q\n\n【おたよりフォーム】\nhttps://forms.gle/DV55XfTE4q52VsUU6\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【越山嘉祈プロフィール】\n大阪大学基礎工学部在学。専門は情報科学。個人でもYouTubeチャンネルを２つ管理しており、TRPG配信を主な生業としている。\nTwitter→https://twitter.com/tabehoJ\nYouTube→https://www.youtube.com/@h-koshiyama\nYouTube→https://www.youtube.com/@ichibanboshi-studio\n\n【夏生嵐彩プロフィール】\n東京学芸大学卒。書道家・水墨画家。\n文字を書くことと教えることがしごと。日本に優しい文字のテロを仕掛けたい。猫とお酒とダンスが趣味。\n\n●twitter→https://twitter.com/Natsuki_Arts\n●instagram→https://www.instagram.com/ransai.jp\n●書道エンタメYouTubeチャンネル【パクパク書道】https://www.youtube.com/channel/UCX3E9sOROBlY2lFC1RqFFhw\n\n●神楽坂の書道・水墨画教室「墨サロン」【公式サイト】\nhttps://sumisalon.com/\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒ハウス (https://www.youtube.com/@yurugakuto)\n◯ゆるコンピュータ科学ラジオ (https://www.youtube.com/@yurucom)\n◯ゆる音楽学ラジオ(https://www.youtube.com/@yuruongaku)\n◯ゆる民俗学ラジオ (https://www.youtube.co",
       "duration_iso8601": "PT1M",
       "duration_seconds": 60,
@@ -117532,6 +117551,10 @@
     {
       "item_id": "youtube:bV058jE8RVw",
       "program_id": "youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg"
+    },
+    {
+      "item_id": "youtube:bVenVN72oag",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:bWHWgH222lA",
