@@ -16549,6 +16549,25 @@
       "status": "published"
     },
     {
+      "description": "元動画\nhttps://youtu.be/p1GTc_l15WM?si=43pOL63YohMgyWvk\nこれが違法！？酒税法クイズ",
+      "duration_iso8601": "PT1M22S",
+      "duration_seconds": 82,
+      "like_count": 2,
+      "published_at": "2026-12-18T22:00:34Z",
+      "statistics_fetched_at": "2026-12-18T22:30:03.826665Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/9IwL5WL-A2g/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 334,
+      "id": "youtube:9IwL5WL-A2g",
+      "title": "サングリアは実は違法",
+      "url": "https://www.youtube.com/watch?v=9IwL5WL-A2g",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "全4回に渡る助数詞シリーズのフィナーレ。「英語ではカラスの群れを\"殺人\"で数える」や、「助数詞が3つしかない外国語」などの事例を見た後、「助数詞はゲルニカ」という結論に至ります。信じるか信じないかは、あなた次第です…。\n\n【目次】\n0:00 「助数詞はゲルニカ」。長大シリーズの結論。\n0:49 海外の助数詞事例。エースで4番でキャプテンの助数詞\n5:42 英語の助数詞。カラスの群れは「殺人」で数える\n8:15 日本語にbeef（牛肉）という単語がない理由\n9:09 助数詞と冠詞は表裏一体？\n15:26 助数詞は絵画。『数え方の辞典』は画集\n\n【参考文献のリンク】\n○数え方の辞典 \nhttps://amzn.to/3i6wF4S\n今回の種本。\n\n○日本の助数詞に親しむ―数える言葉の奥深さ― https://amzn.to/36xav6Q\n○数え方でみがく日本語 (ちくまプリマー新書(018)) https://amzn.to/3hx2TYe\n「数え方の辞典」を書いた助数詞の研究者・飯田朝子先生による単著。辞書読むまではいかないけどちょっと興味湧いた人はここから。\n\n○絵で見る「もの」の数え方 \nhttps://amzn.to/3i2CQaf\n「数え方の辞典」の監修を務めた町田健先生の本。1ページ1助数詞。うんちく多め。「これ、こうやって数えるんだ！」っていう雑学を仕入れたいならこちらを。\n\n○日本人なら知っておきたい! モノの数え方えほん\nhttps://amzn.to/3k8FgGX\n上の町田先生による絵本。お子さんに助数詞の面白さを伝えたい場合はこちらをどうぞ。\n\n○もし「右」や「左」がなかったら―言語人類学への招待 (ドルフィン・ブックス) \nhttps://amzn.to/2VpT3yz\n\n\n【Twitterあるよ！】\nゆる言語学ラジオのTwitterアカウントがあるので、是非フォローしてください！面白語源ネタなどが流れてきてあなたの知識欲が満たされます。\n→https://twitter.com/yuru_gengo\n\n【おたよりフォーム】\nhttps://forms.gle/mTGM7A9QNqgjZMgN7\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\nyurugengo@gmail.com\n\n【堀元見プロフィール】\n慶應義塾大学理工学部卒。専門は情報工学。WEBにコンテンツを作り散らかすことで生計を立てている。現在の主な収入源は「アカデミックに人の悪口を書くnote有料マガジン」。\nTwitter→https://twitter.com/kenhori2\nnoteマガジン→https://note.com/kenhori2/m/m125fc4524aca\n個人YouTube→https://www.youtube.",
       "duration_iso8601": "PT23M21S",
       "duration_seconds": 1401,
@@ -107830,6 +107849,10 @@
     {
       "item_id": "youtube:9IisTq1tqLk",
       "program_id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw"
+    },
+    {
+      "item_id": "youtube:9IwL5WL-A2g",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:9J7kyciQI3E",
