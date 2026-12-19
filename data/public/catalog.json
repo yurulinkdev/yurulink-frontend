@@ -70505,6 +70505,25 @@
       "status": "published"
     },
     {
+      "description": "元動画\nhttps://youtu.be/p1GTc_l15WM?si=43pOL63YohMgyWvk\nこれが違法！？酒税法クイズ",
+      "duration_iso8601": "PT2M22S",
+      "duration_seconds": 142,
+      "like_count": 7,
+      "published_at": "2026-12-19T22:00:34Z",
+      "statistics_fetched_at": "2026-12-19T23:13:58.142658Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/gtrwmAbXwrI/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 825,
+      "id": "youtube:gtrwmAbXwrI",
+      "title": "「これはみりんです」で税金6分の1",
+      "url": "https://www.youtube.com/watch?v=gtrwmAbXwrI",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【PR】Surfshark\nゆる天文学ラジオ: https://surfshark.com/yurutenmon  にアクセスするか、チェックアウト時にコード [yurutenmon] を使用すると、Surfshark VPN が4か月分追加されます！\n\n宇宙空間で宇宙線を回避する画期的な方法とは…？\n\n【目次】\n00:00 宇宙空間で宇宙線を回避する方法\n01:59 宇宙線に当たると何が大変なの？\n06:44 放射線を食べる菌\n13:05 菌はどこにいた？\n17:10 宇宙で菌を使いこなすには？\n21:25 VPNで海外のコンテンツを楽しもう！\n\n【参考文献】\n○bioRxiv　A Self-Replicating Radiation-Shield for Human Deep-Space Exploration: Radiotrophic Fungi can Attenuate Ionizing Radiation aboard the International Space Station\nhttps://www.biorxiv.org/content/10.1101/2020.07.16.205534v1.full\n\n【ゆる天文学ラジオ書店】\nhttps://www.valuebooks.jp/shelf-items/folder/a464589d2b8de6f\n\n【ゆる天文学ラジオ公式グッズ】\nhttps://www.valuebooks.jp/shelf-items/folder/b066f8d9161cc4b\n\n【サポーターコミュニティはこちら】\nhttps://yurugakuto.com/tenmon\n\n【おたよりフォーム】\nhttps://forms.gle/DV55XfTE4q52VsUU6\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【越山嘉祈プロフィール】\n大阪大学基礎工学部卒。専門は情報科学。個人でもYouTubeチャンネルを２つ管理しており、TRPG配信を主な生業としている。\nTwitter→https://twitter.com/tabehoJ\nYouTube→https://www.youtube.com/@h-koshiyama\nYouTube→https://www.youtube.com/@ichibanboshi-studio\n\n【藤井亮輔プロフィール】\n京都大学/大学院で情報学を浅く学ぶ。舞台俳優としても活動中。水泳、クイズ、大喜利が好き。\nTwitter⇨ https://x.com/top_of_the_fuji\nnote（毎週水曜更新）⇨ https://note.com/fuzuir\n個人YouTube⇨ https://www.youtu",
       "duration_iso8601": "PT24M34S",
       "duration_seconds": 1474,
@@ -119876,6 +119895,10 @@
     {
       "item_id": "youtube:gsSRUL97ido",
       "program_id": "youtube-channel:UCJoADcndaywTQBwxXksnybg"
+    },
+    {
+      "item_id": "youtube:gtrwmAbXwrI",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:gu9swOJ5Yk8",
