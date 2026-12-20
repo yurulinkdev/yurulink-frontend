@@ -56484,6 +56484,25 @@
       "status": "published"
     },
     {
+      "description": "【原稿執筆会とは】\nゆる学徒カフェで、原稿や仕事、編み物など、各自が持ち寄った作業を進める会です。店長の黒川と副店長の谷口もステージで原稿を書きながら、行き詰まったことや発見したことをときどき話します。配信をご覧の方も、手元の作業をしながらお楽しみください。\n\n【出演者】\n黒川（ゆる民俗学ラジオ）\n谷口（ゆる学徒カフェ・副店長）\n\n【時間】\n2027年1月27日（水）\n開場 19:00／配信・開演 19:30／終了予定 22:00\n\n【会場】\nゆる学徒カフェ（池袋駅C3出口前）\n\nイベント詳細\nhttps://kenhori2.notion.site/424872fe729b80b99d10cf236c25eb71",
+      "duration_iso8601": "P0D",
+      "duration_seconds": 0,
+      "like_count": 0,
+      "published_at": "2026-12-20T07:27:10Z",
+      "statistics_fetched_at": "2026-12-20T07:35:29.957493Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/YwDpeQkQ5x4/default.jpg?v=6b278350",
+      "video_format": "live",
+      "video_format_source": "youtube_live_streaming_details",
+      "view_count": 0,
+      "id": "youtube:YwDpeQkQ5x4",
+      "title": "睦月の原稿執筆会",
+      "url": "https://www.youtube.com/watch?v=YwDpeQkQ5x4",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "#shorts \nより多くの方へお届けするため、チンパンジー語でお送りしています。\n\n※収録環境が未だ手探りなため、音声や画像の質が悪い場合があります。ご了承ください。\nまた、本コンテンツは学徒たちの手作りで運営しているため、本家様ほどのクオリティは出せないかもしれません。\nご意見、ご指摘、ご感想はコメント欄かこちらのフォームよりお願いいたします。\n\nおたよりフォーム\nhttps://forms.gle/TgH8CQzU4bRerZCz5\n※最善を尽くしていますが、個人名を指定してのご質問やご要望には対応できない場合もあります。ご了承ください。\n\n本家「ゆる言語学ラジオ」\nhttps://www.youtube.com/channel/UCmpkIzF3xFzhPez7gXOyhVg\n\nゆる学徒ハウス (本館)\nhttps://www.youtube.com/channel/UCayn-KD-Qjwa8ppQJ50bEAw\n\n【BGM提供】\n・フリーBGM・音楽素材MusMus様 https://musmus.main.jp/",
       "duration_iso8601": "PT57S",
       "duration_seconds": 57,
@@ -116877,6 +116896,10 @@
     {
       "item_id": "youtube:YvctxHnd1Fc",
       "program_id": "youtube-channel:UCMxjRDCIsW6do15AnMPRf1Q"
+    },
+    {
+      "item_id": "youtube:YwDpeQkQ5x4",
+      "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
     {
       "item_id": "youtube:YwxyBv1Mh54",
