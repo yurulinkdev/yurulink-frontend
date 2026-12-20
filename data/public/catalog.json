@@ -22864,6 +22864,25 @@
       "status": "published"
     },
     {
+      "description": "【PR：REVOLUT TECHNOLOGIES JAPAN株式会社】\n全世界8000万人以上の人が使っているRevolut！\n海外旅行や出張、留学時にRevolutカードなら150種類以上の通貨で簡単にお支払いができ、現地通貨もATMで引き出せます。不明瞭な手数料はありません。是非、皆さんも登録してみてください！\n\n◯お得なキャンペーンも実施しています！\n→ https://www.revolut.com/ja-JP/promo/inf2000-yuru-computer-radio-p7s\n\n◯詳細はRevolut公式ホームページ利用規約をご確認ください。\n→ https://www.revolut.com/ja-JP/legal/influencercashaward/\n\n【概要】\n銀行の手数料、高すぎませんか？ アプリで無料送金ができる時代に、銀行はなぜ高い送金手数料を取るのか。その本質に迫ります。\n\n【目次】\n0:00 銀行はなぜ法外な手数料を取る？\n1:01 PayPayの送金手数料が無料なワケ\n2:37 他行への送金は難しい\n7:12 全国の銀行を束ねる全銀システム\n11:44 海外送金はボリすぎ？\n21:11 銀行はインターネットに似てる\n26:29 世界的プラットフォームはないの？\n32:52 世界中に気楽に送金できる\n\n【参考文献】\n◯全銀ネット「全銀システムとは」 ( https://www.zengin-net.jp/zengin_system/ )\n\n◯楽天銀行「送金人に伝える情報」 ( https://www.rakuten-bank.co.jp/geo/incoming/flow-02.html )\n\n◯米下院金融サービス委員会 公聴会「Examining Facebook's Proposed Cryptocurrency and Its Impact on Consumers, Investors, and the American Financial System」 ( https://www.govinfo.gov/content/pkg/CHRG-116hhrg39740/html/CHRG-116hhrg39740.htm )\n\n◯Diem「Statement by Diem CEO Stuart Levey on the Sale of the Diem Group’s Assets to Silvergate」 ( https://www.diem.com/en-us/updates/stuart-levey-statement-diem-asset-sale/ )\n\n【サポーターコミュニティへの加入はこちらから！】\nhttps://yurugengo.com/support\n\n【親チャンネル：ゆる言語学ラジオ】",
+      "duration_iso8601": "PT38M5S",
+      "duration_seconds": 2285,
+      "like_count": 495,
+      "published_at": "2026-12-20T00:45:37Z",
+      "statistics_fetched_at": "2026-12-20T01:56:50.757364Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/D_XWjrrNEcU/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 13026,
+      "id": "youtube:D_XWjrrNEcU",
+      "title": "銀行の手数料はなぜ高いのか？",
+      "url": "https://www.youtube.com/watch?v=D_XWjrrNEcU",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "小さな塾を営むふたりが「人」について語るラジオです↓\nPodcast：https://podcasts.apple.com/jp/podcast/%E3%82%B4%E3%83%B3%E3%83%89%E3%83%A9%E3%81%AB%E3%82%86%E3%82%89%E3%82%8C%E3%81%A6/id1882648052\nYouTube：https://www.youtube.com/@gondola_yurayura\n\n■ゴンドラにゆられて\n小さな塾を営むふたりが、\n教育・生き方・人間関係についてゆるく語るラジオ『ゴンドラにゆられて』\n\n正解を出すことよりも、\n「問い続けること」「見方を増やすこと」を大切に対話しています。\n\n日常の中で感じる違和感やモヤモヤを、言葉にしながら、少しずつほどいていきます。\n少しだけ視界が開けるような雑談を。\n\n■出演\n今村駿斗（塾長）\n驚異のINFP・スノーボード・ドライブ・ピアノ・読書\n\n門野坂翔太（教育バカ）\nENFP・読書・アート・気にしぃ・プチ哲学\nカドnote｜https://note.com/carbon_edu",
       "duration_iso8601": "PT25M55S",
       "duration_seconds": 1555,
@@ -109491,6 +109510,10 @@
     {
       "item_id": "youtube:D_XVb_oOejo",
       "program_id": "youtube-channel:UCTlKWBfsrHX8CXQfZb8VvAQ"
+    },
+    {
+      "item_id": "youtube:D_XWjrrNEcU",
+      "program_id": "youtube-channel:UCpLu0KjNy616-E95gPx7LZg"
     },
     {
       "item_id": "youtube:DaSg3vuhjWs",
