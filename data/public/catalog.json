@@ -30476,6 +30476,25 @@
       "status": "published"
     },
     {
+      "description": "元動画\nhttps://youtu.be/p1GTc_l15WM?si=43pOL63YohMgyWvk\nこれが違法！？酒税法クイズ",
+      "duration_iso8601": "PT1M18S",
+      "duration_seconds": 78,
+      "like_count": 6,
+      "published_at": "2026-12-20T22:00:31Z",
+      "statistics_fetched_at": "2026-12-21T00:22:25.299295Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/ID6C6aag2QM/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 802,
+      "id": "youtube:ID6C6aag2QM",
+      "title": "発泡酒が生まれた本当の理由",
+      "url": "https://www.youtube.com/watch?v=ID6C6aag2QM",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "概要欄\n2周年…長かったのか短かったのか…\n今後ともゆるくやっていきますんでよろしくお願いします！\n\nはる（画面右）　学部３年　今日小テストの範囲を間違えて全滅\nトオル（画面中央）　社会人2年目　\nパソコンもiPhoneも買ったからガチ金欠　\n\nhttps://x.com/toru_0727?s=21&t=VOsqCDxfP8Xs9ZymVG0h8Q\n\nヴィン（画面左）　学部３年\n最近の自炊では焼きそばしか作っていません\n\nhttps://www.instagram.com/vicentekey_akira?igsh=dzhsYXozN29naGtj&utm_source=qr",
       "duration_iso8601": "PT56M52S",
       "duration_seconds": 3412,
@@ -79761,6 +79780,25 @@
       "status": "published"
     },
     {
+      "description": "Spider-Man, Batman, Superman, Deadpool and more: follow comic-book heroes in the spotlight. Watch monthly English Wikipedia article views for 26 selected entries, 2015-07 to 2026-09.\n\nThe monthly lead changes 73 times, with 20 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, s",
+      "duration_iso8601": "PT2M21S",
+      "duration_seconds": 141,
+      "like_count": 0,
+      "published_at": "2026-12-21T00:00:16Z",
+      "statistics_fetched_at": "2026-12-21T00:22:25.299295Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/mUKvlMIk3mc/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:mUKvlMIk3mc",
+      "title": "Which Superhero Stole the Spotlight?",
+      "url": "https://www.youtube.com/watch?v=mUKvlMIk3mc",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "『ビジネス書を１００冊読んで教えをまとめてみた』\n的な本を書くためにビジネス書を１００冊読むプロセスを公開する\nプロセスエコノミーの実践。\n\nビジネス書をひたすら読んで、教えを抽出してスプレッドシートにまとめていくライブ配信の切り抜きです。\n\n企画の概要は第１回から⇒https://www.youtube.com/watch?v=uvCiLwERNPg\n\nライブ配信はこちら⇒https://www.youtube.com/watch?v=qwZRTCz_S30&t=2s\n\n億を稼ぐ人の考え方（著：中野祐治)\nhttps://amzn.to/3E8jQ4o",
       "duration_iso8601": "PT5M55S",
       "duration_seconds": 355,
@@ -111332,6 +111370,10 @@
       "program_id": "youtube-channel:UCf7Wv6Htk1YIia51S_yTFcQ"
     },
     {
+      "item_id": "youtube:ID6C6aag2QM",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
       "item_id": "youtube:IDXidCnja-Q",
       "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
@@ -122086,6 +122128,10 @@
     {
       "item_id": "youtube:mSa0B9I8yhE",
       "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
+    },
+    {
+      "item_id": "youtube:mUKvlMIk3mc",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:mUcLQJq6UME",
