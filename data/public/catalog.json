@@ -41658,6 +41658,25 @@
       "status": "published"
     },
     {
+      "description": "元動画↓\nhttps://youtu.be/t-obUDsqWFs\n【検証】俳優経験者は、ヤラセできるのか？",
+      "duration_iso8601": "PT52S",
+      "duration_seconds": 52,
+      "like_count": 0,
+      "published_at": "2026-12-21T22:00:28Z",
+      "statistics_fetched_at": "2026-12-21T22:05:49.002836Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/PDKcK6f_Qd0/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 8,
+      "id": "youtube:PDKcK6f_Qd0",
+      "title": "景品が純金2340万円",
+      "url": "https://www.youtube.com/watch?v=PDKcK6f_Qd0",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "遊ぶ～～～～～！！！！\n\n【Twitter】\nhttps://twitter.com/tabehoJ",
       "duration_iso8601": "PT2H46M53S",
       "duration_seconds": 10013,
@@ -113979,6 +113998,10 @@
     {
       "item_id": "youtube:PCt0951IN0M",
       "program_id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw"
+    },
+    {
+      "item_id": "youtube:PDKcK6f_Qd0",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:PDn3u_5Wj_I",
