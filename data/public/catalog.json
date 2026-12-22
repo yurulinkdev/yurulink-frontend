@@ -46343,6 +46343,25 @@
       "status": "published"
     },
     {
+      "description": "元動画↓\nhttps://youtu.be/t-obUDsqWFs\n【検証】俳優経験者は、ヤラセできるのか？",
+      "duration_iso8601": "PT45S",
+      "duration_seconds": 45,
+      "like_count": 0,
+      "published_at": "2026-12-22T22:00:17Z",
+      "statistics_fetched_at": "2026-12-22T22:26:21.121501Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/S5AAXAx_s1s/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 209,
+      "id": "youtube:S5AAXAx_s1s",
+      "title": "やらせをやると関西弁になる理由",
+      "url": "https://www.youtube.com/watch?v=S5AAXAx_s1s",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "https://www.youtube.com/watch?v=5VJA9V34iy4\n「ます」は死にかけている\n23:39 ～",
       "duration_iso8601": "PT56S",
       "duration_seconds": 56,
@@ -115155,6 +115174,10 @@
     {
       "item_id": "youtube:S1wu9L20pNI",
       "program_id": "youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg"
+    },
+    {
+      "item_id": "youtube:S5AAXAx_s1s",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:S5JrI6Amh3w",
