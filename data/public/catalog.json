@@ -100358,6 +100358,25 @@
       "status": "published"
     },
     {
+      "description": "元動画↓\nhttps://youtu.be/t-obUDsqWFs\n【検証】俳優経験者は、ヤラセできるのか？",
+      "duration_iso8601": "PT39S",
+      "duration_seconds": 39,
+      "like_count": 0,
+      "published_at": "2026-12-22T03:00:31Z",
+      "statistics_fetched_at": "2026-12-22T03:16:52.747730Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/zhOh7OxBXO4/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 117,
+      "id": "youtube:zhOh7OxBXO4",
+      "title": "オムライスに魔法陣を描かれた",
+      "url": "https://www.youtube.com/watch?v=zhOh7OxBXO4",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "今回は、お互いの「イップスなこと」を持ち寄って、あれこれ語り合いました！今までは難なくできていたことが急にできなくなる、イップス。ヴィンの「深刻」な症状を皮切りに、お二人からもお話を伺いました！最後にはプリキュアからとあるエピソードを引用し、イップス解消の鍵を掴む、、、かも！？　いつにも増してゆる〜い雰囲気でお楽しみください。\n\n\n\n出演者紹介\n\nはる（画面右）　学部二年　　収録遅刻しました\n\nトオル（画面中央）　社会人一年目（キリスト教学科卒）　最近食欲が落ち着いてきました\n\n　　　　　　　　　X（twitter）　　@Toru_0727\n\nヴィン（画面左）　学部二年　「そんぐらい」を「ソングライン」と聞き間違えがち",
       "duration_iso8601": "PT39M44S",
       "duration_seconds": 2384,
@@ -126802,6 +126821,10 @@
     {
       "item_id": "youtube:zh6NDQzh4KY",
       "program_id": "youtube-channel:UCbjiCps4XpZNTvZDM3tWV0g"
+    },
+    {
+      "item_id": "youtube:zhOh7OxBXO4",
+      "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
     },
     {
       "item_id": "youtube:ziSzEAAKFa4",
