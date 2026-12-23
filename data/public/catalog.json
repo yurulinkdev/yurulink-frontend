@@ -5995,6 +5995,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on celebrity chefs. Watch monthly English Wikipedia article views for 23 selected entries, 2018-11 to 2026-09.\n\nThe monthly lead changes 29 times, with 6 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening",
+      "duration_iso8601": "PT1M41S",
+      "duration_seconds": 101,
+      "like_count": 0,
+      "published_at": "2026-12-23T00:00:14Z",
+      "statistics_fetched_at": "2026-12-23T02:41:56.983013Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/2eZPVi2_nlQ/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:2eZPVi2_nlQ",
+      "title": "Which Celebrity Chef Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=2eZPVi2_nlQ",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "巷で囁かれる数々のセールステクニック。それって本当に効果あるの？3万5000事例を調べた研究結果からその本質を探ります。\n\n【目次】\n0:00 セールスの研修の効果\n3:43 扱いの難しいテクニック\n9:27 客を急かすのは有効？\n18:49 負けを認めない人たち\n21:28 なぜ小手先のテクニックを信じてしまうのか\n23:59 ヒトは勝手に喋る\n27:41 趣味の話はすぐに切り上げろ！\n30:40 高いものはひとりで買えない\n36:32 全部ウソでした\n39:43 人を舐めるな\n\n\n【ゆる学徒フェス・アーカイブ動画販売URL】\nhttps://note.com/yurugakuto/n/n2465ff7f51f7\n\n【チケット販売中のゆる学徒カフェのイベント】\n○水無月の原稿執筆会\n　・6/18 19:30開演\n　https://kenhori2.notion.site/1f2872fe729b8028b073fb0af184aeea?pvs=143\n\n○脱エアプ！古典名作映画鑑賞会！『ナイト・オブ・ザ・リビングデッド』\n　・6/26 19:30開演\n　https://kenhori2.notion.site/1f2872fe729b808dbda0c2a4277a4a40?pvs=143\n\n【アーカイブ動画の販売はこちら！】\nhttps://kenhori2.notion.site/014031eb9afc49a4ac2ca0a11f985d79?v=748dc92ff56643278b3d2320d7b8021e\n\n【ゆる学徒カフェ ホームページ】\nhttps://yurugakuto.studio.site/\n※ スタジオ予約はこちらから！\n\n【応援先】\n〇LINE\n「ken777nate」\n〇銀行口座\n楽天銀行 第三営業支店（店番253） 普通7282595 株式会社pedantic\n\n【ポートフォリオ送付先】\ntaniguchi@pedantic.jp\n\n【お仕事依頼はこちら！】\n⁠info@pedantic.jp⁠\n\n【参考文献リスト】\n◯ゆる学徒ラジオ系列すべての公式グッズ\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ https://www.youtube.com/@yurugengo\n◯ゆるコンピュータ科学ラジオ https://www.youtube.com/@yurucom\n◯ゆる哲学ラジオ  https://www.youtube.com/@yurutetsugaku\n◯ゆる生態学ラジオ https://www.youtube.com/@yuruseitai\n◯ゆる民俗学ラジオ https://www.youtube",
       "duration_iso8601": "PT41M10S",
       "duration_seconds": 2470,
@@ -106358,6 +106377,10 @@
     {
       "item_id": "youtube:2eMZCLoJovY",
       "program_id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw"
+    },
+    {
+      "item_id": "youtube:2eZPVi2_nlQ",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:2fboYqwLP5c",
