@@ -14355,6 +14355,25 @@
       "status": "published"
     },
     {
+      "description": "Despacito, Bohemian Rhapsody, Blinding Lights and more: follow hit-song attention. Watch monthly English Wikipedia article views for 30 selected entries, 2015-09 to 2026-09.\n\nThe monthly lead changes 55 times, with 23 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search cou",
+      "duration_iso8601": "PT2M19S",
+      "duration_seconds": 139,
+      "like_count": 0,
+      "published_at": "2026-12-25T00:00:01Z",
+      "statistics_fetched_at": "2026-12-25T00:47:54.307424Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/7pNuZguWJq0/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:7pNuZguWJq0",
+      "title": "Which Hit Song Stole the Spotlight?",
+      "url": "https://www.youtube.com/watch?v=7pNuZguWJq0",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "このチャンネルはゆる言語学ラジオ・ゆるコンピュータ科学ラジオの公認切り抜きチャンネルです。\n\n【ゆる言語学ラジオ 本家チャンネル】  \nhttps://www.youtube.com/@yurugengo\n\n【ゆるコンピュータ科学ラジオ 本家チャンネル】  \nhttps://www.youtube.com/@yurucom\n\n\n元動画\n00:00 意図せずメタ認知が暴走する悲しき怪物【ミーム提案委員会2】＃71\nhttps://www.youtube.com/watch?v=sj7eer2tArs\n\n01:55 公開収録をやったらイキリ発言を晒し合う戦いになった【公開収録】#104\nhttps://www.youtube.com/watch?v=2AxuPKW8aUw\n\n03:43 年末だから、夢を語っても許されるよね？【雑談回】#190\nhttps://www.youtube.com/watch?v=GO-v6xLxonk\n\n04:41 【実績2000本超】凄腕CMプランナーと広告コピーを読む回 #309\nhttps://www.youtube.com/watch?v=Q_fzi549krA\n\n05:23 激動の1年を振り返るライブ【全国ツアー後夜祭】\nhttps://www.youtube.com/watch?v=l2RkHuzECQ0\n\n06:39 Lispはなぜ狂信者を生むのか_ その答えは、奇妙な出自。【ポール・グレアム3】#112\nhttps://www.youtube.com/watch?v=yEGq9rYvDmA\n\n08:20 意図せずメタ認知が暴走する悲しき怪物【ミーム提案委員会2】＃71\nhttps://www.youtube.com/watch?v=sj7eer2tArs\n\n08:56 意図せずメタ認知が暴走する悲しき怪物【ミーム提案委員会2】＃71\nhttps://www.youtube.com/watch?v=sj7eer2tArs\n\n09:23 電気通信の歴史は、神父の残酷な実験から始まる。#151\nhttps://www.youtube.com/watch?v=ZglgQr9Om-Q\n\n09:58 LINEをすぐ返せない人の心理を考えよう #359\nhttps://www.youtube.com/watch?v=afDWJlu7w5s\n\n10:58 激動の1年を振り返るライブ【全国ツアー後夜祭】\nhttps://www.youtube.com/watch?v=l2RkHuzECQ0\n\n11:34 「神」に変わる褒め言葉。ラブホテル清掃員が生んだ新表現【おたより回】#310\nhttps://www.youtube.com/watch?v=ocIOoXuc0Cs\n\n12:57 自分がない。社会に適合しすぎる男の悲劇。\nhttps:/",
       "duration_iso8601": "PT14M51S",
       "duration_seconds": 891,
@@ -108414,6 +108433,10 @@
     {
       "item_id": "youtube:7p7pcQ7LaOY",
       "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
+    },
+    {
+      "item_id": "youtube:7pNuZguWJq0",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:7r341TEGw08",
