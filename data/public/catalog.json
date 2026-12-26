@@ -82136,6 +82136,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=_CJf4iJmhAk\n日常会話で「うん」は最大何連続するのか？データに基づいて答えを出す。【コーパス3】#295\n13:56~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT38S",
+      "duration_seconds": 38,
+      "like_count": 275,
+      "published_at": "2026-12-26T12:00:33Z",
+      "statistics_fetched_at": "2026-12-26T16:50:02.315700Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/nTIlVfvnbKM/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 28422,
+      "id": "youtube:nTIlVfvnbKM",
+      "title": "不自然なあいづち",
+      "url": "https://www.youtube.com/watch?v=nTIlVfvnbKM",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "月の起源に関する、ある興味深い研究をご紹介します…\n\n４番組合同イベント「ゆる年くる年」のチケット詳細はこちら！！\nhttps://pedantic.zaiko.io/e/yuru2025fest\n\n【目次】\n00:00 月はどうやってできたの？\n02:13 月人工天体説\n04:56 かつて有力だった3つの説【月の起源】\n10:24 月は、宇宙人が作った宇宙船だった！？\n20:56 アルテミス計画で、何かが分かる？\n22:57 宇宙のロマンは否定できない\n24:03 「ゆる年くる年」チケット発売中！\n\n【参考文献】\n○『月人工天体説』　大陸書房\n\n○ https://www.nationalgeographic.com/science/article/massive-blob-discovered-moon-surface\n\n○ https://www.nature.com/articles/s41586-025-09582-y\n\n【ゆる天文学ラジオ書店】\nhttps://www.valuebooks.jp/shelf-items/folder/a464589d2b8de6f\n\n【ゆる天文学ラジオ公式グッズ】\nhttps://www.valuebooks.jp/shelf-items/folder/b066f8d9161cc4b\n\n【サポーターコミュニティはこちら】\nhttps://yurugakuto.com/tenmon\n\n【おたよりフォーム】\nhttps://forms.gle/DV55XfTE4q52VsUU6\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【越山嘉祈プロフィール】\n大阪大学基礎工学部卒。専門は情報科学。個人でもYouTubeチャンネルを２つ管理しており、TRPG配信を主な生業としている。\nTwitter→https://twitter.com/tabehoJ\nYouTube→https://www.youtube.com/@h-koshiyama\nYouTube→https://www.youtube.com/@ichibanboshi-studio\n\n【藤井亮輔プロフィール】\n京都大学/大学院で情報学を浅く学ぶ。舞台俳優としても活動中。水泳、クイズ、大喜利が好き。\nTwitter⇨ https://x.com/top_of_the_fuji\nnote（毎週水曜更新）⇨ https://note.com/fuzuir\n個人YouTube⇨ https://www.youtube.com/@top_of_the_fujii_in_game\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒カフェ",
       "duration_iso8601": "PT27M11S",
       "duration_seconds": 1631,
@@ -123528,6 +123547,10 @@
     },
     {
       "item_id": "youtube:nT5ofSyK9jw",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
+    },
+    {
+      "item_id": "youtube:nTIlVfvnbKM",
       "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
