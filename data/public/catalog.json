@@ -73410,6 +73410,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=m2u6qWGOWQo\n中国の謎ことわざを合体させて遊ぶ【唇亡びて歯亡びても舌存す】【ことわざ2】#158\n26:06~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT26S",
+      "duration_seconds": 26,
+      "like_count": 0,
+      "published_at": "2026-12-27T12:00:36Z",
+      "statistics_fetched_at": "2026-12-27T12:01:39.555829Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/hzjvOiKv7V8/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:hzjvOiKv7V8",
+      "title": "訳し直しても納得できないドイツのことわざ",
+      "url": "https://www.youtube.com/watch?v=hzjvOiKv7V8",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【今すぐ死亡予定者をチェックしよう！】\nhttps://www.valuebooks.jp/vbdg/\n\n【新グッズ】\npedanticロゴTシャツ（ホワイト）\nhttps://www.valuebooks.jp/bp/VS0063375024\n\npedanticロゴTシャツ（パープル）\nhttps://www.valuebooks.jp/bp/VS0063312715\n\npedanticイニシャルTシャツ（ホワイト）\nhttps://www.valuebooks.jp/bp/VS0063323562\n\npedanticイニシャルTシャツ（パープル）\nhttps://www.valuebooks.jp/bp/VS0063271320\n\npedanticのグッズ販売があまりにテキトウで怒られが発生しています。グッズ在庫を整理すべく提案された「デスゲーム経営」とは？その全貌がいま明らかに…！\n\n【目次】\n00:00 我々は雰囲気でグッズを売っている\n00:37 雰囲気で販売した弊害\n07:31 月1で新商品を出そう\n09:43 グッズの本質は生活を奪うこと？\n15:35 グッズ販売にディドロ効果を起こそう\n19:59 pedanticTシャツ販売開始\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【ゆる学徒ラジオ系列すべての公式グッズ】\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【実店舗プロジェクト：ゆる学徒カフェ】\nhttps://www.youtube.com/@yurugakuto\n\n【公式Twitter】\nhttps://x.com/pedanticInc\n\n【堀元見プロフィール】\n慶應義塾大学理工学部卒。専攻は情報工学。理屈っぽいコンテンツを作り散らかすことで生計を立てている。\nTwitter→https://twitter.com/kenhori2\nnoteマガジン→https://note.com/kenhori2/m/m125fc4524aca\n個人YouTube→https://www.youtube.com/@kenHorimoto\n\n【藤井亮輔プロフィール】\npedanticで『博士と道化師』『煩悩どこまでも』プロデューサーと『ゆる天文学ラジオ』聞き手を務めている元気印。かなり元気であり、かなり印（しるし）である。\nTwitter→ https://x.com/top_of_the_fuji\nnote（毎週水曜更新）→ https://note.com/fuzuir\n藤井の会社の情報→ https://fuzzybase.jp/\n\n【ももたんプロフィール】\n富山在住のWebデザイナー。ゆる学徒ラジオのファンアートや非公式グッズを制作していたら",
       "duration_iso8601": "PT27M16S",
       "duration_seconds": 1636,
@@ -121777,6 +121796,10 @@
     {
       "item_id": "youtube:hyZZmmNTQoc",
       "program_id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw"
+    },
+    {
+      "item_id": "youtube:hzjvOiKv7V8",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:hzszHsZaR28",
