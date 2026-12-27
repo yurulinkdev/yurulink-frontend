@@ -34133,6 +34133,25 @@
       "status": "published"
     },
     {
+      "description": "ゆる学徒ラジオ編集チーフのｲｸﾞﾁ（映画オタク）と峰尾（脚本家）が映画についてゆるく喋る「ゆる映画学ラジオ」\n第21回のテーマは「クリントイーストウッド」です\n\n\n#イーストウッド #クリントイーストウッド  #グラントリノ #ハドソン川の奇跡 #映画 #ゆる映画 #リチャードジュエル #クライマッチョ",
+      "duration_iso8601": "PT6M52S",
+      "duration_seconds": 412,
+      "like_count": 0,
+      "published_at": "2026-12-27T09:00:38Z",
+      "statistics_fetched_at": "2026-12-27T09:03:07.639596Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/KHRzQVUUsyo/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 4,
+      "id": "youtube:KHRzQVUUsyo",
+      "title": "クリント・イーストウッドは、映画史そのものだった",
+      "url": "https://www.youtube.com/watch?v=KHRzQVUUsyo",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "今回のテーマは「筆」です。「筆の毛の種類\"羊毛\"はヤギの毛を使っている」「猫・イタチ・鶏の毛でできた筆」「ダンブルドア校長の筆みたいでカッコいい筆」など、筆について遊びながら話します。\n\n【目次】\n00:00 中国の「羊」は日本の「青」\n07:54 名前がムカつくシリーズ「山馬」\n10:33 たくさんある珍しい筆\n16:43 試しに書いてみようのコーナー\n27:00 書家が伝える筆の楽しみ方\n\n【サポーターコミュニティはこちら】\nhttps://yurugakuto.com/shodo\n\n【Twitterはこちら】\nhttps://twitter.com/yuru_shodo\n\n【おたよりフォーム】\nhttps://forms.gle/5tWfhZT7Gm5eLUNn8\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【夏生嵐彩プロフィール】\n東京学芸大学卒。書道家・水墨画家。\n文字を書くことと教えることがしごと。日本に優しい文字のテロを仕掛けたい。猫とお酒とダンスが趣味。\n\n●twitter→https://twitter.com/Natsuki_Arts\n●instagram→https://www.instagram.com/ransai.jp\n●書道エンタメYouTubeチャンネル\n【パクパク書道】https://www.youtube.com/channel/UCX3E9sOROBlY2lFC1RqFFhw\n\n●神楽坂の書道・水墨画教室「墨サロン」\n【公式サイト】https://sumisalon.com/\n\n【越山嘉祈プロフィール】\n大阪大学基礎工学部在学。専門は情報科学。個人でもYouTubeチャンネルを２つ管理しており、TRPG配信を主な生業としている。\nTwitter→https://twitter.com/tabehoJ\nYouTube→https://www.youtube.com/@h-koshiyama\nYouTube→https://www.youtube.com/@ichibanboshi-studio\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒ハウス (https://www.youtube.com/@yurugakuto)\n◯ゆるコンピュータ科学ラジオ (https://www.youtube.com/@yurucom)\n◯ゆる音楽学ラジオ(https://www.youtube.com/@yuruongaku)\n◯ゆる民俗学ラジオ (https://www.youtube.com/@yuruminzoku)\n◯ゆる天文学ラジオ (https://www.youtube.com/",
       "duration_iso8601": "PT29M7S",
       "duration_seconds": 1747,
@@ -113152,6 +113171,10 @@
     {
       "item_id": "youtube:KGiJPLNFxiE",
       "program_id": "youtube-channel:UCfFZ0vblNlcurVT5_WVspqw"
+    },
+    {
+      "item_id": "youtube:KHRzQVUUsyo",
+      "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
     {
       "item_id": "youtube:KHWpR8Sa0pM",
