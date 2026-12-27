@@ -26721,6 +26721,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=o9xAhJ2ZbRQ\n会話にキモインテリ慣用句を放り込め！【何こいつキモナイト】#45\n20:38~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT27S",
+      "duration_seconds": 27,
+      "like_count": 0,
+      "published_at": "2026-12-27T01:00:26Z",
+      "statistics_fetched_at": "2026-12-27T01:01:21.317637Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/FfmCWJ6Inrc/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:FfmCWJ6Inrc",
+      "title": "神様、信じてます？ じゃあ受験のときは？",
+      "url": "https://www.youtube.com/watch?v=FfmCWJ6Inrc",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "パーソナルトレーニングジムの食事指導を友人が受けていたのですが、その食事指導の表現がブレブレだったのがゆるせなかったので怒りました。\n\n今までの「ゆるせない話」まとめはこれ→https://www.youtube.com/playlist?list=PLnd_SFU9u3tYx0V8x1QrZwF9N9khU9haC\n\nTwitterこれ→https://twitter.com/kenhori2",
       "duration_iso8601": "PT3M34S",
       "duration_seconds": 214,
@@ -111494,6 +111513,10 @@
     {
       "item_id": "youtube:FeSir-QJmUs",
       "program_id": "youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg"
+    },
+    {
+      "item_id": "youtube:FfmCWJ6Inrc",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:Fhsq6lGfGhM",
