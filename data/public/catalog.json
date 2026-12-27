@@ -62342,6 +62342,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on NBA teams. Watch monthly English Wikipedia article views for 30 selected entries, 2017-07 to 2026-09.\n\nThe monthly lead changes 44 times, with 14 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening figu",
+      "duration_iso8601": "PT1M57S",
+      "duration_seconds": 117,
+      "like_count": 0,
+      "published_at": "2026-12-27T00:00:24Z",
+      "statistics_fetched_at": "2026-12-27T00:01:24.270378Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/bDllXZRCWvg/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:bDllXZRCWvg",
+      "title": "Which NBA Team Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=bDllXZRCWvg",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "ルールはググってね。\n\n参加者の皆様（敬称略）\n越山嘉祈/n.k/ちゃげぽよ。/おわけん/花幽カノン(奏音69)/ただのん/いかさん/松下/御先 蔵馬/玲音-Leon-\n\n【Twitter】\nhttps://twitter.com/tabehoJ",
       "duration_iso8601": "PT3H18M28S",
       "duration_seconds": 11908,
@@ -119232,6 +119251,10 @@
     {
       "item_id": "youtube:bDVpBNIXXh4",
       "program_id": "youtube-channel:UCmpkIzF3xFzhPez7gXOyhVg"
+    },
+    {
+      "item_id": "youtube:bDllXZRCWvg",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:bEPVlb0deOk",
