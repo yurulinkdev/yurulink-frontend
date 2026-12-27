@@ -65716,6 +65716,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on NBA teams. Watch monthly English Wikipedia article views for 30 selected entries, 2017-07 to 2026-09.\n\nThe monthly lead changes 44 times, with 14 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This Short uses 0.250 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening figures, approv",
+      "duration_iso8601": "PT35S",
+      "duration_seconds": 35,
+      "like_count": 0,
+      "published_at": "2026-12-27T15:00:25Z",
+      "statistics_fetched_at": "2026-12-27T15:01:31.614121Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/dDRGDgpqWnQ/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:dDRGDgpqWnQ",
+      "title": "Which NBA Team Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=dDRGDgpqWnQ",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "続き⇨https://youtu.be/K6kvU1Zk1Co\n虫嫌いを克服する画期的な方法を考えました。「5つのフレーズを憶えるだけでチョウ博士になれる」「虫嫌いを克服するなら\"知らない\"から脱する」「地球温暖化を肌で感じる鹿児島県大隅半島」など、虫嫌いの原因やチョウの分類について話します。\n\n【目次】\n00:00 フレーズ5つであなたもチョウ博士\n02:32 なぜみんな虫嫌いなのか？\n14:56 イヤな虫＝知らない虫（あとゴキブリ）\n20:53 生き物の分類が難しすぎる\n29:08 さらに細かい生き物の分類\n31:32 チョウとガの違いは？\n36:22 まずはひと言「アゲハチョウ上科」\n38:54 チョウに似てるガのちょっとイヤな話\n\n【紹介した論文】\nなぜ現代人には虫嫌いが多いのか? ―進化心理学に基づいた新仮説の提案と検証―\nhttps://www.a.u-tokyo.ac.jp/topics/topics_20210312-1.html\n\n【話に出た生き物】\nアゲハチョウ上科・ラバ・イノブタ・キオビエダシャク・イヌマキ\n\n【サポーターコミュニティ】\nゆる哲学＆ゆる生態学ラジオのサポーターコミュニティができました！\n ⇨ https://yurugakuto.com/seitai\n\n【公式Twitter】 ゆる生態学ラジオのTwitterアカウントがあるので、是非フォローしてください！\n ⇨ https://twitter.com/yuru_seitai\n\n【おたよりフォーム】 皆様からの楽しいおたよりをお待ちしています！\n ⇨ https://forms.gle/NpFuqGdM27pTojA78\n\n【お仕事依頼はこちら！】\n info@pedantic.jp\n※ゆる生態学ラジオは株式会社pedanticが制作しています。\n\n【よしのぶ：プロフィール】\n横浜国立大学経営学部卒。 普段はIT企業にて企画職。 子どもの頃に憧れた、生き物にやたら詳しい大人になるため勉強中。\n\n【平田トキヒロ：プロフィール】\n東京学芸大学教育学部哲学分野卒。外資系コンサルと称してギリギリ嘘ではない仕事をしている。 元々大衆社会論に興味があったが、社会学教授に勧められB2で哲学に転向。哲学の専門教育を受けたわけではないため、安易な考えをする可能性大。訂正コメント、脚注コメントは大歓迎。 \n アホなつぶやきとかしてます。twitter ⇨ https://twitter.com/yuru_philo\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒カフェ (https://www.youtube.com/@yurugakuto) \n◯ゆるコンピュータ科学ラジオ (https://www.youtub",
       "duration_iso8601": "PT45M57S",
       "duration_seconds": 2757,
@@ -120120,6 +120139,10 @@
     {
       "item_id": "youtube:dDNRWkJ0cio",
       "program_id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw"
+    },
+    {
+      "item_id": "youtube:dDRGDgpqWnQ",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:dE3xVssTMYw",
