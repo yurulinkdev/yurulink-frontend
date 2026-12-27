@@ -11206,6 +11206,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=BsYt7Qhl0pQ\nコスプレ界隈用語「まだ労働」の意味が意外すぎる\n43:30~",
+      "duration_iso8601": "PT40S",
+      "duration_seconds": 40,
+      "like_count": 0,
+      "published_at": "2026-12-27T09:00:02Z",
+      "statistics_fetched_at": "2026-12-27T09:01:03.719412Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/5y7Z_dLC5Js/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:5y7Z_dLC5Js",
+      "title": "ﾆｾﾝﾏﾝﾔﾃﾞｴｪｪｪ by 堀元 #ゆる言語学ラジオ #切り抜き",
+      "url": "https://www.youtube.com/watch?v=5y7Z_dLC5Js",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "元動画↓\nhttps://youtu.be/t-obUDsqWFs\n【検証】俳優経験者は、ヤラセできるのか？",
       "duration_iso8601": "PT57S",
       "duration_seconds": 57,
@@ -108125,6 +108144,10 @@
     {
       "item_id": "youtube:5weN9XVn2R0",
       "program_id": "youtube-channel:UCpIKXghW7Z1vwyBmWXgrcBQ"
+    },
+    {
+      "item_id": "youtube:5y7Z_dLC5Js",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:5z62eYcu7V4",
