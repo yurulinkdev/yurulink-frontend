@@ -79593,6 +79593,25 @@
       "status": "published"
     },
     {
+      "description": "「就活、早すぎるだろ」と思ってます。でも、気になる会社から早期選考の案内が来たら、僕もたぶん文句を言いながらエントリーシートを出します。\n\n自分だけ待って、その間に枠が埋まったら嫌ですからね。じゃあ、採用する側も同じことを考えていたら、誰が最初に「待とう」と言えるんでしょうか。\n\n今回は、大学で政治学を学ぶ井坂ユウが、昭和3年の銀行の就職協定から、アメリカで飛行機に乗っている35分の間に採用の話が消えた学生の証言までをたどります。\n\n「青田買い」が「種もみ買い」にまで早まる仕組みを、経済学の「アンラベリング」をヒントに考えました。\n\n▼後編は井坂ユウのYouTubeチャンネルで\nhttps://youtu.be/kK_ACnuxa50?si=EDKP-EQGuNjPx_vc\n\n就活を遅らせたら、大学生はもっと勉強するのか？\n早期化に反対する僕には、ちょっと都合の悪い研究から始まります。\n\n▼チャプター\n00:00 「種もみ買い」って聞いたことありますか？\n02:45 選考開始日には、もう内定？\n05:43 昭和3年、銀行が結んだ就職協定\n08:06 「青田買い」から「種もみ買い」へ\n10:21 早すぎると思うのに、なぜ早期選考を受けるのか\n13:05 35分のフライト中に消えた内定\n16:01 抜け駆けしても得をしない仕組み\n\n#就活 #就活早期化 #ゆる学徒カフェ\n#就活早期化反対 #就活早期化を許すな #新卒採用 #早期選考",
+      "duration_iso8601": "PT18M13S",
+      "duration_seconds": 1093,
+      "like_count": 0,
+      "published_at": "2026-12-27T23:00:07Z",
+      "statistics_fetched_at": "2026-12-27T23:01:04.657915Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/ls7aIKDdkRg/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:ls7aIKDdkRg",
+      "title": "なぜ日本の就職事情はクソなのか？",
+      "url": "https://www.youtube.com/watch?v=ls7aIKDdkRg",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "このチャンネルはゆる言語学ラジオ・ゆるコンピュータ科学ラジオの公認切り抜きチャンネルです。\n\nコンビニでは、支払い方法を伝えただけなのになぜか謝る。家電量販店では、ふだん聴かない音楽を答えてしまう。堀元さんと水野さんが、お店での何気ない一言に頭を悩ませる場面を集めました。最後は、美容師さんの「すきますか？」をもう一度断る練習まで始めます。\n\n【チャプター・出典】\n0:00 「Suicaでお願いします」「押してください」\nhttps://www.youtube.com/watch?v=_bOu5jwJZdk&t=687s\n0:39 話しかけられたくない二人の対策\nhttps://www.youtube.com/watch?v=wAP21ajkbyA&t=3015s\n1:30 グラボの性能を聞かれて固まる\nhttps://www.youtube.com/watch?v=z2CBdxIgm_Y&t=2297s\n2:42 サブウェイで注文を丸投げする方法\nhttps://www.youtube.com/watch?v=AxoXLspmqi8&t=1486s\n3:57 美容師さんにリーゼントの雑学を披露したら\nhttps://www.youtube.com/watch?v=PXWjU4tbFHY&t=169s\n5:35 ボウリング場で靴のサイズを盛る\nhttps://www.youtube.com/watch?v=FB_V1Kn-ulo&t=1641s\n7:16 「ニンニク入れますか？」は質問なのか\nhttps://www.youtube.com/watch?v=QOOrI4dNqbE&t=988s\n8:57 美容師さんの愛読書を当てたつもりが\nhttps://www.youtube.com/watch?v=Q03h9vopd4s&t=2095s\n11:17 本当はJ-POPとロックなのに「ジャズとか」\nhttps://www.youtube.com/watch?v=yNK58rgDS9E&t=3833s\n13:38 美容師さんに二度「いいえ」と言う練習\nhttps://www.youtube.com/watch?v=CS2GKwW_2dI&t=2199s",
       "duration_iso8601": "PT21M2S",
       "duration_seconds": 1262,
@@ -123163,6 +123182,10 @@
     {
       "item_id": "youtube:lqlU4_1Au_o",
       "program_id": "youtube-channel:UCpIKXghW7Z1vwyBmWXgrcBQ"
+    },
+    {
+      "item_id": "youtube:ls7aIKDdkRg",
+      "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
     {
       "item_id": "youtube:lsJMGbvJsL8",
