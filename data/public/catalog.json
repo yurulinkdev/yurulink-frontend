@@ -59649,6 +59649,25 @@
       "status": "published"
     },
     {
+      "description": "このチャンネルはゆる言語学ラジオ・ゆるコンピュータ科学ラジオの公認切り抜きチャンネルです。\n\n爆笑水野集　【元動画】\n\nhttps://www.youtube.com/watch?v=CI554nDXSbE\n俳句は一切詠まないのに、季語が収録された辞典を通読しました【歳時記1】\n39:00 ～ 39:40\n\nhttps://www.youtube.com/watch?v=zb7T81z8e2M\n卒論を読み返したら、ひどすぎて笑い転げた\n31:39~ 35:35\n\nhttps://www.youtube.com/watch?v=68Lqr6Wiw9Q\n言語オタクなら、ノー勉で日本語検定1級合格できるのか？\n7:57~12:07\n\nhttps://www.youtube.com/watch?v=29PFDiaygwY\n料理のことばを語る回。カルパッチョの定義が意外すぎる。\n22:48~25:50\n\nhttps://www.youtube.com/watch?v=XXnUxa-9oX0\n味の本質は味覚ではなく○○。言語が先取りしていた認知科学の結論。【食レポ5】#206 \n15:48~17:26\n\nhttps://www.youtube.com/watch?v=abZ0KF-xSvs\n新ゲーム「強引なぞかけ」で遊んだら、小野妹子が毒人間になった【雑談回】\n14:24~24:11",
+      "duration_iso8601": "PT23M30S",
+      "duration_seconds": 1410,
+      "like_count": 0,
+      "published_at": "2026-12-27T11:00:20Z",
+      "statistics_fetched_at": "2026-12-27T11:03:11.545284Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/_Qvhi3SH8Gs/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 6,
+      "id": "youtube:_Qvhi3SH8Gs",
+      "title": "爆笑水野まとめ",
+      "url": "https://www.youtube.com/watch?v=_Qvhi3SH8Gs",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【山之村牧場さんのベーコン お求めはこちら！】\nhttps://www.yamanomura-makiba.jp/yamanomura-bacon/\n\n#168   勢いまかせのベーコンコラボ回です。「イドラを読み解くカギ”ギリシア文化”」「ロジャーとフランシス。ふたりのベーコン」「理屈を捨てて、ベーコンを経験せよ」など、ベーコンのイドラについて話しました。\n次 ⇨ https://youtu.be/g9odAPrnOpI\n前 ⇨ https://youtu.be/8RS4pNoI1zE\n\n【目次】\n00:00 ベーコンのイドラ\n02:17 ノヴム・オルガヌム\n05:02 イドラって何？\n10:31 肩凝りはない\n15:00 哲学界3大ベーコン\n19:04 フランシスとアリストテレス\n28:23 確からしさが増えるだけ\n30:05 正しいという偏見\n31:47 ベーコンを経験せよ\n\n【参考文献・話に出た本・サイトなど】\n◯ノブム・オルガヌム\nhttps://www.valuebooks.jp/bp/VS0059766742\nhttps://amzn.to/41j3HG7\n\n【公式グッズ販売中！】\n●ゆる哲学ラジオ公式グッズ \nhttps://www.valuebooks.jp/shelf-items/folder/4a66f8d7ce1d4eb\n\n●ゆる学徒ラジオ系列すべての公式グッズ\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【サポーターコミュニティはこちら！】\nhttps://yurugakuto.com/tetsu\n\n【公式X】\n ゆる哲学ラジオのXアカウントがあるので、是非フォローしてください！\n⇨ ⁠https://twitter.com/yuru_philosophy\n\n【おたよりフォーム】 皆様からの楽しいおたよりをお待ちしています！\n⇨ ⁠https://forms.gle/n72HW8ZAaAZu5TM96\n\n【お仕事依頼はこちら！】\n⁠info@pedantic.jp⁠\n※ゆる哲学ラジオは株式会社pedanticが制作しています。\n\n【平田トキヒロ：プロフィール】\n東京学芸大学教育学部哲学分野卒。企業に勤めながら本を積んでは読み漁る日々を暮らす。学部時代に社会学から哲学へ転向。美学にも傾倒。日本哲学会員。\nアホなつぶやきとかしてます。\nX ⇨ ⁠https://twitter.com/yuru_philo\nnote ⇨ https://note.com/toki_philo\n\n【浦下：プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\n今もひたすら熱く楽しくチェロを弾いている。\n演奏・レッスンの依頼はGmailかTwitterのD",
       "duration_iso8601": "PT38M12S",
       "duration_seconds": 2292,
@@ -118758,6 +118777,10 @@
     {
       "item_id": "youtube:_QaM6iFVnbM",
       "program_id": "youtube-channel:UCzanjpS0bGjd6Ccu2imcKqw"
+    },
+    {
+      "item_id": "youtube:_Qvhi3SH8Gs",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:_RD2TOsbm2Q",
