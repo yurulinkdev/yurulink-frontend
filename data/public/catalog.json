@@ -73245,6 +73245,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=pWxaHAbAeNg\nオノマトペの挙動がバグってると思ったら、説明できる統一理論があった【オノマトペ2】#285\n25:31~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT31S",
+      "duration_seconds": 31,
+      "like_count": 0,
+      "published_at": "2026-12-28T12:00:12Z",
+      "statistics_fetched_at": "2026-12-28T12:01:16.655681Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/hqjZpNsp5DU/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:hqjZpNsp5DU",
+      "title": "同じ「ぴかぴか」、どう読みますか？",
+      "url": "https://www.youtube.com/watch?v=hqjZpNsp5DU",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "#196  この世界は本当に最悪なの？意志は本当にひとつなの？\nショーペンハウアーの哲学の分かり合えない部分について話しました。\n次 ⇨https://youtu.be/tNtnutR4weM\n前 ⇨https://youtu.be/67q_a0D1_kA\n\n【目次】\n00:00 この世界は最悪\n03:37 ライプニッツの最善世界説\n07:13 ショーペンハウアーは勝ち組\n08:59 世界に同情できる俺\n10:11 最悪世界説、どこがおかしい？\n15:15 ニーチェの反論\n18:00 虚無虚無プリン\n19:39 勝手に滅亡させるな\n\n【参考文献】\n〇ショーペンハウアー 欲望にまみれた世界を生き抜く\nhttps://www.valuebooks.jp/bp/VS0084763950\n\n〇ショーペンハウアー 新装版\nhttps://www.valuebooks.jp/bp/VS0049476549\n\n【サポーターコミュニティはこちら！】\nhttps://yurugakuto.com/tetsu\n\n【公式グッズ販売中！】\n●ゆる哲学ラジオ公式グッズ \nhttps://www.valuebooks.jp/shelf-items/folder/4a66f8d7ce1d4eb\n\n●ゆる学徒ラジオ系列すべての公式グッズ\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【公式X】\n ゆる哲学ラジオのXアカウントがあるので、是非フォローしてください！\n⇨ ⁠https://twitter.com/yuru_philosophy\n\n【おたよりフォーム】 皆様からの楽しいおたよりをお待ちしています！\n⇨ ⁠https://forms.gle/n72HW8ZAaAZu5TM96\n\n【お仕事依頼はこちら！】\n⁠info@pedantic.jp⁠\n※ゆる哲学ラジオは株式会社pedanticが制作しています。\n\n【平田トキヒロ：プロフィール】\n東京学芸大学教育学部哲学分野卒。企業に勤めながら本を積んでは読み漁る日々を暮らす。学部時代に社会学から哲学へ転向。美学にも傾倒。日本哲学会員。\nアホなつぶやきとかしてます。\nX ⇨ ⁠https://twitter.com/yuru_philo\nnote ⇨ https://note.com/toki_philo\n\n【浦下：プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\n今もひたすら熱く楽しくチェロを弾いている。\n演奏・レッスンの依頼はGmailかTwitterのDMまで、お待ちしております！\n個人YouTubeもチャンネル登録・高評価で応援よろしくお願いいたします！\nGmail ⇨ u.takumi.cello@gmail.com\nX ⇨ ",
       "duration_iso8601": "PT24M52S",
       "duration_seconds": 1492,
@@ -121893,6 +121912,10 @@
     {
       "item_id": "youtube:hqVL-ye5sI4",
       "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
+    },
+    {
+      "item_id": "youtube:hqjZpNsp5DU",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:hqkDTb_qAKo",
