@@ -68088,6 +68088,25 @@
       "status": "published"
     },
     {
+      "description": "How many times a day the English Wikipedia article about each player was opened, averaged over the last seven days, for every single day, every observation from Jul 2015 to Dec 2026.\n\n4,189 days, from 7 July 2015 to 24 December 2026. First place changes hands 431 times and 57 of the 80 hold it at least once. Most days in first place: Cristiano Ronaldo (2,682), Lionel Messi (409), Erling Haaland (127), Zlatan Ibrahimović (86), David Beckham (66), Lamine Yamal (63), Mohamed Salah (40), Neymar (38). On the last day the five most-read are Cristiano Ronaldo (21,981 a day), Diego Maradona (12,677 a day), Lionel Messi (12,315 a day), Raphinha (9,744 a day), Thomas Müller (8,879 a day).\n\nHow to watch\nThe horizontal film shows the top 10 over the whole period; the portrait edition covers Oct 2021–Dec 2026 with the top 5. Bars start at zero. Values and vertical positions move smoothly.\n\nThe idea\nData from the Pageviews API of the Wikimedia Foundation: daily views of the English Wikipedia article about each of 80 football players, on desktop and mobile together, counting only traffic that Wikimedia classifies as coming from people rather than from known automated programs. The 80 players are ",
+      "duration_iso8601": "PT8M47S",
+      "duration_seconds": 527,
+      "like_count": 0,
+      "published_at": "2026-12-29T09:00:30Z",
+      "statistics_fetched_at": "2026-12-29T09:03:41.552917Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/euBfF6cAZm4/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:euBfF6cAZm4",
+      "title": "Messi vs Ronaldo: Wikipedia Views Every Day Since 2015",
+      "url": "https://www.youtube.com/watch?v=euBfF6cAZm4",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "https://www.youtube.com/watch?v=qa4P4phsEpM\n航空機は空母に着陸する直前、エンジン出力を上げる。着陸するのになぜ？【うんちくエウレーカクイズ 乗り物編】\n10:31 ～",
       "duration_iso8601": "PT28S",
       "duration_seconds": 28,
@@ -120845,6 +120864,10 @@
     {
       "item_id": "youtube:eu1qhM57o6A",
       "program_id": "youtube-channel:UCfFZ0vblNlcurVT5_WVspqw"
+    },
+    {
+      "item_id": "youtube:euBfF6cAZm4",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:euhpngKaV5c",
