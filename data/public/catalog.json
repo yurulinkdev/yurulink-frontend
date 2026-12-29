@@ -10279,6 +10279,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on game characters. Watch monthly English Wikipedia article views for 25 selected entries, 2015-07 to 2026-09.\n\nThe monthly lead changes 47 times, with 13 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This Short uses 0.250 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening figures, ",
+      "duration_iso8601": "PT41S",
+      "duration_seconds": 41,
+      "like_count": 0,
+      "published_at": "2026-12-29T15:00:02Z",
+      "statistics_fetched_at": "2026-12-29T15:01:06.596568Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/5L5c8nNUr7c/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:5L5c8nNUr7c",
+      "title": "Which Game Character Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=5L5c8nNUr7c",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "豪華16人による麻雀大会です。\n越山はたぶん一年以上麻雀やってないです。\n\n【放送本部はこちら】\nhttps://live2.nicovideo.jp/watch/lv325919918\n\n【出演者】\nALTO\nあべべん\n越山嘉祈\nさかな\nAsh\n飴猫\nA24\n鹿仲茉菜\nガルナ/オワタP\nけんぽう\nスナパイ\n桃＋\n鶏のなんこつから揚げ\n橋本がめ。\n肥田恭\nまじま∞",
       "duration_iso8601": "PT2H3M13S",
       "duration_seconds": 7393,
@@ -108301,6 +108320,10 @@
     {
       "item_id": "youtube:5JXBjCwC0NQ",
       "program_id": "youtube-channel:UCuG0Ay4D67uecldB_G9Ymeg"
+    },
+    {
+      "item_id": "youtube:5L5c8nNUr7c",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:5MRg9mmztrM",
