@@ -37809,6 +37809,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on game characters. Watch monthly English Wikipedia article views for 25 selected entries, 2015-07 to 2026-09.\n\nThe monthly lead changes 47 times, with 13 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listenin",
+      "duration_iso8601": "PT2M21S",
+      "duration_seconds": 141,
+      "like_count": 0,
+      "published_at": "2026-12-29T00:00:07Z",
+      "statistics_fetched_at": "2026-12-29T00:01:07.543829Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Mb6O0Hfmvr8/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:Mb6O0Hfmvr8",
+      "title": "Which Game Character Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=Mb6O0Hfmvr8",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "Monthly price growth for 12 selected commodities from January 1960 through August 2026. Each series starts at 100 in January 1960, using nominal U.S. dollar benchmark prices from the World Bank Pink Sheet.\n\nFollow sugar, silver, oil, natural gas and gold as they exchange the lead. The full film preserves all 800 monthly observations. Coffee means the Arabica benchmark; corn means maize.\n\nChapters\n0:00 1960s\n1:09 1970s\n2:39 1980s\n4:09 1990s\n5:39 2000s\n7:09 2010s\n8:39 2020s\n\nHow to watch\nBoth editions show all 12 selected commodities over the same complete timeline. Bars start at zero. Values and vertical positions move smoothly.\n\nThe idea\nEach nominal monthly USD price is divided by its January 1960 price and multiplied by 100. 200 means twice the starting price. Selected commodities only; not inflation-adjusted prices or investment returns. Monthly values are interpolated for animation; event dates are historical context, not measured daily prices or proof of a single cause. Prices can react before or after the event. Five-second event cards appear at least 20 seconds apart after the previous card disappears. The graph continues moving.\nWorld Bank Pink Sheet data, CC BY 4.0. Change",
       "duration_iso8601": "PT9M46S",
       "duration_seconds": 586,
@@ -114180,6 +114199,10 @@
     {
       "item_id": "youtube:M_P8RrQjPG8",
       "program_id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw"
+    },
+    {
+      "item_id": "youtube:Mb6O0Hfmvr8",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:McBucxyewgg",
