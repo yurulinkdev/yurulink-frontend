@@ -73808,6 +73808,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=dkP8Uf7PveE\n脳にUSBを挿したらYouTube再生できる？【ゆるコンピュータ科学ラジオ1】#63\n15:43~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT27S",
+      "duration_seconds": 27,
+      "like_count": 0,
+      "published_at": "2026-12-30T12:00:11Z",
+      "statistics_fetched_at": "2026-12-30T12:01:16.589439Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/i0yOlaRAO3Q/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:i0yOlaRAO3Q",
+      "title": "スマホの計算回数を大きめに見積もる水野",
+      "url": "https://www.youtube.com/watch?v=i0yOlaRAO3Q",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "元動画↓\nhttps://youtu.be/ysHby5gcI_M?si=qSwkTbYSMGVXqvU8\n【大喜利】犬みたいなコンカフェ嬢にありがちなこと",
       "duration_iso8601": "PT47S",
       "duration_seconds": 47,
@@ -122317,6 +122336,10 @@
     {
       "item_id": "youtube:i0nBpA-GThE",
       "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
+      "item_id": "youtube:i0yOlaRAO3Q",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:i1eJ8si8w3g",
