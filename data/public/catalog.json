@@ -37716,6 +37716,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=GZRCpEGmhS0\n「懐石料理」、今と昔で意味が真逆。なぜ？\n33:48~",
+      "duration_iso8601": "PT33S",
+      "duration_seconds": 33,
+      "like_count": 0,
+      "published_at": "2026-12-30T09:00:07Z",
+      "statistics_fetched_at": "2026-12-30T09:01:11.121310Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/MVTUNeMk0Qg/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:MVTUNeMk0Qg",
+      "title": "後楽園は「後ろの楽園」じゃない？  #ゆる言語学ラジオ #切り抜き",
+      "url": "https://www.youtube.com/watch?v=MVTUNeMk0Qg",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "Game of Thrones, Stranger Things, Squid Game, Wednesday and more: compare monthly English Wikipedia article views for 34 selected TV series and miniseries, July 2015–September 2026.\n\nThe monthly lead changes 68 times, with 27 different shows reaching first place in this selection. Squid Game reaches 14,143,776 article views in October 2021. Release dates and trailers provide context for the surges; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more views that month, not an accumulated total. All bars start at zero and share one smoothly changing scale. The horizontal edition shows eight series; the Short shows five and covers the same complete timeline at four times the speed. Captions appear for five seconds with at least five blank seconds between captions. A caption may remain visible as the timeline moves past its event month.\n\nThe idea\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved October 4, 2026. API data is CC0. These are article views, not TV audience sizes, Netflix viewing hours, unique people, Google searches, ratings or approval. This is a curated comparison, not a complete ranking of all television. ",
       "duration_iso8601": "PT1M1S",
       "duration_seconds": 61,
@@ -62102,6 +62121,25 @@
       "id": "youtube:asD463CL4VA",
       "title": "幽霊がイチオシの小説を紹介します。",
       "url": "https://www.youtube.com/watch?v=asD463CL4VA",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
+      "description": "このチャンネルはゆる言語学ラジオ・ゆるコンピュータ科学ラジオの公認切り抜きチャンネルです。\n\nラーメン屋の行列で、結婚式で、まさかこんなところにもリスナーが？ 「番組がきっかけで結婚しました」というお便りを疑っていた二人が、後日、そのご夫婦に出会ったときの反応もどうぞ。\n\n【チャプター・出典】\n0:00 「ゆる日本語学ラジオ」のお二人？\nhttps://www.youtube.com/watch?v=YK3ZPe8maKU&t=129s\n0:28 抱っこひもに入っていた指人形\nhttps://www.youtube.com/watch?v=VdVT4zYSH24&t=420s\n1:10 サインに必ず書き添える一言\nhttps://www.youtube.com/watch?v=YKTj06BWfYM&t=6081s\n1:59 小学生のリスナー。お父さんはどうしてる？\nhttps://www.youtube.com/watch?v=iSi-SHnRJzM&t=1826s\n2:48 ジンバブエ在住の相手との結婚報告に「嘘だろ」\nhttps://www.youtube.com/watch?v=tu3kLecDqq4&t=1695s\n3:26 「ジンバブエのお便りの者です」\nhttps://www.youtube.com/watch?v=VdVT4zYSH24&t=397s\n3:43 4年通った酒屋で急に顔が割れた\nhttps://www.youtube.com/watch?v=YK3ZPe8maKU&t=3s\n4:41 後輩から写真のポーズ指定\nhttps://www.youtube.com/watch?v=PXWjU4tbFHY&t=620s\n5:50 結婚式で新婦の上司から写真を頼まれた\nhttps://www.youtube.com/watch?v=L1HwggDEPkQ&t=2222s\n7:14 宛名を聞き違えたのはどっち？\nhttps://www.youtube.com/watch?v=PXWjU4tbFHY&t=690s\n8:43 「すごいファンです、友達が」\nhttps://www.youtube.com/watch?v=jdyR8n4jYsI&t=303s\n10:26 新人研修のあとで「いつも聞いてます」\nhttps://www.youtube.com/watch?v=L1HwggDEPkQ&t=294s\n12:45 2日連続、ピアスもつけた理由も同じ\nhttps://www.youtube.com/watch?v=PXWjU4tbFHY&t=439s\n15:24 リスナーを笑わせようとお茶に行ったら\nhttps://www.youtube.com/watch?v=YK3ZPe8maKU&t=331s\n18:14 相づちひとつで立ち上がったリスナー",
+      "duration_iso8601": "PT21M48S",
+      "duration_seconds": 1308,
+      "like_count": 0,
+      "published_at": "2026-12-30T09:00:25Z",
+      "statistics_fetched_at": "2026-12-30T09:01:11.121310Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/asRE1I8yGus/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:asRE1I8yGus",
+      "title": "リスナーに遭遇した堀元・水野集",
+      "url": "https://www.youtube.com/watch?v=asRE1I8yGus",
       "kind": "video",
       "platform": "youtube",
       "provenance": "unknown",
@@ -114333,6 +114371,10 @@
       "program_id": "youtube-channel:UC6pDJs3tlf2iw-t4JaG7Qsg"
     },
     {
+      "item_id": "youtube:MVTUNeMk0Qg",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
+    },
+    {
       "item_id": "youtube:MX6HgcPkxNo",
       "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
@@ -119655,6 +119697,10 @@
     {
       "item_id": "youtube:asD463CL4VA",
       "program_id": "youtube-channel:UCuG0Ay4D67uecldB_G9Ymeg"
+    },
+    {
+      "item_id": "youtube:asRE1I8yGus",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:at4zkHCbXFA",
