@@ -19567,6 +19567,25 @@
       "status": "published"
     },
     {
+      "description": "自宅で簡単にできる初心者向けの筋トレ＋ストレッチです。\n20回が難しい方は10回からでOK！2〜3セットやるとオススメです！\n\nスクワット・腕立て伏せ・腹筋・ストレッチ\n\n本編の動画はこちら\n⇨https://youtu.be/q0tCHAjTWfc\n\n#筋トレ #workoutwithme",
+      "duration_iso8601": "PT7M3S",
+      "duration_seconds": 423,
+      "like_count": 2,
+      "published_at": "2026-12-30T10:15:38Z",
+      "statistics_fetched_at": "2026-12-30T10:16:40.611689Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/BInLp6FrLxg/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 8,
+      "id": "youtube:BInLp6FrLxg",
+      "title": "【初心者向け】全身を鍛える自宅トレーニング＋ストレッチ",
+      "url": "https://www.youtube.com/watch?v=BInLp6FrLxg",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "続きは寺子屋CoCoチャンネルで！: https://youtu.be/OM4sGLLatUI\nクライアントの新雲泉寺住職による補足noteはこちら！: https://note.com/kaito_bondoko/n/n91a8d57b9ae4\n\nお寺の決算書を大公開！普通の会社では見ることもない項目にツッコミまくります！\n\n【目次】\n00:00 デメリットしかないのになぜ？\n01:08 葬儀会社が収益公開するワケは？\n06:34 お寺の年間売上額は？\n12:50 木の手入れに年間600万円は妥当？\n16:32 お寺固有のヘンな項目\n\n【参考文献】\n◯ 月刊終活 2025年1月号\nhttps://butsuji.net/magazine/20414\n\n◯ 月刊終活 2026年5月号\nhttps://butsuji.net/magazine/26757\n\n◯ 家族に寄り添うオーダーメイド型の家族葬を提供するため、透明性の高い経営を実現する　――　株式会社きずなホールディングス\nhttps://zuuonline.com/archives/247999\n\n◯見性院 令和６年収支報告書\nhttps://www.kenshouin.com/%E4%BB%A4%E5%92%8C%EF%BC%96%E5%B9%B4%E5%8F%8E%E6%94%AF%E5%A0%B1%E5%91%8A%E6%9B%B8/\n\n【SNS フォローしてね！】\n煩悩どこまでもの X アカウントです！是非フォローしてください！\nhttps://x.com/bon_doko\n\n【お問い合わせはこちら！】\nhttps://docs.google.com/forms/d/e/1FAIpQLSevTWLwGDD85almt0ZtW8jjLW1C5qokiXscruA1jtijYvP52w/viewform\n\n【海保堅太朗プロフィール】\nAIを触ってばかりいる経営者。自社でも事業をやりつつ、企業のAI導入を支援している。株式会社pedanticのスタッフでもある。元ミュージシャンで、趣味は早押しクイズ。\nX→ https://x.com/kentaro_kaiho\n\n【藤井亮輔プロフィール】\n京都大学/大学院で情報学を浅く学ぶ。ゆる天文学ラジオの聞き手。舞台俳優としても活動中。水泳、クイズ、大喜利が好き。\nX→ https://x.com/top_of_the_fuji\nnote（毎週水曜更新）→ https://note.com/fuzuir\n個人YouTube→ https://www.youtube.com/@top_of_the_fujii_in_game\n\n・ワイヤレスマイク\n使用機材：RØDE Wireless PRO / Wireless GO（機材貸出：銀一株式会社）\n・ガンマイク\n使用",
       "duration_iso8601": "PT18M15S",
       "duration_seconds": 1095,
@@ -110443,6 +110462,10 @@
     {
       "item_id": "youtube:BHRDqMY2ZA4",
       "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
+      "item_id": "youtube:BInLp6FrLxg",
+      "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
     {
       "item_id": "youtube:BJ64uhqLYrc",
