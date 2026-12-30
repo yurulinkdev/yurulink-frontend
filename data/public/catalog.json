@@ -37754,6 +37754,25 @@
       "status": "published"
     },
     {
+      "description": "初めまして！月瀬乃ノです。\n国語の授業で学んだ事のある「伊勢物語」を面白、楽しく語っています。（和歌もわかりやすく語っています。）楽しんでご覧下さい！\n\n\n動画内で紹介した物語、和歌を全文noteに投稿しています。ゆっくり読んで見たい方は、こちらもご覧下さい。\nhttps://note.com/ise_monogatari/n/n9af4ea6e03e2\n\n月瀬乃ノインスタグラム\nhttps://www.instagram.com/asatukiyo24?cnvx=MW1oOHk1cW02bGJoMQ==\n\n※お詫びと訂正\n（95段）\n二条の后が登場するので敬語が使われています。\n（2段）\n左京ではなく右京です。",
+      "duration_iso8601": "PT20M52S",
+      "duration_seconds": 1252,
+      "like_count": 1,
+      "published_at": "2026-12-30T03:00:38Z",
+      "statistics_fetched_at": "2026-12-30T03:01:40.731486Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/MXK7eR_YbdE/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:MXK7eR_YbdE",
+      "title": "平安貴族に学ぶ恋愛「伊勢物語」①",
+      "url": "https://www.youtube.com/watch?v=MXK7eR_YbdE",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "ゆる学徒フェスで披露したチェロ獅子舞の解説です。「チェロ+獅子舞 これどうなる？」「獅子舞と西洋音楽の共通点は？」「獅子舞は実質ジャズ」など獅子舞を音楽的に分析します。\n\n【ゆる学徒フェスのアーカイブはこちら】\nhttps://note.com/yurugakuto/n/n2465ff7f51f7?sub_rt=share_pw\n\n【目次】\n00:00 チェロと獅子舞 夢のコラボレーション\n02:19 当然獅子舞に楽譜なんて無い\n07:29 獅子舞と西洋音楽の共通点は？\n16:15 いよいよクライマックスへ\n19:38 演舞で決まった音しか使われない理由は？\n28:58 アーカイブを見てね\n\n\n【サポーターコミュニティへの参加はこちらから！】\nhttps://yurugakuto.com/ongaku\n\n【公式Twitter】\nゆる音楽学ラジオのTwitterアカウントがあるので、是非フォローしてください！\n⇨ https://twitter.com/yuru_ongaku\n\n【おたよりフォーム】\n皆様からの楽しいおたよりをお待ちしています！\n⇨ https://forms.gle/grv3ev72bPiySJKR7\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n※ゆる音楽学ラジオは株式会社pedanticが制作しています。\n\n【浦下プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\n今もひたすら熱く楽しくチェロを弾いている。\n演奏・レッスンの依頼はGmailかTwitterのDMまで、お待ちしております！\n個人YouTubeもチャンネル登録・高評価で応援よろしくお願いいたします！\nGmail ⇨ u.takumi.cello@gmail.com\nTwitter ⇨ https://twitter.com/UrashitaTakumi\n個人YouTube ⇨ https://youtube.com/@UrashitaTakumi\n\n【黒川プロフィール】\n筑波大学人文・文化学群比較文化学類卒。日本民俗学を専攻。民間信仰、口承文芸に主な関心がある。\n色々あって、池袋のカフェで雇われ店長をすることになった。\n文化人類学、宗教学などにも関心があるが知識量は乏しい。いつかモンゴルを徒歩で横断したい。永遠の夢は作家。\nTwitter ⇨ https://twitter.com/yuru_KuroK\nnote ⇨ 準備中\n個人Youtube ⇨ 準備中\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒カフェ (https://www.youtube.com/@yurugakuto)\n◯ゆるコンピュータ科学ラジオ (https://www.youtube",
       "duration_iso8601": "PT32M2S",
       "duration_seconds": 1922,
@@ -114320,6 +114339,10 @@
     {
       "item_id": "youtube:MXG6T8IKWwk",
       "program_id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw"
+    },
+    {
+      "item_id": "youtube:MXK7eR_YbdE",
+      "program_id": "youtube-channel:UCQdLfGZnFG-YpcWby-FIcFA"
     },
     {
       "item_id": "youtube:MXte5H9RLec",
