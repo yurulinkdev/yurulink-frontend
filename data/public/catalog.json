@@ -24576,6 +24576,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on world cities. Watch monthly English Wikipedia article views for 30 selected entries, 2015-09 to 2026-09.\n\nThe monthly lead changes 56 times, with 10 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This Short uses 0.250 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening figures, app",
+      "duration_iso8601": "PT40S",
+      "duration_seconds": 40,
+      "like_count": 0,
+      "published_at": "2026-12-31T15:00:27Z",
+      "statistics_fetched_at": "2026-12-31T15:01:35.311240Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/EGu4VbVQleU/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:EGu4VbVQleU",
+      "title": "Which City Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=EGu4VbVQleU",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "ゆる学徒ラジオ編集チーフのひとりで映画オタクのｲｸﾞﾁと脚本家の峰尾が映画についてゆるく喋る「ゆる映画学ラジオ」\n第17回のテーマは『映画のクレジット』です\n\n【目次】\n00:00  皮肉にもタイトル名となった映画監督は？\n02:15  映画うんちく『アラン・スミシー』\n07:12  映画のエンドロールはなんのため？\n\n【BGM提供】\n・フリーBGM・音楽素材MusMus様 https://musmus.main.jp\n・OtoLogic様 https://otologic.jp/",
       "duration_iso8601": "PT10M28S",
       "duration_seconds": 628,
@@ -111706,6 +111725,10 @@
     {
       "item_id": "youtube:EGQOZdZwTcI",
       "program_id": "youtube-channel:UCuG0Ay4D67uecldB_G9Ymeg"
+    },
+    {
+      "item_id": "youtube:EGu4VbVQleU",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:EGvTeHkY66s",
