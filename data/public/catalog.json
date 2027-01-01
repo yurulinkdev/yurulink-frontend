@@ -10663,6 +10663,25 @@
       "status": "published"
     },
     {
+      "description": "提供：IDAGIO\n\n▼公演の復習に！ 関連楽曲・演奏を聴けるプレイリスト\n\nhttps://go.idagio.co.jp/playlist-yog-2612\n\n※ 以下からIDAGIOでクーポン登録の上お聞きください。\n\n未登録だとシャッフル再生になります\n\n▼IDAGIOを3か月無料でお試しいただける視聴者向けクーポン\n\nクーポンコード：YURUONGAKU27\n\n先着200名限定\n\nクーポンコード入力期限：2027年3月31日まで\n\n【アプリのダウンロード・クーポンの使い方】\n\n① 以下のリンクからIDAGIOアプリをダウンロード\n\nhttps://app.idagio.com/download\n\n② アプリから「CREATE MY FREE ACCOUNT」で登録 ※「フリープランで利用する」をお選びください\n\n③ アプリ右下の「My Collection (マイコレクション)」を開き、右上の歯車マーク「Settings (設定)」を選択\n\n④ 「Redeem a Voucher」から、クーポンコード「YURUONGAKU27」を入力\n\n今回は、エバーグリーン交響楽団の演奏会にご招待いただきました。「プロの演奏家に聞いた本番前のルーティン」「客席にいるのに指揮者に謝る浦下」「252回の『ラ』に込められた反骨精神」など、演奏会の裏側から本番まで振り返ります。\n\n【目次】\n00:00 演奏会に行くとアゴが痛くなる？\n01:32 良いコンサートマスターとは？\n08:55 音楽を楽しむコツとは？\n10:14 リハーサルでも苦しむ浦下\n15:12 前説芸人デビュー？\n18:10 ホールでの良い聴き方とは？\n20:40 演奏が良すぎて死んだ？\n23:29 絶妙なテンポは伏線だった？\n28:32 IDAGIOで演奏会を追体験しよう\n\n【サポーターコミュニティへの参加はこちらから！】\nhttps://yurugakuto.com/ongaku\n\n【公式Twitter】\nゆる音楽学ラジオのTwitterアカウントがあるので、是非フォローしてください！\n⇨ https://twitter.com/yuru_ongaku\n\n【おたよりフォーム】\n皆様からの楽しいおたよりをお待ちしています！\n⇨ https://forms.gle/grv3ev72bPiySJKR7\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n※ゆる音楽学ラジオは株式会社pedanticが制作しています。\n\n【浦下プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\nとにかくチェロとクラシックが好き。あと料理も好き。\n「宇宙一アツいオーケストラ」伸友フィルハーモニー管弦楽団 団長。\nTwitter⇨https://x.com/urashitatakumi\n伸友フ",
+      "duration_iso8601": "PT33M50S",
+      "duration_seconds": 2030,
+      "like_count": 1,
+      "published_at": "2027-01-01T11:00:27Z",
+      "statistics_fetched_at": "2027-01-01T11:01:35.194281Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/5WWDQaBk4uY/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 2,
+      "id": "youtube:5WWDQaBk4uY",
+      "title": "252回も「ラ」を弾かせる交響曲",
+      "url": "https://www.youtube.com/watch?v=5WWDQaBk4uY",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "https://www.youtube.com/watch?v=UoHTjYlNKdA\n拡張子って何？ 必要なの？？？\n19:24~",
       "duration_iso8601": "PT37S",
       "duration_seconds": 37,
@@ -108765,6 +108784,10 @@
     {
       "item_id": "youtube:5WSWclK4meI",
       "program_id": "youtube-channel:UCkXDybF0l2XpeBZlNJjFTvw"
+    },
+    {
+      "item_id": "youtube:5WWDQaBk4uY",
+      "program_id": "youtube-channel:UCf7Wv6Htk1YIia51S_yTFcQ"
     },
     {
       "item_id": "youtube:5WXEaQGF6zg",
