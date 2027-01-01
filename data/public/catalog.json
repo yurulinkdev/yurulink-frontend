@@ -16098,6 +16098,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=GZRCpEGmhS0\n「懐石料理」、今と昔で意味が真逆。なぜ？\n37:07~",
+      "duration_iso8601": "PT28S",
+      "duration_seconds": 28,
+      "like_count": 0,
+      "published_at": "2027-01-01T09:00:06Z",
+      "statistics_fetched_at": "2027-01-01T09:01:05.804776Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/8mYHZDRWW4I/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:8mYHZDRWW4I",
+      "title": "水野が政治資金パーティーをやりたがるのは #ゆる言語学ラジオ #切り抜き",
+      "url": "https://www.youtube.com/watch?v=8mYHZDRWW4I",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "新コーナー「日本民俗語彙クイズ」です。「タイキがみなぎるとやってしまうこと」「物ではないが概念でもないアカメロン」など、日本各地で使われていた民俗語彙をクイズ形式で紹介していきます。\n\n【目次】\n0:00 第1回日本民俗語彙クイズ\n02:04 「エエンハハン」とあの俗説\n04:46 「タイキ」がみなぎるとやってしまうこと\n10:10 「ジュウクシマダ」を訝しむべからず\n15:56 使いどころがありそうな「タァタ」\n24:11 民俗誌はかわいい\n25:43 物ではないが概念でもない「アカメロン」\n\n\n【参考文献のリンク】\n◯『綜合日本民俗語彙』\nhttps://amzn.to/3VWXFr7\n\n\n【公式Twitter】\nゆる民俗学ラジオのTwitterアカウントがあるので、是非フォローしてください！\n⇨https://twitter.com/yuru_minzoku\n\n\n\n【おたよりフォーム】\n⇨https://forms.gle/uWrPZsHF5oiZ8BXp6\n※皆様からの楽しいおたよりをお待ちしています！\n\n\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n※ゆる民俗学ラジオは株式会社pedanticが制作しています。\n\n\n【黒川プロフィール】\n筑波大学人文・文化学群比較文化学類卒。日本民俗学を専攻。民間信仰、口承文芸に主な関心がある。\n「華の比文」と呼ばれた学科にいながらも菌糸じみた生活と交友を営んだ果て、今では変なスコップで穴を掘って糊口をしのいでいる（転職活動中）。\n文化人類学、宗教学などにも関心があるが知識量は乏しい。いつかモンゴルを徒歩で横断したい。永遠の夢は作家。\nTwitter⇨https://twitter.com/yuru_KuroK\nnote⇨準備中\n個人Youtube⇨準備中 \n\n\n【浦下プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\n今もひたすら熱く楽しくチェロを弾いている。\n演奏・レッスンの依頼はGmailかTwitterのDMまで、お待ちしております！\n個人YouTubeもチャンネル登録・高評価で応援よろしくお願いいたします！\nGmail⇨u.takumi.cello@gmail.com\nTwitter⇨https://twitter.com/UrashitaTakumi\n個人YouTube⇨https://youtube.com/@UrashitaTakumi\n\n\n【姉妹チャンネル】\n◯ゆる言語学ラジオ (https://www.youtube.com/@yurugengo)\n◯ゆる学徒ハウス (https://www.youtube.com/@yurugakuto)\n◯ゆるコンピュータ科学ラジオ (https://www.youtube.com/@yurucom)\n◯ゆる音楽",
       "duration_iso8601": "PT31M38S",
       "duration_seconds": 1898,
@@ -109896,6 +109915,10 @@
     {
       "item_id": "youtube:8lStxMlv2yc",
       "program_id": "youtube-channel:UCTlKWBfsrHX8CXQfZb8VvAQ"
+    },
+    {
+      "item_id": "youtube:8mYHZDRWW4I",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:8n3BT5IVCP4",
