@@ -42211,6 +42211,25 @@
       "status": "published"
     },
     {
+      "description": "ジャングリア沖縄は本当に失敗だったのか？\n「USJはふわっと始まった？」「町おこしテーマパークは潰れる」「逆襲のジャングリア」など、ジャングリア沖縄の成功の可能性を探りました。\n\n【目次】\n00:00 USJはふわっと始まった？\n07:11 町おこしテーマパークは潰れる\n10:36 『千と千尋』とテーマパークの残骸\n16:33 狙いは沖縄北部の活性化\n22:18 逆襲のジャングリア\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【サポコミュ加入はこちら！】\nhttps://yurugakuto.com/pedantic\n\n【グッズデスゲーム：今すぐ死亡予定者をチェックしよう！】\nhttps://www.valuebooks.jp/vbdg/\n\n【ゆる学徒ラジオ系列すべての公式グッズ】\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【実店舗プロジェクト：ゆる学徒カフェ】\nhttps://www.youtube.com/@yurugakuto\n\n【公式Twitter】\nhttps://x.com/pedanticInc\n\n【堀元見プロフィール】\n慶應義塾大学理工学部卒。専攻は情報工学。理屈っぽいコンテンツを作り散らかすことで生計を立てている。\nTwitter→https://twitter.com/kenhori2\nnoteマガジン→https://note.com/kenhori2/m/m125fc4524aca\n個人YouTube→https://www.youtube.com/@kenHorimoto\n\n【藤井亮輔プロフィール】\npedanticで『博士と道化師』『煩悩どこまでも』プロデューサーと『ゆる天文学ラジオ』聞き手を務めている元気印。かなり元気であり、かなり印（しるし）である。\nTwitter→ https://x.com/top_of_the_fuji\nnote（毎週水曜更新）→ https://note.com/fuzuir\n藤井の会社の情報→ https://fuzzybase.jp/\n\n【古瀬渚プロフィール】\n東京外国語大学卒。一介のテーマパークオタク。普段はTamifuruDという名前でテーマパークについて発信している。\nTwitter→ https://x.com/tamifuru_d\nnote→ https://note.com/tamifuru_d\nWebsite→ https://tamifurud.com/\nYouTube（準備中）→ https://www.youtube.com/@tema_como\n\n【SE】\naudiostock\n\n【BGM】\nLicensed by Shutterstock // ID: A7HS5Q4SQU",
+      "duration_iso8601": "PT26M34S",
+      "duration_seconds": 1594,
+      "like_count": 3,
+      "published_at": "2027-01-01T10:00:15Z",
+      "statistics_fetched_at": "2027-01-01T10:01:17.013121Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/P9-KfI20rBM/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 8,
+      "id": "youtube:P9-KfI20rBM",
+      "title": "ジャングリア沖縄は、成功していました。",
+      "url": "https://www.youtube.com/watch?v=P9-KfI20rBM",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "https://www.youtube.com/watch?v=Fc8ugpF5_C8\n「ギガが減る」を許せない頑固おじさんの改心【今年の新語予想】\n17:05~",
       "duration_iso8601": "PT32S",
       "duration_seconds": 32,
@@ -115634,6 +115653,10 @@
     {
       "item_id": "youtube:P8wT-q6G3g0",
       "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
+    },
+    {
+      "item_id": "youtube:P9-KfI20rBM",
+      "program_id": "youtube-channel:UC0x1CAsn1IXZWPnSX-mrjTg"
     },
     {
       "item_id": "youtube:P9HzAJC859s",
