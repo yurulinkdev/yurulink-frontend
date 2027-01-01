@@ -91515,6 +91515,25 @@
       "status": "published"
     },
     {
+      "description": "このチャンネルはゆる言語学ラジオ・ゆるコンピュータ科学ラジオの公認切り抜きチャンネルです。\n\n「揉めても僕は関係ないんで」と、別の机に移る水野さん。堀元さんが7年半ぶりに元相方のナナシロさんと再会した東京公演で、なぜ水野さんだけ離れて座ったのでしょうか。2025年7月の告知から、12月27日の東京公演、翌日の生配信で明かされた舞台裏までをつなぎました。\n\n【チャプター・出典】\n0:00 再会を客席で見たい水野\nhttps://www.youtube.com/watch?v=5CrYwigtrF0&t=1340s\n1:59 7年半ぶりの再会。なぜそっちの席へ？\nhttps://www.youtube.com/watch?v=R7yBM31DbfM&t=54s\nhttps://www.youtube.com/watch?v=R7yBM31DbfM&t=180s\nhttps://www.youtube.com/watch?v=R7yBM31DbfM&t=963s\n10:34 翌日の生配信で明かした本音\nhttps://www.youtube.com/watch?v=l2RkHuzECQ0&t=10873s\nhttps://www.youtube.com/watch?v=l2RkHuzECQ0&t=11306s\nhttps://www.youtube.com/watch?v=l2RkHuzECQ0&t=11411s",
+      "duration_iso8601": "PT22M21S",
+      "duration_seconds": 1341,
+      "like_count": 0,
+      "published_at": "2027-01-01T09:00:39Z",
+      "statistics_fetched_at": "2027-01-01T09:04:07.485269Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/t-0xfRTKZF8/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 17,
+      "id": "youtube:t-0xfRTKZF8",
+      "title": "堀元が元相方と7年半ぶりに再会。なぜ水野だけ離れて座ったのか？【本番と翌日の生配信】",
+      "url": "https://www.youtube.com/watch?v=t-0xfRTKZF8",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "コンカフェでウソのシステムが混ざっていたら見抜けるのか？　mauveに来たことがある藤井に、あり得ないウソをいっぱい仕掛けました！\n\n堀元に仕掛けた回⇩\nhttps://youtu.be/Hp3JKJIrag0\n黒川に仕掛けた回⇩\nhttps://youtu.be/1Ry_tCXM2dU\n\n【目次】\n0:00　【やらせ？】ウソすぎる初来店ドッキリ\n1:13　【やらせ検証】実在しないシステムは？\n6:47　不老不死の水、注文してみた\n8:34　奇跡を起こしてもらおう\n12:53　【結果発表】ウソのシステムはどれ？\n16:47　薔薇の社交場に遊びに来てね\n\n【チャンネルのXはこちら！】 \nhttps://x.com/kabukikaburi\n\n【モーヴ - mauve - SNS】\n■Instagram\nhttps://www.instagram.com/mauve_info/\n■X\nhttps://x.com/mauve_cafe\n■TikTok\nhttps://www.tiktok.com/@oshinuma_\n\n【シアン - sian - SNS】\n■Instagram\nhttps://www.instagram.com/sian_info/\n■X\nhttps://x.com/sian_tea\n■TikTok\nhttps://www.tiktok.com/@korenuma_\n\n【佐東かたりやプロフィール】\n心理学オタク。認定心理士。本職はコピーライターや構成作家。 知的ふざけ企画『ゆる学徒ハウス』に出演し『ゆる学徒カフェチャンネル』のディレクター兼業務改善担当となる。\nゆる学徒カフェ→ / https://www.youtube.com/@yurugakuto\nX→ / https://x.com/yuru_katariya\n\n制作: 株式会社pedantic（https://pedantic.jp/ ）",
       "duration_iso8601": "PT17M50S",
       "duration_seconds": 1070,
@@ -126367,6 +126386,10 @@
     {
       "item_id": "youtube:szwVt9b_erE",
       "program_id": "youtube-channel:UCaeqaKCdhlDCBvS0J5FWUyQ"
+    },
+    {
+      "item_id": "youtube:t-0xfRTKZF8",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:t-obUDsqWFs",
