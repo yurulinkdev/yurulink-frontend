@@ -94020,6 +94020,25 @@
       "status": "published"
     },
     {
+      "description": "Which articles of the English Wikipedia were opened most often, in views per day averaged over the last seven days, for every single day, every observation from Jul 2015 to Dec 2026.\n\n4,189 days, from 7 July 2015 to 24 December 2026. First place changes hands 829 times and 691 different articles hold it; 3,811 articles appear in the top 10. Most days in first place: Donald Trump (105), 2019–20 coronavirus pandemic (42), Kamala Harris (36), ChatGPT (35), Pablo Escobar (32), 2026 FIFA World Cup (32), Squid Game (31), Jeffrey Dahmer (31). Most days in the top 10: YouTube (474), Donald Trump (466), ChatGPT (343), Deaths in 2021 (295), Deaths in 2024 (271), Deaths in 2025 (271). On the last day the five most-read are Avengers: Doomsday (889,821 a day), Clint Eastwood (728,218 a day), Dune: Part Three (264,245 a day), Avengers: Secret Wars (158,405 a day), Deaths in 2026 (151,180 a day).\n\nHow to watch\nThe horizontal film shows the top 10 over the whole period; the portrait edition covers Oct 2021–Dec 2026 with the top 5. Bars start at zero. Values and vertical positions move smoothly.\n\nThe idea\nData from the Pageviews API of the Wikimedia Foundation, counting only traffic that Wikimedia ",
+      "duration_iso8601": "PT10M7S",
+      "duration_seconds": 607,
+      "like_count": 0,
+      "published_at": "2027-01-02T09:00:39Z",
+      "statistics_fetched_at": "2027-01-02T09:03:15.490169Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/uZuTDyNtqN4/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:uZuTDyNtqN4",
+      "title": "What Was the World Reading? Wikipedia Top 10, Every Day",
+      "url": "https://www.youtube.com/watch?v=uZuTDyNtqN4",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【川原繁人先生著『言語学的ラップの世界』好評発売中です！】\nhttps://amzn.to/3uEghmc\n\n◯「言語学的ラップの世界」　Mummy-D・晋平太・TKda黒ぶち・しあ Beats by Mitsu the Beats\nhttps://youtu.be/od7jaxUnY0I\n\n言語学者が日本語ラップをガチ分析した本がでました。「音声学的に似ている子音でも韻を踏んでいる」「\"川原先生は口腔内系ド変態\" by Mummy-D」「実際に『言語学的ラップの世界』を聴いてみた」など、著者の川原繁人先生とラップについて話しました。\n\n【目次】\n00:00 言語学者のラップ分析本\n00:45 学者の趣味丸出しの著書\n04:43 ラップは芸術 変わるイメージ\n07:50 韻は感覚的？ラップを科学で堪能する\n22:18 統計を用いてしっかり説明\n30:40 ラッパーが曲を作ってくれた\n33:40 ラップで学ぶ言語学\n43:33 『言語学的ラップの世界』\n\n【参考文献のリンク】\n◯言語学的ラップの世界\nhttps://amzn.to/3uEghmc\n\n◯科学する麻雀\nhttps://amzn.to/3RwHnF3\n\n◯ヒトは生成ＡＩとセックスできるか\nhttps://amzn.to/47Aif5L\n\n【サポーターコミュニティへの加入はこちらから！】\nhttps://yurugengo.com/support\n\n【我々の初の著書『言語沼』はこちら！】\nhttps://www.valuebooks.jp/bp/VS0058755147\n\n【実店舗プロジェクト：ゆる学徒カフェ】\nhttps://www.youtube.com/@yurugakuto\n\n【姉妹チャンネル：ゆるコンピュータ科学ラジオ】\nhttps://www.youtube.com/@yurucom\n\n【Twitterあるよ！】\nゆる言語学ラジオのTwitterアカウントがあるので、是非フォローしてください！面白語源ネタなどが流れてきてあなたの知識欲が満たされます。\n→https://twitter.com/yuru_gengo\n\n【おたよりフォーム】\nhttps://forms.gle/mTGM7A9QNqgjZMgN7\n※皆様からの楽しいおたよりをお待ちしています！\n\n【お仕事依頼はこちら！】\ninfo@pedantic.jp\n\n【堀元見プロフィール】\n慶應義塾大学理工学部卒。専門は情報工学。WEBにコンテンツを作り散らかすことで生計を立てている。現在の主な収入源は「アカデミックに人の悪口を書くnote有料マガジン」。\nTwitter→https://twitter.com/kenhori2\nnoteマガジン→https://note.com/kenhori2/m/m125fc4524aca\n個人Yo",
       "duration_iso8601": "PT47M22S",
       "duration_seconds": 2842,
@@ -127101,6 +127120,10 @@
     {
       "item_id": "youtube:uZRcV5We2_w",
       "program_id": "youtube-channel:UC03JcHIRnScf0_f8DScj3bw"
+    },
+    {
+      "item_id": "youtube:uZuTDyNtqN4",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:uad1xPgyX4E",
