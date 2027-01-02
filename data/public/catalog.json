@@ -55767,6 +55767,25 @@
       "status": "published"
     },
     {
+      "description": "Follow the changing spotlight on reality TV. Watch monthly English Wikipedia article views for 25 selected entries, 2015-07 to 2026-09.\n\nThe monthly lead changes 88 times, with 17 different leaders within this selection. Event captions add historical context to major changes; they do not prove what caused every visit.\n\nHow to watch\nLonger bars mean more article views that month. These are monthly counts, not cumulative totals. Every bar shares a zero baseline and a common changing scale. The horizontal video shows eight entries and the Short five. Both cover the same dates; the Short follows the full chronology at four times the speed. This horizontal video uses 1.000 seconds per month. When early turnover is sparse, the video begins one observation before the first active sequence of lead changes. The displayed month progresses continuously. Event dates are historical context, displayed for five seconds with at least five blank seconds between captions.\n\nThe idea and limits\nSource: Wikimedia Analytics API, English Wikipedia, all-access, user category. Retrieved 2026-10-04. API data is CC0. These are article views, not unique people, search counts, sales, subscribers, listening fig",
+      "duration_iso8601": "PT2M21S",
+      "duration_seconds": 141,
+      "like_count": 0,
+      "published_at": "2027-01-02T00:00:11Z",
+      "statistics_fetched_at": "2027-01-02T00:01:14.102502Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/Y-0YNmgbDZY/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:Y-0YNmgbDZY",
+      "title": "Which Reality Show Was #1 on Wikipedia?",
+      "url": "https://www.youtube.com/watch?v=Y-0YNmgbDZY",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "今回から新シリーズ「させていただく」です。「まったくいい評判を聞かない\"させていただく\"。実は100年前からあった。」「許容度テスト\"サウナでととのわさせていただく\"はOK？」「\"させていただく\"の違和感は年齢によってかなり違う」など、「させていただく」の現状について紹介します。\n\n【目次】\n00:00 日本語界のカミーユ・コロー\n02:44 嫌われまくりの「させていただく」\n08:26 そもそも「させていただく」って何？\n14:28 授与動詞の3兄弟：やる・くれる・もらう\n21:16 させていただく許容度テスト\n24:02 「させていただく」の違和感を成す三大要素\n32:09 江戸と令和の必要悪\n34:40 まだまだ続けさせていただきます\n\n【参考文献のリンク】\n○「させていただく」の使い方\n→https://amzn.to/3O6LaHw\n今回台本の監修をしてくださった椎名美智先生の著作。「させていただく三部作」のうち最も一般向けで、読むならまずここから。今回の台本のうち、最も参考にした本\n\n○「させていただく」の語用論\n→https://amzn.to/3nMN05K\n「させていただく三部作」の最も最初の著作。研究書なので、まずは上の『～使い方』から読むべし。\n\n○「させていただく」大研究\n→https://amzn.to/3BfvUAH\n「させていただく三部作」の最新作。椎名先生だけでなく、多くの先生が論考を寄せたオムニバス。「させていただく」に興味があったら次に手に取ってほしい本。\n\n○ユリイカ 2022年8月号 特集=現代語の世界 ―若者言葉から語用論まで―\n→https://amzn.to/3LSSoMT\n椎名美智先生や、椎名先生と多く共著論文を書いている滝浦真人先生などが寄稿。このほか、青山学院大学の近藤泰弘先生の敬語に関する論考も面白い。\n\n○日本の敬語論\n→https://amzn.to/42LoMaO\n上の滝浦先生の著作。日本の敬語にまつわる論争を整理し、見取り図を示す力作。たぶんいつかこの本の話もしたいとは思ってます。\n\n○新・敬語論\n→https://amzn.to/3W7rG81\n『「させていただく」大研究』にも寄稿があった、社会言語学者の井上史雄先生の一般向け書籍。\n\n○はじめての語用論\n→https://amzn.to/42wB3iN\n語用論について勉強したければ、こちらもオススメ。\n\n【我々の初の著書『言語沼』はこちら！】\nhttps://www.valuebooks.jp/bp/VS0058755147\n\n【サポーターコミュニティへの加入はこちらから！】\nhttps://yurugengo.com/support\n\n【実店舗プロジェクト：ゆる学徒カフェ】\nhttps://www.youtube.com/@yurugakut",
       "duration_iso8601": "PT37M42S",
       "duration_seconds": 2262,
@@ -118651,6 +118670,10 @@
     {
       "item_id": "youtube:XzNuU19Wo8E",
       "program_id": "youtube-channel:UCTlKWBfsrHX8CXQfZb8VvAQ"
+    },
+    {
+      "item_id": "youtube:Y-0YNmgbDZY",
+      "program_id": "youtube-channel:UCANofgX5S8fuJhvmAcE5f9Q"
     },
     {
       "item_id": "youtube:Y-g5cxcjsU4",
