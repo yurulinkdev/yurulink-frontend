@@ -51240,6 +51240,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=AxoXLspmqi8\nソフトウェア開発ジョーク「90対90の法則」とは？【サイト製作物語1】#5\n0:06~\n\n#ゆるコンピュータ科学ラジオ #切り抜き",
+      "duration_iso8601": "PT37S",
+      "duration_seconds": 37,
+      "like_count": 0,
+      "published_at": "2027-01-02T01:00:36Z",
+      "statistics_fetched_at": "2027-01-02T01:01:41.934206Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/UtFouhK4MUI/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:UtFouhK4MUI",
+      "title": "90対90って、約分してよ",
+      "url": "https://www.youtube.com/watch?v=UtFouhK4MUI",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "＜以下は動画内で話していた回です＞\n\n●ときメモの話\n\n【心理学講座】テスト前につい掃除をはじめたくなるのはなぜ？心の構造や仕組みからその原因を徹底解説します！#ep5\nhttps://youtu.be/qteR9iYkUiQ\n\n●潜在意識・無意識に色々な感情を押し込めている話\n心が片付く！　ときめきの潜在意識・無意識 整理・整頓術 #ep6\nhttps://youtu.be/qU35-SRnPY0\n\n＜もっと詳しくあーちゃんの話が知りたい方はこちらの記事をご覧ください＞\n\n【心の病気と不眠症を乗り越える（全４回）】\n\nあーちゃんにはいわゆる心理療法（セラピー）をせずに、\nただただ話を聞いて、私が思ったことを伝える、\nそんなスタイルでしたが、１年間で色んな事が劇的によくなりました。\n\nその過程や before と after を綴っています。\n精神的に特に悩んでいなくても、自立的な方には共感できる面があるかもしれません。\n\n・心の病気と不眠症を乗り越える (1/4)：https://natulish-counseling.com/realcounseling/girla1/\n・心の病気と不眠症を乗り越える (2/4)：https://natulish-counseling.com/realcounseling/girla2/\n・心の病気と不眠症を乗り越える (3/4)：https://natulish-counseling.com/realcounseling/girla3/\n・心の病気と不眠症を乗り越える (4/4)：https://natulish-counseling.com/realcounseling/girla4/\n\n●ゆるたま心理学のYoutube：\n　https://www.youtube.com/@yurutamaphychology\n\n#不眠症 #心の病気",
       "duration_iso8601": "PT43M7S",
       "duration_seconds": 2587,
@@ -117701,6 +117720,10 @@
     {
       "item_id": "youtube:Us6VoYqUka0",
       "program_id": "youtube-channel:UCTlKWBfsrHX8CXQfZb8VvAQ"
+    },
+    {
+      "item_id": "youtube:UtFouhK4MUI",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:UtKlUD_RZYQ",
