@@ -12421,6 +12421,25 @@
       "status": "published"
     },
     {
+      "description": "#206 ロックはタブラ・ラサなんて言ってない！タブラ・ラサは「まっさらな紙」じゃない！\n「タブラ・ラサ=ロック」を覆します。\n前 ⇨https://youtu.be/vDdSxkGc7q4\n\n【目次】\n00:00 tabula rasaなんて言ってない\n01:52 経験論の父\n06:27 tabula rasaって何？\n09:28 始まりは『テアイテトス』\n15:46 white paper\n17:18 生得観念の否定\n20:07 これからのtabula rasa\n\n【参考文献】\n〇ロック入門講義\nhttps://link.amazon/B0aNjS63c\n\n〇テアイテトス\nhttps://www.valuebooks.jp/bp/VS0048880301\n\n【サポーターコミュニティはこちら！】\nhttps://yurugakuto.com/tetsu\n\n【公式グッズ販売中！】\n●ゆる哲学ラジオ公式グッズ \nhttps://www.valuebooks.jp/shelf-items/folder/4a66f8d7ce1d4eb\n\n●ゆる学徒ラジオ系列すべての公式グッズ\nhttps://www.valuebooks.jp/shelf-items/folder/4362babbae09d77\n\n【公式X】\n ゆる哲学ラジオのXアカウントがあるので、是非フォローしてください！\n⇨ ⁠https://twitter.com/yuru_philosophy\n\n【おたよりフォーム】 皆様からの楽しいおたよりをお待ちしています！\n⇨ ⁠https://forms.gle/n72HW8ZAaAZu5TM96\n\n【お仕事依頼はこちら！】\n⁠info@pedantic.jp⁠\n※ゆる哲学ラジオは株式会社pedanticが制作しています。\n\n【平田トキヒロ：プロフィール】\n東京学芸大学教育学部哲学分野卒。企業に勤めながら本を積んでは読み漁る日々を暮らす。学部時代に社会学から哲学へ転向。美学にも傾倒。日本哲学会員。\nアホなつぶやきとかしてます。\nX ⇨ ⁠https://twitter.com/yuru_philo\nnote ⇨ https://note.com/toki_philo\n\n【浦下：プロフィール】\n東京学芸大学教育学部卒。A類音楽選修にて器楽（チェロ）を専攻。\n今もひたすら熱く楽しくチェロを弾いている。\n演奏・レッスンの依頼はGmailかTwitterのDMまで、お待ちしております！\n個人YouTubeもチャンネル登録・高評価で応援よろしくお願いいたします！\nGmail ⇨ u.takumi.cello@gmail.com\nX ⇨ https://x.com/urashitatakumi\n個人YouTube ⇨ https://www.youtube.com/@Ura",
+      "duration_iso8601": "PT21M58S",
+      "duration_seconds": 1318,
+      "like_count": 7,
+      "published_at": "2027-01-02T11:00:03Z",
+      "statistics_fetched_at": "2027-01-02T11:01:05.615690Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/6Xj2_DDAMVc/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 7,
+      "id": "youtube:6Xj2_DDAMVc",
+      "title": "ロックは「タブラ・ラサ」なんて言ってない",
+      "url": "https://www.youtube.com/watch?v=6Xj2_DDAMVc",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【不適切な発言をしてしまったので、カットの上再アップしました】\n多くの人をご不快にさせてしまう不適切な発言をしてしまったので、編集し再アップいたしました。\nひとえに、私の愚かさと意識の甘さによるものです。ご不快になられた方、たいへん申し訳ございません。\n猛省するとともに、再発防止のために全力で意識を改めます。引き続きどうぞよろしくお願いします。\n堀元\n\n第1回 ゆる学徒ハウス 二次選考動画\nB.I.さん「ゆる土木工学ラジオ」です。コンクリートは皆に愛情を持ってお世話されながら育てられていくらしいですよ。聴けばきっとコンクリートに愛情を感じるようになるはずです。\n\n\n【一次選考動画】\nhttps://youtu.be/1iG_jWSMXfM\n\n【参考文献】\n◯コンクリートのはなしⅠ\nhttps://amzn.to/3RSqguD\n\n○コンクリートのはなしⅡ\nhttps://amzn.to/3eIuoiw\n\n【各種リンク】\n◯ゆる学徒ハウス趣旨説明（ゆる言語学ラジオ）\nhttps://youtu.be/oQHeErn4R3g\n\n◯ゆる学徒ハウスTwitter\nhttps://twitter.com/yurugakutohouse\n\n◯お問い合わせはこちらまで\nyurugakutohouse@gmail.com\n\n#ゆる学徒ハウス #ゆる言語学ラジオ #土木工学",
       "duration_iso8601": "PT31M45S",
       "duration_seconds": 1905,
@@ -109319,6 +109338,10 @@
     },
     {
       "item_id": "youtube:6XOnhqUEgVM",
+      "program_id": "youtube-channel:UC2Z-fDplbC4jR1FYmIBt84A"
+    },
+    {
+      "item_id": "youtube:6Xj2_DDAMVc",
       "program_id": "youtube-channel:UC2Z-fDplbC4jR1FYmIBt84A"
     },
     {
