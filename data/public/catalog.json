@@ -102287,6 +102287,25 @@
       "status": "published"
     },
     {
+      "description": "https://www.youtube.com/watch?v=Dxzv6sIem3s\n多量の水を飲むと、ウソが上手くなる。実験で確かめられた衝撃の事実。#217\n14:11~\n\n#ゆる言語学ラジオ #切り抜き",
+      "duration_iso8601": "PT55S",
+      "duration_seconds": 55,
+      "like_count": 0,
+      "published_at": "2027-01-02T12:00:03Z",
+      "statistics_fetched_at": "2027-01-02T12:01:03.392592Z",
+      "thumbnail_url": "https://i.ytimg.com/vi/zpXH9TeHM0w/default.jpg",
+      "video_format": "video",
+      "video_format_source": "standard_or_unknown",
+      "view_count": 0,
+      "id": "youtube:zpXH9TeHM0w",
+      "title": "「塾に行ってきます」はウソ？",
+      "url": "https://www.youtube.com/watch?v=zpXH9TeHM0w",
+      "kind": "video",
+      "platform": "youtube",
+      "provenance": "unknown",
+      "status": "published"
+    },
+    {
       "description": "【元動画】\nhttps://www.youtube.com/watch?v=YZ5H3xJMt00\n有名な接客術が嘘すぎるww",
       "duration_iso8601": "PT1M26S",
       "duration_seconds": 86,
@@ -128939,6 +128958,10 @@
     {
       "item_id": "youtube:zoSiWz89-xw",
       "program_id": "youtube-channel:UCayn-KD-Qjwa8ppQJ50bEAw"
+    },
+    {
+      "item_id": "youtube:zpXH9TeHM0w",
+      "program_id": "youtube-channel:UCb5XXzzap_IFE-enxCtYZAw"
     },
     {
       "item_id": "youtube:zq65stDwyQA",
